@@ -3,6 +3,8 @@ on:
   schedule:
     - cron: '17 3,15 * * *'   # twice a day
   workflow_dispatch:
+  push:
+    branches: [main]   # also rebuild whenever the builder changes
 permissions:
   contents: write
 jobs:
