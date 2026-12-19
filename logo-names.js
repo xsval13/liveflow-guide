@@ -26,7 +26,7 @@ function logoParts(raw) {
   return { land: land, name: s };
 }
 // Common short forms seen in provider playlists.
-var LOGO_ALIAS = [[/\bng\b/g, 'nat geo'], [/\bnatgeo\b/g, 'nat geo'], [/\bnational geographic\b/g, 'nat geo'], [/\bf ?& ?h\b/g, 'fishing and hunting'], [/\bjoj ?\+/g, 'joj plus'], [/\bct ?:d\b/g, 'ct d'], [/\bsky sport (?=(main|premier|pl|f1|golf|arena|action|cricket|football|news|tennis|mix|racing|nfl)\b)/g, 'sky sports '], [/\bsky sports pl\b/g, 'sky sports premier league'], [/^(dajto|dajito)\b/, 'markiza dajto'], [/^doma\b/, 'markiza doma'], [/^krimi\b/, 'markiza krimi'], [/^premier sport$/, 'premier sport 1']];
+var LOGO_ALIAS = [[/\bng\b/g, 'nat geo'], [/\bnatgeo\b/g, 'nat geo'], [/\bnational geographic\b/g, 'nat geo'], [/\bf ?& ?h\b/g, 'fishing and hunting'], [/\bjoj ?\+/g, 'joj plus'], [/\bct ?:d\b/g, 'ct d'], [/\bsky sport (?=(main|premier|pl|f1|golf|arena|action|cricket|football|news|tennis|mix|racing|nfl|plus|box office)\b)/g, 'sky sports '], [/\bmain events\b/g, 'main event'], [/\bsky sports pl\b/g, 'sky sports premier league'], [/^(dajto|dajito)\b/, 'markiza dajto'], [/^doma\b/, 'markiza doma'], [/^krimi\b/, 'markiza krimi'], [/^premier sport$/, 'premier sport 1'], [/\bice cent(er|re) pass\b/g, 'center ice'], [/\bespn plus\b/g, 'espn+']];
 function logoKey(s) {
   s = logoPlain(s);
   for (var a = 0; a < LOGO_ALIAS.length; a++) s = s.replace(LOGO_ALIAS[a][0], LOGO_ALIAS[a][1]);
@@ -39,6 +39,7 @@ function logoKey(s) {
 // Names to try, most exact first: "nova cinema cz" -> ["novacinemacz", "novacinema"].
 var LOGO_REGION = /\s+(east|west|pacific|atlantic|central|mountain|north|south|eastern|western|hd east|hd west)$/;
 function logoKeys(raw) {
+  raw = String(raw || '').replace(/([a-z])(HD|FHD|UHD|4K)\b/g, '$1 $2');
   var p = logoParts(raw), base = logoPlain(p.name).replace(/[\[(][^\])]*[\])]/g, ' ').trim(), cut, out0;
   // "ITV 1  1" (feed number), "JOJ+1" / "Prima +2" (timeshift), "Sky Sport 1 UHD 4K B" (feed letter)
   cut = base.replace(/\s+(czech|cesko|ceska|slovakia|slovensko|poland|polska|germany|deutschland|hungary|magyar|canada|usa|america|uk|cz|sk)$/, '').replace(/\s{2,}\d{1,2}$/, '').replace(/\s*\+\s*\d{1,2}$/, '').replace(/\s+[a-d]$/, '').replace(LOGO_REGION, '');
@@ -52,6 +53,14 @@ function logoKeys(raw) {
     var shorter = logoKey(words.slice(0, n).join(' '));
     if (shorter.length >= 3 && !/^(one|the|channel|sport|sports|news|plus|max|film|films|movie|movies|kids|music|live|star|first|prime|super|best|top|life)$/.test(shorter)) out.push('~' + shorter);
   }
+  // Numbered package channels: "ESPN Plus 01", "Sky Store 3", "BTN+ 7" -> the package's logo.
+  if (words.length >= 2 && /^\d{1,3}$/.test(words[words.length - 1])) {
+    var pack = logoKey(words.slice(0, -1).join(' '));
+    if (pack.length >= 3 && !/^(channel|sport|sports|tv|news)$/.test(pack)) { out.push('~' + pack); var bare = pack.replace(/(\+|plus)$/, ''); if (bare !== pack && bare.length >= 3) out.push('~' + bare); }
+  }
+  // Local stations of US and Canadian networks: "NBC Albany New York WNYT TV" -> NBC.
+  var brand = /^(nbc|cbs|abc|fox|cw|pbs|ctv|cbc|city|citytv|global|telemundo|univision|my ?network ?tv)\b/.exec(words.join(' '));
+  if (brand) out.push('~' + (brand[1] === 'city' ? 'citytv' : brand[1] === 'cw' ? 'the cw' : brand[1]).replace(/\s+/g, ''));
   return { keys: out, land: land };
 }
 function logoGroupLand(group) {
@@ -63,7 +72,7 @@ function logoGroupLand(group) {
 function logoUrl(ref) {
   if (ref.charAt(1) !== ':') return ref;
   var t = ref.charAt(0), r = ref.slice(2);
-  return t === 'i' ? 'https://i.imgur.com/' + r : t === 'w' ? 'https://upload.wikimedia.org/wikipedia/' + r : t === 'p' ? 'https://images.pluto.tv/' + r : 'https://' + r;
+  return t === 'i' ? 'https://i.imgur.com/' + r : t === 't' ? 'https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/' + r : t === 'w' ? 'https://upload.wikimedia.org/wikipedia/' + r : t === 'p' ? 'https://images.pluto.tv/' + r : 'https://' + r;
 }
 // db: { key: "cz i:abc.png|gb i:def.png" }
 var logoBuckets = null, logoBucketDb = null;

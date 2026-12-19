@@ -16,6 +16,13 @@ function time(s) { // "20261219210000 +0100" -> seconds
 function text(s) {
   return s.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&#(\d+);/g, (a, n) => String.fromCharCode(n)).replace(/&amp;/g, '&').trim();
 }
+// UK listings shorten names: "SkySpMainEvHD", "SkySp Fball", "ComedyCentHD", "U and Dave", "Crime+Inv".
+function expand(s) {
+  return s.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/\bSky ?Sp\b\s*\+/g, 'Sky Sports Plus ').replace(/\bSky ?Sp\b/g, 'Sky Sports')
+    .replace(/\bMain Ev\b/g, 'Main Event').replace(/\bF ?ball\b/g, 'Football').replace(/\bBox ?Off\b/g, 'Box Office').replace(/\bTNTS\b/g, 'TNT Sports')
+    .replace(/\bCent\b/g, 'Central').replace(/\bDisc\.\s*/g, 'Discovery ').replace(/\bNetwrk\b|\bNet\b(?= HD|$)/g, 'Network').replace(/\bPlnt\b/g, 'Planet')
+    .replace(/\bCrime\s*\+\s*Inv\b/g, 'Crime & Investigation').replace(/^U and /, 'U&').replace(/\bLon\b/g, 'London').replace(/\bSci\b/g, 'Science').replace(/\s+/g, ' ').trim();
+}
 async function xml(name) {
   if (local) return zlib.gunzipSync(fs.readFileSync(path.join(local, name + '.xml.gz'))).toString('utf8');
   const r = await fetch(BASE + name + '.xml.gz');
@@ -51,7 +58,8 @@ async function xml(name) {
       fs.writeFileSync(path.join(out, 'ch', file + '.json'), JSON.stringify(list));
       events += list.length;
       const keys = new Set();
-      for (const n of c.names.concat([id.replace(/\.[a-z]{2,3}$/i, '').replace(/\./g, ' ')])) for (const k of L.logoKeys(n).keys) if (k[0] !== '~' && k.length > 1) keys.add(k);
+      const raw = c.names.concat([id.replace(/\.[a-z]{2,3}$/i, '').replace(/\./g, ' ')]);
+      for (const n of raw.concat(raw.map(expand))) for (const k of L.logoKeys(n).keys) if (k[0] !== '~' && k.length > 1) keys.add(k);
       for (const k of keys) {
         const sig = land + ' ' + k;
         if (seen.has(sig)) continue;
