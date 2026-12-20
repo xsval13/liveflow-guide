@@ -1,6 +1,6 @@
 {
  "v": 1,
- "rev": "202612202129",
+ "rev": "202612202130",
  "events": true,
  "logos": [
   {
@@ -657,6 +657,24 @@
   "us/epixhits": "us:mgmplushits",
   "us/acc": "us:accnetwork",
   "us/me": "us:menetwork",
-  "us/nasa": "us:nasaplus"
+  "us/nasa": "us:nasaplus",
+  "us/abckomo": "us:komo",
+  "us/abcatlantageorgiawsb": "us:wsb",
+  "us/abcchicagoillinoiswls": "us:wls",
+  "us/abcsanfranciscocaliforniakgo": "us:kgo",
+  "us/cbsbostonmassachusettswbz": "us:wbz",
+  "us/cbsdetroitmichiganwwj": "us:wwj",
+  "us/cbsharrisburgpennsylvaniawhp": "us:whp",
+  "us/cbsneworleanslouisianawwl": "us:wwl",
+  "us/cbsphiladelphiapennsylvaniakyw": "us:kyw",
+  "us/nbcalbuquerquenewmexicokob": "us:kob",
+  "us/nbccolumbiasouthcarolinawis": "us:wis",
+  "us/nbcgrandrapidsmichiganwood": "us:wood",
+  "us/nbcmemphistennesseewmc": "us:wmc",
+  "us/nbcpeoriaillinoisweek": "us:week",
+  "us/nbcportlandoregonkgw": "us:kgw",
+  "us/nbcseattlewashingtonking": "us:king",
+  "us/nbcspokanewashingtonkhq": "us:khq",
+  "us/nbcwashingtondistrictofcolumbiawrc": "us:wrc"
  }
 }
