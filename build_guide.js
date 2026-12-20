@@ -231,6 +231,8 @@ async function fileList() {
   const legacy = {v: 1, stable: true, built: Math.round(now), ch: rows.filter(r => LEGACY.includes(r[1]) && r[3] !== 0).map(r => [r[0], r[1], r[2]])};
   if (legacyUntil) legacy.legacyUntil = legacyUntil;
   fs.writeFileSync(path.join(out, 'index.json'), JSON.stringify(legacy));
+  // The Manager's logo picker (every tv-logos logo), published next to the guide.
+  if (fs.existsSync(path.join(__dirname, 'logos.json'))) fs.copyFileSync(path.join(__dirname, 'logos.json'), path.join(out, 'logos.json'));
   fs.writeFileSync(path.join(out, 'guide.json'), JSON.stringify({v: 2, built: Math.round(now), lands: Object.keys(lands).sort(), full: FULL}));
   console.log(files, 'channel files,', events, 'programmes,', rows.length, 'names,', sport.length, 'sport names,', Object.keys(lands).length, 'countries');
 })().catch(e => { console.error(e); process.exit(1); });
