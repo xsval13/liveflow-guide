@@ -38,7 +38,12 @@ var lfPack = { v: 0, rules: [], guide: {}, events: true };
       var before = lfPack.rev;
       if (!use(p)) return;
       try { localStorage.setItem(STORE, x.responseText); } catch (e) {}
-      if (before !== lfPack.rev && typeof live !== 'undefined' && live) { eventCache = {}; try { render(); details(); } catch (e) {} }
+      if (before !== lfPack.rev) {
+        eventCache = {};
+        // Forget "nothing on" answers so channels with a new guide fix are asked again.
+        try { nowRevision++; nowPending.clear(); nowTitles.forEach(function (v, k) { if (!v || !v.title) nowTitles.delete(k); }); } catch (e) {}
+        if (typeof live !== 'undefined' && live) try { render(); details(); } catch (e) {}
+      }
     };
     x.send();
   }
