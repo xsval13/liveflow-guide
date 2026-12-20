@@ -51,9 +51,24 @@
     if (x.host === providerHost()) return true;
     return /\/(player_api|get|xmltv)\.php$|\/live\/[^/]+\/[^/]+\//.test(x.pathname);
   }
+  // A provider behind Cloudflare may refuse requests from Cloudflare's own servers (the relay).
+  // Then this browser asks it directly, over https: that works if the provider allows web pages.
+  var HTTPS_PORT = { '': '', '80': '', '8080': '8443', '2052': '2053', '2082': '2083', '2086': '2087', '2095': '2096', '8880': '' };
+  function directHosts() { try { return JSON.parse(localStorage.lfDirect || '{}'); } catch (e) { return {}; } }
+  function direct(x) {
+    if (x.protocol === 'http:') { x.protocol = 'https:'; x.port = HTTPS_PORT[x.port] !== undefined ? HTTPS_PORT[x.port] : x.port; }
+    return x.href;
+  }
   function route(u) {
     if (typeof u !== 'string' || !needsRelay(u)) return u;
-    return location.origin + '/p/' + token + '/' + b64url(new URL(u, location.href).href);
+    var x = new URL(u, location.href);
+    if (directHosts()[x.hostname]) return direct(x);
+    return location.origin + '/p/' + token + '/' + b64url(x.href);
+  }
+  function hostOfRelayed(url) {
+    var m = /\/p\/[0-9a-f]{64}\/([A-Za-z0-9_-]+)/.exec(url || '');
+    if (!m) return '';
+    try { return new URL(decodeURIComponent(escape(atob(m[1].replace(/-/g, '+').replace(/_/g, '/'))))).hostname; } catch (e) { return ''; }
   }
   window.lfRoute = route;
 
@@ -69,6 +84,12 @@
     var why = this.status >= 400 && this.getResponseHeader('X-LiveFlow-Upstream');
     if (!why) return;
     window.lfRelayRefusal = why;
+    var host = /cloudflare/.test(why) && hostOfRelayed(this.responseURL);
+    if (host) {
+      var d = directHosts(); d[host] = 1;
+      try { localStorage.lfDirect = JSON.stringify(d); } catch (e) {}
+      why += ' | switched to a direct connection: press Connect / check now again';
+    }
     var bar = document.getElementById('lfRelayNote');
     if (!bar) {
       bar = document.createElement('div');
