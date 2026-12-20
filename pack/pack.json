@@ -1,6 +1,6 @@
 {
  "v": 1,
- "rev": "202612202108",
+ "rev": "202612202110",
  "events": true,
  "logos": [
   {
@@ -504,6 +504,19 @@
   "uk/itvlondon": "uk:itv1",
   "uk/itvyorkshire": "uk:itv1",
   "uk/bbconenorthern": "uk:bbconeni",
-  "uk/bbctwonorthern": "uk:bbctwoni"
+  "uk/bbctwonorthern": "uk:bbctwoni",
+  "uk/skydocumentary": "uk:skydocumentaries",
+  "uk/ewtn": "uk:ewtncatholic",
+  "uk/highstreet": "uk:highstreettv1",
+  "uk/madanichannel": "uk:madanichnl",
+  "uk/rishtey": "uk:colorsrishtey",
+  "uk/sab": "uk:sonysab",
+  "uk/tntsportespn": "uk:tntsports4",
+  "uk/comedycentralextra": "uk:comedyxtra",
+  "ie/rte1": "ie:rteone",
+  "ie/rte2": "ie:rtetwo",
+  "ie/rtejr": "ie:rtekidsjr",
+  "ie/rtenews": "ie:rtenewsnow",
+  "ie/tv3ir": "ie:virginmediaone"
  }
 }
