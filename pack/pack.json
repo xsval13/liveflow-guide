@@ -1,8 +1,128 @@
 {
  "v": 1,
- "rev": "202612202030",
+ "rev": "202612202032",
  "events": true,
  "logos": [
+  {
+   "n": "^(SE|UK): Formula 1 TV",
+   "logo": "brand-pkg-f1-tv.png"
+  },
+  {
+   "n": "^UK: FTV UHD",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/international/fashion-tv-int.png"
+  },
+  {
+   "n": "^(AT|DE): n-tv\\b",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/hd/ntv-hd-de.png"
+  },
+  {
+   "n": "^CAN: ABC (EAST|WEST)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/abc-us.png"
+  },
+  {
+   "n": "^US: ABC Action News$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/abc-us.png"
+  },
+  {
+   "n": "^CAN: AMC$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/amc-us.png"
+  },
+  {
+   "n": "^CAN: MIRACLE$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/canada/miracle-channel-ca.png"
+  },
+  {
+   "n": "^CAN: NTV$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/canada/ntv-cjon-dt-ca.png"
+  },
+  {
+   "n": "^SK: 24 HD$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/slovakia/rtvs-24-sk.png"
+  },
+  {
+   "n": "^US: ACC HD$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/acc-network-us.png"
+  },
+  {
+   "n": "^US: Independent Film Channel$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/ifc-us.png"
+  },
+  {
+   "n": "^US: NBC SPORT$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/nbc-sports-us.png"
+  },
+  {
+   "n": "^US: YES HD$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/yes-network-us.png"
+  },
+  {
+   "n": "^UK: 3E$",
+   "logo": "none"
+  },
+  {
+   "n": "^UK: H2$",
+   "logo": "none"
+  },
+  {
+   "n": "^UK: Living( HD)?$",
+   "logo": "none"
+  },
+  {
+   "n": "^UK: Coral TV",
+   "logo": "none"
+  },
+  {
+   "n": "^CAN: Fox 6$",
+   "logo": "none"
+  },
+  {
+   "n": "^CAN: FOX-W$",
+   "logo": "none"
+  },
+  {
+   "n": "^CAN: ONE$",
+   "logo": "none"
+  },
+  {
+   "n": "^CAN: SHOPPING$",
+   "logo": "none"
+  },
+  {
+   "n": "^SK: CETV$",
+   "logo": "none"
+  },
+  {
+   "n": "^SK: TV Local$",
+   "logo": "none"
+  },
+  {
+   "n": "^SK: Superyacht tv$",
+   "logo": "none"
+  },
+  {
+   "n": "^AT: FS1\\b",
+   "logo": "none"
+  },
+  {
+   "n": "^US: CAPITAL TV$",
+   "logo": "none"
+  },
+  {
+   "n": "^US: ABC FAMILY/SPARK$",
+   "logo": "none"
+  },
+  {
+   "n": "^HU: Echo TV$",
+   "logo": "none"
+  },
+  {
+   "n": "^CZ: TN Live$",
+   "logo": "none"
+  },
+  {
+   "n": "^CZ: Travel$",
+   "logo": "none"
+  },
   {
    "g": "^USA - Flo (Sport|College)$",
    "logo": "brand-pkg-flosports.png"
