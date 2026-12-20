@@ -86,13 +86,6 @@ function migrate(previous, rows, available, wanted) {
   return old.legacyUntil > now ? old.legacyUntil : 0;
 }
 
-// A feed that repeats one filler title ("This is TNT Sports 5", "..programmes coming soon",
-// "Channel No Longer Available") has no schedule: better none than a wrong one.
-const FILLER = /^\W*(this is\b|welcome to\b|programmes? coming soon|no programme|no information|channel no longer available|sign off|to be announced|tba$|off air|closedown)/i;
-function filler(list) {
-  const ahead = list.filter(p => p[1] > now);
-  return ahead.length > 0 && FILLER.test(ahead[0][2]) && ahead.every(p => p[2].toLowerCase() === ahead[0][2].toLowerCase());
-}
 function time(s) { // "20261219210000 +0100" -> seconds
   const m = /^(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)(\d\d)\s*([+-])(\d\d)(\d\d)/.exec(s || '');
   if (!m) return 0;
@@ -196,7 +189,7 @@ async function seznam(rows, seen, ids, available) {
   const chans = [];
   for (const [id, list] of lists) {
     const name = names.get(id);
-    if (!name || !list.some(p => p[1] > now) || filler(list)) continue;
+    if (!name || !list.some(p => p[1] > now)) continue;
     const land = / SK$/.test(name) ? 'sk' : 'cz', base = name.replace(/ SK$/, '');
     let keys = L.logoKeys(base).keys.filter(k => k[0] !== '~' && k[0] !== '^' && k.length > 1);
     if (/^[čc]t\s*:?\s*d$/i.test(base)) keys = ['ctd', 'ctdecko', 'decko'];
@@ -262,7 +255,7 @@ async function fileList() {
     // Break ties consistently, independent of the order of the XMLTV records.
     for (const id of Array.from(progs.keys()).sort()) {
       const list = progs.get(id), c = chans.get(id);
-      if (!c || !list.some(p => p[1] > now) || filler(list)) continue;
+      if (!c || !list.some(p => p[1] > now)) continue;
       const raw = c.concat([id.replace(/\.[a-z0-9_]{2,12}$/i, '').replace(/\./g, ' ')]);
       const sport = sportFile || raw.some(n => SPORT.test(n));
       if (!full && !sport) continue;
