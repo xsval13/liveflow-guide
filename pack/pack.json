@@ -1,8 +1,121 @@
 {
  "v": 1,
- "rev": "202612202207",
+ "rev": "202612202212",
  "events": true,
  "logos": [
+  {
+   "n": "^DE: History",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/hd/history-hd-de.png"
+  },
+  {
+   "n": "^DE: Kabel 1 Classic",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/kabel-eins-classics-de.png"
+  },
+  {
+   "n": "^DE: Sky Sport 3\\b",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/sky-sport/sky-sport-3-de.png"
+  },
+  {
+   "n": "^DE: Sky Cinema Premieren( F?HD)?$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/custom/sky-cinema-premieren-custom-de.png"
+  },
+  {
+   "n": "^DE: Sky Cinema Classic",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/sky-cinema-classics-de.png"
+  },
+  {
+   "n": "^DE: Warner Comedy",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/warner-tv-comedy-de.png"
+  },
+  {
+   "n": "^AT: Canal\\+ Golf",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/austria/canal-plus-golf-at.png"
+  },
+  {
+   "n": "^AT: oe24",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/austria/oe24-at.png"
+  },
+  {
+   "n": "^AT: ORF 2 Steiermark",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/austria/orf-steiermark-at.png"
+  },
+  {
+   "n": "^AT: Servus ?TV",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/austria/servus-tv-at.png"
+  },
+  {
+   "n": "^DE: HSE 24",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/hse-de.png"
+  },
+  {
+   "n": "^DE: Sky Atlantic \\+1",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/sky-atlantic-de.png"
+  },
+  {
+   "n": "^DE: Sony HD",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/sony-channel-de.png"
+  },
+  {
+   "n": "^DE: Auto Motor Sport",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/auto-motor-und-sport-de.png"
+  },
+  {
+   "n": "^DE: Crime Investigation",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/crime-and-investigation-de.png"
+  },
+  {
+   "n": "^DE: Deutsches Musik",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/deutsches-musik-fernsehen-de.png"
+  },
+  {
+   "n": "^DE: E Entertainm",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/e-entertainment-de.png"
+  },
+  {
+   "n": "^DE: Folx TV",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/folx-music-television-de.png"
+  },
+  {
+   "n": "^DE: Xplore\\+",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/xplore-de.png"
+  },
+  {
+   "n": "^DE: UHD1",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/hd/uhd1-de.png"
+  },
+  {
+   "n": "^DE: SR HD$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/sr-fernsehen-de.png"
+  },
+  {
+   "n": "^AT: ORF Sports?",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/austria/orf-sport-plus-at.png"
+  },
+  {
+   "n": "^AT: R9",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/austria/r9-at.png"
+  },
+  {
+   "n": "^AT: Nick Junior",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/nick-jr-de.png"
+  },
+  {
+   "n": "^DE: FAMILY TV$",
+   "logo": "none"
+  },
+  {
+   "n": "^DE: NOW TV",
+   "logo": "none"
+  },
+  {
+   "n": "^AT: Canal\\+ Action",
+   "logo": "none"
+  },
+  {
+   "g": "^Germany - Pluto TV$",
+   "logo": "brand-pkg-pluto-tv.png",
+   "mode": "fill"
+  },
   {
    "n": "^UK: Sky Sports? Main Events?\\b",
    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/sky-sports-main-event-uk.png"
@@ -899,6 +1012,38 @@
   "ca/tsnsport4": "ca:tsn4",
   "ca/tsnsport5": "ca:tsn5",
   "ca/cnbc": "ca:cnbccanadianfeed",
-  "ca/ontario": "ca:tvo"
+  "ca/ontario": "ca:tvo",
+  "de/history": "de:thehistorychannel",
+  "de/hse24": "de:hse",
+  "de/deutschesmusikfernsehen": "at:dtmusikfernsehen",
+  "de/deutschesmusik": "at:dtmusikfernsehen",
+  "de/crimeinvestigation": "de:crimeplusinvestigation",
+  "de/skydokumentaries": "de:skydocumentaries",
+  "de/skycinemapremieren": "de:skycinemapremiere",
+  "de/skycinemaclassic": "de:skycinemaclassics",
+  "de/kabeleinsclassic": "de:kabeleinsclassics",
+  "de/sportdigital": "de:sportdigitalfussball",
+  "de/esport1": "de:esports1",
+  "de/euronewsdeutsch": "de:euronews",
+  "de/geo": "de:geotelevision",
+  "de/nickelodeon": "de:nick",
+  "de/nickcomedy": "de:nick",
+  "de/ndrhamburg": "de:ndr",
+  "de/ndrmecklenburgvorpommern": "de:ndr",
+  "de/ndrniedersachsen": "de:ndr",
+  "de/ndrschleswigholstein": "de:ndr",
+  "de/sr": "de:swrsr",
+  "at/orf2burgenland": "at:orf2",
+  "at/orf2karnten": "at:orf2",
+  "at/orf2oberosterreich": "at:orf2",
+  "at/orf2salzburg": "at:orf2",
+  "at/orf2steiermark": "at:orf2",
+  "at/orf2tirol": "at:orf2",
+  "at/orf2vorarlberg": "at:orf2",
+  "at/orfsports": "at:orfsport",
+  "at/sportdigitalfussbal": "de:sportdigitalfussball",
+  "at/sportdigital1plus": "de:sportdigital1plus",
+  "at/nickjunior": "at:nickjr",
+  "at/orf": "at:orf1"
  }
 }
