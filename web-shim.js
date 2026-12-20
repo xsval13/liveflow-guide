@@ -3,8 +3,8 @@
 const LF=(()=>{
  const local='http://127.0.0.1:47801', native=window.fetch.bind(window);
  const bus=window.BroadcastChannel?new BroadcastChannel('lf-v3'):null;
- let helper=null, token='', player=null, ext=false, busy=false, muted=false, hideTimer;
- let lastProbe=0,probePromise=null,closing=Promise.resolve(), activeSession=0;
+ let helper=null, token='', player=null, busy=false, muted=false, hideTimer;
+ let lastProbe=0,probePromise=null, activeSession=0;
  const read=(k,d='')=>{try{return localStorage.getItem(k)??d}catch{return d}};
  function put(k,v){try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,v);return true}catch{return false}}
  const auto=()=>read('lfAutoPlay')==='yes';
@@ -49,7 +49,7 @@ const LF=(()=>{
  }
  function forget(){
   activeSession++;cloudOn=false;busy=false;
-  end();closeExternal();account=raw=vault=null;deviceKey=token='';helper=null;
+  end();account=raw=vault=null;deviceKey=token='';helper=null;
   for(const k of ['lfWebKey','lfCloud','lfRemember','lfDirect','lfV3Direct','lfAutoPlay'])put(k,null);
   try{for(const k of Object.keys(localStorage))if(k.startsWith('lfTV-')||k.startsWith('lfSound-'))localStorage.removeItem(k)}catch{}
   location.replace(location.origin+'/')
@@ -100,12 +100,8 @@ const LF=(()=>{
   return account.base+'/live/'+encodeURIComponent(account.user)+'/'+encodeURIComponent(account.pass)+'/'+num+(format==='HLS'?'.m3u8':'.ts')
  }
  function active(c){return c===player&&c.seq===seq&&video===c.el&&!recovering}
- function closeExternal(){
-  if(!ext)return closing;
-  ext=false;closing=post('helper','stop',{},AbortSignal.timeout(2000)).catch(()=>{});return closing
- }
  function destroy(){
-  const c=player;player=null;closeExternal();
+  const c=player;player=null;
   if(!c)return;
   clearTimeout(c.flush);clearTimeout(c.age);c.ac.abort();
   try{c.hls?.destroy()}catch{}
@@ -183,7 +179,7 @@ const LF=(()=>{
   bus?.postMessage('play');const c=player={el,seq:t,num,format:mode,url:source(mode,num),track:saved.audio[num]||0,tracks:[],ac:new AbortController(),bytes:0,chunks:[]};
   controls();volume();
   try{
-   await closing;await probe();if(!active(c))return;
+   await probe();if(!active(c))return;
    c.route=via();c.convert=c.route==='helper'&&helper.sound&&mode==='MPEG-TS'&&read('lfSound-'+profile+num)!=='off';
    if(mode==='HLS'&&window.Hls?.isSupported())return loadHls(c);
    if(mode==='HLS'&&c.route==='direct'&&el.canPlayType('application/vnd.apple.mpegurl')){el.src=c.url;return play(c)}
@@ -196,33 +192,33 @@ const LF=(()=>{
   }catch{if(active(c))recover('Playback failed',t)}
  }
  function metrics(){
-  if(!video)return '<span class="chip">'+(ext?'VLC · MPEG-TS':'Stopped · '+mode+' selected')+'</span>';
+  if(!video)return '<span class="chip">'+('Stopped · '+mode+' selected')+'</span>';
   const c=player||{},fps=c.fps?c.fps+' fps · source':c.fpsHint?c.fpsHint+' fps · declared':rate;
   const bits=c.bits?'Video '+(c.bits/1e6).toFixed(2)+' Mbps':videoMbps?'Video ≈ '+videoMbps.toFixed(2)+' Mbps':c.declared?'Stream '+(c.declared/1e6).toFixed(2)+' Mbps':'Bitrate …';
   return [c.format||mode,c.convert?'AAC stereo':'',video.videoWidth?video.videoWidth+' × '+video.videoHeight:'',fps,bits].filter(Boolean).map(s=>'<span class="chip">'+esc(s)+'</span>').join('')
  }
  function reportVideo(){
-  if(!video)return ext?'Playing in VLC':'Select a channel to play';
+  if(!video)return 'Select a channel to play';
   const c=player||{};
   return [c.route==='helper'?'Helper 3':c.route==='cloud'?'Cloudflare relay':c.route==='direct'?'Direct':'Connecting',c.codec,c.fps?'FPS from video timestamps':c.fpsHint?'Declared FPS':frameReport(),c.bits?'Video rate from stream packets':'',lastRecovery].filter(Boolean).join(' · ')
  }
  function controls(){
   $('lfBar').hidden=!live;
-  $('lfStop').textContent=video||ext?'Stop':'Play';
-  $('lfStop').classList.toggle('paused',!video&&!ext);
+  $('lfStop').textContent=video?'Stop':'Play';
+  $('lfStop').classList.toggle('paused',!video);
   const retry=document.querySelector('#info .compactActions button[onclick="playLive()"]');
   if(retry)retry.textContent=video?'Retry':'Play'
  }
  function ready(){
-  mode=saved.routes[streamIds[id]]||'MPEG-TS';status=ext?'VLC':'Ready';program=[];guideDue=0;guideBusy=false;
-  $('screen').innerHTML='<div class="ready"><img src="largeIcon.png" alt=""><b>'+(ext?'Playing in VLC':'Select a channel')+'</b><span>'+(ext?'Click here to return to the browser':'Click to play '+channels[id][0])+'</span></div>';
+  mode=saved.routes[streamIds[id]]||'MPEG-TS';status='Ready';program=[];guideDue=0;guideBusy=false;
+  $('screen').innerHTML='<div class="ready"><img src="largeIcon.png" alt=""><b>'+('Select a channel')+'</b><span>'+('Click to play '+channels[id][0])+'</span></div>';
   details();controls();readGuide();updateGuide();rect()
  }
  function first(){if(auto())restoreRoute();else ready()}
  function stop(){
   if(!live)return;if(full)leave();end();ready();focusCurrent()
  }
- function stopPlay(){if(video||ext)stop();else restoreRoute()}
+ function stopPlay(){if(video)stop();else restoreRoute()}
  function paint(slider,out){
   slider.style.setProperty('--at',100*(slider.value-slider.min)/(slider.max-slider.min)+'%');
   $(out).textContent=slider.value+'%';
@@ -263,22 +259,6 @@ const LF=(()=>{
   appToggle();document.documentElement.requestFullscreen?.().catch(()=>{});
   showBar();controls()
  };
- async function vlc(){
-  if(!live)return;
-  await probe(true);
-  if(!helper?.vlc){
-   popup('Open in VLC','<p>Start LiveFlow Helper 3 on this PC and install VLC in Program Files. Sign in with your Manager key, then try again.</p>'+btn('Check again','LF.vlc()','on'));
-   return
-  }
-  if(m.open)m.close();if(full)leave();
-  end();const t=seq;await closing;if(t!==seq)return;
-  bus?.postMessage('play');ext=true;controls();
-  try{
-   const r=await post('helper','vlc',{url:source('MPEG-TS')},AbortSignal.timeout(6000));
-   if(!r.ok)throw Error();
-   if(seq===t){ready();toast('Opened in VLC · MPEG-TS')}
-  }catch{if(seq===t){ext=false;ready();toast('Could not open VLC. Check Helper 3.',3500)}}
- }
  function choose(i){
   const c=player;if(!c)return;
   if(c.hls&&c.hls.audioTracks[i])c.hls.audioTrack=i;
@@ -294,7 +274,7 @@ const LF=(()=>{
   popup('Audio & sync','<p class="streamName">'+channels[id][0]+'</p>'+
    btn('Re-sync at live edge','m.close();playLive()','chip')+
    (helper?.sound&&mode==='MPEG-TS'?btn(c.convert?'Use original sound':'Convert to AAC stereo','LF.sound()','chip'):'')+
-   '<label>Audio tracks</label>'+(list||'<small>No additional tracks exposed. VLC can offer more options.</small>')+btn('Open in VLC','LF.vlc()','chip'),'streamPanel')
+   '<label>Audio tracks</label>'+(list||'<small>No additional tracks exposed.</small>'),'streamPanel')
  }
  function sound(){put('lfSound-'+profile+streamIds[id],player?.convert?'off':'on');m.close();playLive()}
  function options(){
@@ -314,9 +294,9 @@ const LF=(()=>{
   }
   if(m.open||!live)return;
   const k=e.key.toLowerCase();
-  if(k==='m'||k===' '||k==='v'){
+  if(k==='m'||k===' '){
    e.preventDefault();e.stopPropagation();if(e.repeat)return;
-   if(k==='m')mute();else if(k==='v')vlc();else stopPlay()
+   if(k==='m')mute();else stopPlay()
   }
  },true);
  document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&full)leave();requestAnimationFrame(rect)});
@@ -328,7 +308,7 @@ const LF=(()=>{
    else if(!video.paused&&video.readyState>=3)video.onplaying?.()
   }
  });
- if(bus)bus.onmessage=e=>{if(e.data==='forget'){location.reload();return}if(video||ext)stop()};
+ if(bus)bus.onmessage=e=>{if(e.data==='forget'){location.reload();return}if(video)stop()};
  addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
  addEventListener('storage',e=>{if(e.key==='lfWebKey'&&e.oldValue&&!e.newValue&&live)location.reload()});
  $('lfVolume').value=read('lfVolume','90');
@@ -338,7 +318,7 @@ const LF=(()=>{
  $('lfReset').onclick=()=>{$('lfBrightness').value=100;$('lfBrightness').oninput()};
  $('lfBar').addEventListener('click',e=>{if(full&&e.detail>0)$('screen').focus({preventScroll:true})});
  brightness();volume();new ResizeObserver(rect).observe($('screen'));
- return {begin,ask,manual,menu,api,forget,first,ready,stopPlay,mute,showBar,vlc,attach,destroy,metrics,reportVideo,audio,choose,sound,options,autoplay,route,controls,gesture:()=>!!player?.gesture};
+ return {begin,ask,manual,menu,api,forget,first,ready,stopPlay,mute,showBar,attach,destroy,metrics,reportVideo,audio,choose,sound,options,autoplay,route,controls,gesture:()=>!!player?.gesture};
 })();
 api=LF.api;audioMenu=LF.audio;
 settings=(()=>{const original=settings;return ()=>{original();LF.options()}})();

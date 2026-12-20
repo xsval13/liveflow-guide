@@ -95,9 +95,6 @@
       b.onclick = function () { lfPopOut(); };
       b.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2"/><rect x="11" y="11" width="8" height="6" rx=".7" fill="currentColor" stroke="none"/></svg>');
       row.appendChild(b);
-      var v=document.createElement('button');
-      v.id='lfVlc';v.className='chip';v.title='Open in VLC';v.innerHTML='VLC <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6m0-6-10 10M10 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5"/></svg>';
-      v.onclick=function(){LF.vlc()};row.appendChild(v);
     }
   };
   var showSettings = settings;
