@@ -1,13 +1,35 @@
 // Builds the LiveFlow guide from public XMLTV files (epgshare01.online), twice a day in GitHub Actions.
-// Output (folder "out"): index.json with channel names, and one small file per channel with the
-// programmes from 3 hours ago to 36 hours ahead. The TV downloads only the file of the channel it plays.
-// Usage: node build_guide.js [folder with already downloaded *.xml.gz files]
+//
+// Countries in FULL get every channel. Every other file on epgshare01 adds only its sports channels,
+// so sport from anywhere in the world has a schedule without the guide growing with general TV.
+//
+// Output (folder "out"):
+//   guide.json        what exists: { v:2, built, lands:[...], full:[...] }
+//   idx/<land>.json   names of one country's channels: { ch:[[key, file], ...] }
+//   sport.json        sports channels of every country: { ch:[[key, land, file], ...] }
+//   ch/<file>.json    one channel's programmes, 3 hours back to 36 hours ahead: [[start, stop, title], ...]
+//   index.json        the 0.5.9–0.5.13 index (CZ, SK, UK, CA, US), kept so older app versions still work
+//   rows.json         every row, read back by the next build to keep schedules of feeds that failed
+// The TV downloads guide.json, one country index, sometimes sport.json, and one channel file.
+//
+// Usage: node build_guide.js [folder with already downloaded *.xml.gz files] [folder with the previous output]
 const fs = require('fs'), zlib = require('zlib'), path = require('path'), L = require('./logo-names.js');
 const {createHash} = require('node:crypto');
 const {execFileSync} = require('node:child_process');
-const SOURCES = { CZ1: 'cz', SK1: 'sk', UK1: 'uk', CA2: 'ca', US2: 'us' };
-const BASE = 'https://epgshare01.online/epgshare01/epg_ripper_';
+const {Readable} = require('node:stream');
+
+const FULL = ['cz', 'sk', 'uk', 'us', 'ca', 'de', 'at', 'pl', 'hu', 'se', 'no', 'dk', 'fi'];
+const LEGACY = ['cz', 'sk', 'uk', 'ca', 'us'];
+// Files that are not a country's TV: catalogues of streaming services, radio, music, religion.
+const SKIP = /^(ALL_SOURCES|PLEX|RAKUTEN|DISTROTV|AMCCHANNELS|PEACOCK|MUSICBOX|DUMMY|TBNPLUS|WHALETVPLUS|DELUXEMUSIC|AUDACY|ALJAZEERA|ASIANTELEVISION|DRAFTKINGS|viva-russia)/i;
+// Files that only carry sport: every channel counts, under the land "int".
+const SPORT_FILES = /^(BEIN|SPORTKLUB|SSPORTPLUS|THESPORTPLUS|RALLY_TV|DIRECTVSPORTS|FANDUEL|US_SPORTS)/i;
+const LAND_OF = {UK: 'uk', GB: 'uk', US: 'us', US_LOCALS: 'us', US_SPORTS: 'us', FANDUEL: 'us'};
+const SPORT = /sport|sports|espn|bein|eurosport|dazn|arena|supersport|tnt sp|premier|\bnba\b|\bnfl\b|\bnhl\b|\bmlb\b|golf|tennis|racing|motor|\bf1\b|fight|\bufc\b|\bwwe\b|box(ing)?\b|football|futbol|fútbol|calcio|ligue|liga|setanta|sportklub|sport klub|nova sport|digi sport|ziggo|viaplay|v sport|cosmote|deportes|esporte|sportv|\btsn\b|sportsnet|astro|star sports|ten sports|willow|optus|kayo|fanduel|bally|nesn|\bmsg\b|marquee|rally|motorvision|automoto|extreme|outdoor|hunting|fishing|polsat sport|canal\+ ?(sport|premier|foot)|eleven|elevensports|match|hockey|ski|cycling|velo|fussball|fußball|urheilu|fotboll|fotball|fodbold|matchi|stöd 2 sport|ssport|tivibu|sky sp|sky sport|sky racing|racing tv|at the races|premier sports|prime video|movistar|gol\b|goltv|tyc|tudn|claro sports|directv sports|win sports|sportitalia|rai sport|sport tv|benfica|porto canal|sporting tv|ziggo sport|play sports|vrt sport|rmc sport|l'equipe|equipe|ertsport|novasports|arena sport|max sport|ring|diema sport|tring sport|supersport|ss |super sport|kass|alkass|ad sport|dubai sport|abu dhabi sport|ksa sport|ssc|on time sport|t sports|ptv sports|sony (six|ten|sports)|jio|fox sports|foxtel|bt sport|tnt sports|channel 4 sport/i;
+
+const BASE = 'https://epgshare01.online/epgshare01/';
 const local = process.argv[2], out = path.join(__dirname, 'out'), now = Date.now() / 1000;
+const FROM = now - 10800, TO = now + 129600;
 
 // Both webOS guide readers accept only [a-z0-9]. Never derive a path from
 // programme order, mutable display names or the position in the channel list.
@@ -19,46 +41,47 @@ function previousGuide() {
   let dir = process.argv[3];
   if (!dir && !local && process.env.GITHUB_ACTIONS === 'true') {
     dir = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'lf-guide-'));
-    execFileSync('git', ['fetch', '--depth=1', '--no-tags', 'origin', 'refs/heads/data']);
-    execFileSync('git', ['--work-tree=' + dir, 'restore', '--source=FETCH_HEAD', '--worktree', '--', 'index.json', 'ch']);
+    try {
+      execFileSync('git', ['fetch', '--depth=1', '--no-tags', 'origin', 'refs/heads/data']);
+      execFileSync('git', ['--work-tree=' + dir, 'restore', '--source=FETCH_HEAD', '--worktree', '--', '.']);
+    } catch (e) { console.log('No previous guide:', e.message); return null; }
   }
   if (!dir) return null;
-  const index = JSON.parse(fs.readFileSync(path.join(dir, 'index.json'), 'utf8'));
-  if (!Array.isArray(index.ch)) throw Error('Invalid previous index');
-  return {dir, index};
+  const rows = fs.existsSync(path.join(dir, 'rows.json')) ? JSON.parse(fs.readFileSync(path.join(dir, 'rows.json'), 'utf8')).ch
+    : JSON.parse(fs.readFileSync(path.join(dir, 'index.json'), 'utf8')).ch;
+  if (!Array.isArray(rows)) throw Error('Invalid previous index');
+  const legacy = fs.existsSync(path.join(dir, 'index.json')) ? JSON.parse(fs.readFileSync(path.join(dir, 'index.json'), 'utf8')) : {};
+  return {dir, rows, legacy};
 }
 
-function migrate(previous, index, available) {
+// Keeps what a failed feed published last time, as long as it still has programmes ahead.
+function migrate(previous, rows, available, wanted) {
   if (!previous) return;
   const ch = path.join(previous.dir, 'ch');
-  const old = previous.index;
-  // Leave the last positional files untouched for TVs holding a six-hour index.
-  // A second build during that window must not reset or shorten the deadline.
-  const until = old.stable ? old.legacyUntil : Math.ceil(now) + 8 * 3600;
-  if (until > now) {
-    index.legacyUntil = until;
-    for (const f of fs.readdirSync(ch, {withFileTypes:true})) {
-      if (f.isFile() && /^[a-z0-9]{1,10}\.json$/.test(f.name))
-        fs.copyFileSync(path.join(ch, f.name), path.join(out, 'ch', f.name));
+  // Leave the last positional files of 0.5.9–0.5.10 untouched for TVs holding a six-hour index.
+  const old = previous.legacy;
+  if (old.legacyUntil > now) {
+    for (const f of fs.readdirSync(ch, {withFileTypes: true})) {
+      if (f.isFile() && /^[a-z0-9]{1,10}\.json$/.test(f.name)) fs.copyFileSync(path.join(ch, f.name), path.join(out, 'ch', f.name));
     }
   }
-  // A failed country feed can still use the remaining valid schedule.
-  const retained = new Set();
-  for (const row of old.ch) {
+  const retained = new Set(), keep = new Set();
+  for (const row of previous.rows) {
     const [, land, file] = row;
-    if (available.has(land) || !Object.values(SOURCES).includes(land)) continue;
-    if (!/^[a-z0-9]{1,10}$/.test(file) && !(/^[a-z]{2}[a-f0-9]{24}$/.test(file) && file.startsWith(land))) continue;
+    if (available.has(land) || !wanted.has(land)) continue;
+    if (!(/^[a-z]{2,3}[a-f0-9]{24}$/.test(file) && file.startsWith(land))) continue;
     const from = path.join(ch, file + '.json');
-    if (!fs.existsSync(from)) continue;
-    if (!retained.has(file)) {
+    if (!keep.has(file)) {
+      if (!fs.existsSync(from)) continue;
       const list = JSON.parse(fs.readFileSync(from, 'utf8'));
       if (!list.some(p => p[1] > now)) continue;
       fs.copyFileSync(from, path.join(out, 'ch', file + '.json'));
-      retained.add(file);
+      keep.add(file); retained.add(land);
     }
-    index.ch.push(row);
+    rows.push(row);
   }
-  console.log('Retained', retained.size, 'schedules for missing feeds');
+  if (keep.size) console.log('Kept', keep.size, 'schedules of feeds that failed:', [...retained].join(' '));
+  return old.legacyUntil > now ? old.legacyUntil : 0;
 }
 
 function time(s) { // "20261219210000 +0100" -> seconds
@@ -68,77 +91,149 @@ function time(s) { // "20261219210000 +0100" -> seconds
   return t - (m[7] === '+' ? 1 : -1) * (m[8] * 3600 + m[9] * 60);
 }
 function text(s) {
-  return s.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&#(\d+);/g, (a, n) => String.fromCharCode(n)).replace(/&amp;/g, '&').trim();
+  return s.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'")
+    .replace(/&#x([0-9a-f]+);/gi, (a, n) => String.fromCodePoint(parseInt(n, 16))).replace(/&#(\d+);/g, (a, n) => String.fromCodePoint(+n)).replace(/&amp;/g, '&').trim();
 }
-// UK listings shorten names: "SkySpMainEvHD", "SkySp Fball", "ComedyCentHD", "U and Dave", "Crime+Inv".
+// Listings shorten or decorate names: "SkySpMainEvHD", "SkySp Fball", "ComedyCentHD", "U and Dave", "[SVT1HD] SVT1 HD", "SK 1 HD (HR)", "Alkass_1_AR".
 function expand(s) {
-  return s.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/\bSky ?Sp\b\s*\+/g, 'Sky Sports Plus ').replace(/\bSky ?Sp\b/g, 'Sky Sports')
+  return s.replace(/^\[[^\]]*\]\s*/, '').replace(/_/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2').replace(/\bSky ?Sp\b\s*\+/g, 'Sky Sports Plus ').replace(/\bSky ?Sp\b/g, 'Sky Sports')
     .replace(/\bMain Ev\b/g, 'Main Event').replace(/\bF ?ball\b/g, 'Football').replace(/\bBox ?Off\b/g, 'Box Office').replace(/\bTNTS\b/g, 'TNT Sports')
     .replace(/\bCent\b/g, 'Central').replace(/\bDisc\.\s*/g, 'Discovery ').replace(/\bNetwrk\b|\bNet\b(?= HD|$)/g, 'Network').replace(/\bPlnt\b/g, 'Planet')
-    .replace(/\bCrime\s*\+\s*Inv\b/g, 'Crime & Investigation').replace(/^U and /, 'U&').replace(/\bLon\b/g, 'London').replace(/\bSci\b/g, 'Science').replace(/\s+/g, ' ').trim();
+    .replace(/\bCrime\s*\+\s*Inv\b/g, 'Crime & Investigation').replace(/^U and /, 'U&').replace(/\bLon\b/g, 'London').replace(/\bSci\b/g, 'Science')
+    .replace(/^SK (\d+)/, 'Sport Klub $1').replace(/\s+(AR|EN)$/, '').replace(/\s+/g, ' ').trim();
 }
-async function xml(name) {
-  if (local) return zlib.gunzipSync(fs.readFileSync(path.join(local, name + '.xml.gz'))).toString('utf8');
-  const r = await fetch(BASE + name + '.xml.gz', {signal: AbortSignal.timeout(90000)});
-  if (!r.ok) throw Error(name + ': HTTP ' + r.status);
-  return zlib.gunzipSync(Buffer.from(await r.arrayBuffer())).toString('utf8');
+// "KSMS-DT", "WNYT-TV" -> "ksms", "wnyt": the call sign the app finds in "NBC Albany New York WNYT TV".
+function callSign(s) {
+  const m = /^([KW][A-Z]{2,3})(?:[- ](?:DT\d?|TV|CD|LD|LP|D\d?|HD))?$/.exec(s.trim());
+  return m ? m[1].toLowerCase() : '';
 }
+
+function landOf(name) {
+  const code = name.replace(/\d+$/, '');
+  return LAND_OF[code] || (/^[A-Z]{2}$/.test(code) ? code.toLowerCase() : 'int');
+}
+
+// Reads one gzip XMLTV file element by element, so files of half a gigabyte (US locals) fit in memory.
+async function readXml(name, onChannel, onProgramme) {
+  let stream;
+  if (local) {
+    const f = path.join(local, 'epg_ripper_' + name + '.xml.gz'), g = path.join(local, name + '.xml.gz');
+    stream = fs.createReadStream(fs.existsSync(f) ? f : g);
+  } else {
+    const r = await fetch(BASE + 'epg_ripper_' + name + '.xml.gz', {signal: AbortSignal.timeout(300000)});
+    if (!r.ok) throw Error(name + ': HTTP ' + r.status);
+    stream = Readable.fromWeb(r.body);
+  }
+  const gz = stream.pipe(zlib.createGunzip());
+  gz.setEncoding('utf8');
+  let buf = '';
+  const re = /<channel id="([^"]+)"[^>]*>([\s\S]*?)<\/channel>|<programme ([^>]*)>([\s\S]*?)<\/programme>/g;
+  for await (const chunk of gz) {
+    buf += chunk;
+    let last = 0, m;
+    re.lastIndex = 0;
+    while ((m = re.exec(buf))) {
+      if (m[1] !== undefined) onChannel(m[1], m[2]); else onProgramme(m[3], m[4]);
+      last = re.lastIndex;
+    }
+    buf = buf.slice(last);
+    if (buf.length > 4e6) buf = buf.slice(buf.lastIndexOf('<')); // never let one broken record grow without end
+  }
+}
+
+async function fileList() {
+  if (local) return fs.readdirSync(local).filter(f => f.endsWith('.xml.gz')).map(f => f.replace(/^epg_ripper_/, '').replace(/\.xml\.gz$/, ''));
+  const r = await fetch(BASE, {signal: AbortSignal.timeout(60000)});
+  if (!r.ok) throw Error('List: HTTP ' + r.status);
+  return [...new Set([...(await r.text()).matchAll(/href="epg_ripper_([A-Za-z0-9_.-]+)\.xml\.gz"/g)].map(m => m[1]))];
+}
+
 (async () => {
   const previous = previousGuide();
-  fs.rmSync(out, { recursive: true, force: true });
-  fs.mkdirSync(path.join(out, 'ch'), { recursive: true });
-  const index = [], seen = new Set(), available = new Set(), ids = new Set();
+  fs.rmSync(out, {recursive: true, force: true});
+  fs.mkdirSync(path.join(out, 'ch'), {recursive: true});
+  fs.mkdirSync(path.join(out, 'idx'), {recursive: true});
+  const names = (await fileList()).filter(n => !SKIP.test(n)).sort();
+  const rows = [], seen = new Set(), available = new Set(), wanted = new Set(), ids = new Set();
   let files = 0, events = 0;
-  for (const [name, land] of Object.entries(SOURCES)) {
-    let t;
-    try { t = await xml(name); } catch (e) { console.log('skipped', name, e.message); continue; }
+  for (const name of names) {
+    const land = landOf(name), full = FULL.includes(land), sportFile = SPORT_FILES.test(name);
+    wanted.add(land);
     const chans = new Map(), progs = new Map();
-    for (const m of t.matchAll(/<channel id="([^"]+)"[^>]*>([\s\S]*?)<\/channel>/g)) {
-      const names = [...m[2].matchAll(/<display-name[^>]*>([\s\S]*?)<\/display-name>/g)].map(x => text(x[1]));
-      chans.set(m[1], { names, icon: (/<icon src="([^"]+)"/.exec(m[2]) || [])[1] || '' });
-    }
-    for (const m of t.matchAll(/<programme ([^>]*)>([\s\S]*?)<\/programme>/g)) {
-      const a = m[1], id = (/channel="([^"]+)"/.exec(a) || [])[1], start = time((/start="([^"]+)"/.exec(a) || [])[1]), stop = time((/stop="([^"]+)"/.exec(a) || [])[1]);
-      if (!id || !start || stop <= start || stop < now - 10800 || start > now + 129600) continue;
-      const title = text((/<title[^>]*>([\s\S]*?)<\/title>/.exec(m[2]) || [])[1] || '');
-      if (!title) continue;
-      if (!progs.has(id)) progs.set(id, []);
-      progs.get(id).push([start, stop, title.slice(0, 200)]);
-    }
+    try {
+      await readXml(name, (id, body) => {
+        const names = [...body.matchAll(/<display-name[^>]*>([\s\S]*?)<\/display-name>/g)].map(x => text(x[1]));
+        chans.set(id, names);
+      }, (a, body) => {
+        const id = (/channel="([^"]+)"/.exec(a) || [])[1];
+        if (!id) return;
+        const start = time((/start="([^"]+)"/.exec(a) || [])[1]), stop = time((/stop="([^"]+)"/.exec(a) || [])[1]);
+        if (!start || stop <= start || stop < FROM || start > TO) return;
+        const title = text((/<title[^>]*>([\s\S]*?)<\/title>/.exec(body) || [])[1] || '');
+        if (!title) return;
+        if (!progs.has(id)) progs.set(id, []);
+        progs.get(id).push([start, stop, title.slice(0, 200)]);
+      });
+    } catch (e) { console.log('skipped', name, e.message); continue; }
+    let kept = 0;
     // Break ties consistently, independent of the order of the XMLTV records.
     for (const id of Array.from(progs.keys()).sort()) {
-      const list = progs.get(id);
-      const c = chans.get(id);
+      const list = progs.get(id), c = chans.get(id);
       if (!c || !list.some(p => p[1] > now)) continue;
-      list.sort((x, y) => x[0] - y[0]);
-      const file = channelFile(land, id);
-      if (ids.has(file)) throw Error('Duplicate channel path: ' + file);
-      ids.add(file);
+      const raw = c.concat([id.replace(/\.[a-z0-9_]{2,12}$/i, '').replace(/\./g, ' ')]);
+      const sport = sportFile || raw.some(n => SPORT.test(n));
+      if (!full && !sport) continue;
+      // Nordic listings mix countries and say which: "Eurosport 1 Denmark (DK,da-DK)".
+      const tag = raw.map(n => /\(([A-Z]{2}),\s*[a-z]{2}(?:-[A-Z]{2})?\)\s*$/.exec(n)).filter(Boolean)[0];
+      const tagged = tag && /^(DK|NO|SE|FI)$/.test(tag[1]) ? tag[1].toLowerCase() : '';
+      const rowLand = sportFile && !LAND_OF[name.replace(/\d+$/, '')] ? 'int' : tagged || land;
+      if (!full && FULL.includes(rowLand) && !sport) continue;
+      const file = channelFile(rowLand, id);
+      if (ids.has(file)) continue;
       const keys = new Set();
-      const raw = c.names.concat([id.replace(/\.[a-z]{2,3}$/i, '').replace(/\./g, ' ')]);
       // The logo matcher can parse ČT:D as a country prefix or a feed suffix.
       if (land === 'cz' && raw.some(n => /^(?:[čc]t\s*:?\s*(?:d|d[eé][cč]ko)|d[eé][cč]ko)(?:\s+HD)?$/i.test(n.trim()))) {
         keys.add('ctd'); keys.add('ctdecko'); keys.add('decko');
       }
-      for (const n of raw.concat(raw.map(expand))) for (const k of L.logoKeys(n).keys) if (k[0] !== '~' && k.length > 1) keys.add(k);
-      const before = index.length;
+      for (const n of raw.concat(raw.map(expand))) {
+        for (const k of L.logoKeys(n).keys) if (k[0] !== '~' && k.length > 1) keys.add(k);
+        if (land === 'us') { const s = callSign(n); if (s) keys.add(s); }
+      }
+      const before = rows.length;
       for (const k of keys) {
-        const sig = land + ' ' + k;
+        const sig = rowLand + ' ' + k;
         if (seen.has(sig)) continue;
         seen.add(sig);
-        index.push([k, land, file]);
+        rows.push(sport ? [k, rowLand, file, 1] : name.startsWith('US_LOCALS') ? [k, rowLand, file, 0] : [k, rowLand, file]);
       }
-      if (index.length === before) continue;
+      if (rows.length === before) continue;
+      list.sort((x, y) => x[0] - y[0]);
+      ids.add(file);
       fs.writeFileSync(path.join(out, 'ch', file + '.json'), JSON.stringify(list));
-      files++;
+      files++; kept++;
       events += list.length;
-      available.add(land);
+      available.add(rowLand);
     }
-    console.log(name, chans.size, 'channels,', progs.size, 'with programmes');
+    console.log(name, '→', rowLandLabel(name, land, sportFile), chans.size, 'channels,', progs.size, 'with programmes,', kept, 'kept');
   }
   if (!files) throw Error('No current schedules. Keeping the last published guide.');
-  const result = { v: 1, stable: true, built: Math.round(now), ch: index };
-  migrate(previous, result, available);
-  fs.writeFileSync(path.join(out, 'index.json'), JSON.stringify(result));
-  console.log(files, 'channel files,', events, 'programmes,', index.length, 'names');
+  const legacyUntil = migrate(previous, rows, available, wanted);
+
+  const lands = {}, sport = [];
+  for (const r of rows) {
+    (lands[r[1]] = lands[r[1]] || []).push([r[0], r[2]]);
+    if (r[3] === 1) sport.push([r[0], r[1], r[2]]);
+  }
+  for (const land of Object.keys(lands)) fs.writeFileSync(path.join(out, 'idx', land + '.json'), JSON.stringify({ch: lands[land]}));
+  fs.writeFileSync(path.join(out, 'sport.json'), JSON.stringify({ch: sport}));
+  fs.writeFileSync(path.join(out, 'rows.json'), JSON.stringify({ch: rows}));
+  const legacy = {v: 1, stable: true, built: Math.round(now), ch: rows.filter(r => LEGACY.includes(r[1]) && r[3] !== 0).map(r => [r[0], r[1], r[2]])};
+  if (legacyUntil) legacy.legacyUntil = legacyUntil;
+  fs.writeFileSync(path.join(out, 'index.json'), JSON.stringify(legacy));
+  fs.writeFileSync(path.join(out, 'guide.json'), JSON.stringify({v: 2, built: Math.round(now), lands: Object.keys(lands).sort(), full: FULL}));
+  console.log(files, 'channel files,', events, 'programmes,', rows.length, 'names,', sport.length, 'sport names,', Object.keys(lands).length, 'countries');
 })().catch(e => { console.error(e); process.exit(1); });
+
+function rowLandLabel(name, land, sportFile) {
+  return (sportFile && !LAND_OF[name.replace(/\d+$/, '')] ? 'int' : land) + (FULL.includes(land) ? ' (all)' : ' (sport)');
+}

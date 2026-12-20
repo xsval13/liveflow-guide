@@ -5,7 +5,7 @@ var LOGO_WORDS = /^(hd|fhd|uhd|sd|hq|lq|4k|8k|hevc|h264|h265|hdr|1080|1080p|1080
 // Caribbean and Kurdish, not Argentina or Afghanistan, so they give no country hint.
 var LOGO_NOLAND = { ar: 1, af: 1, car: 1, krd: 1, pb: 1, su: 1, sw: 1, tm: 1, mlz: 1, bh: 1, lr: 1, tg: 1, ex: 1 };
 var LOGO_LAND = { gb: 'uk', eng: 'uk', usa: 'us', can: 'ca', cro: 'hr', slo: 'si', aus: 'au', bel: 'be', sui: 'ch', gre: 'gr', ire: 'ie', isr: 'il', mex: 'mx', bra: 'br', ind: 'in', jpn: 'jp', kor: 'kr', ice: 'is', ger: 'de', cze: 'cz', svk: 'sk', pol: 'pl', hun: 'hu', aut: 'at', fra: 'fr', ita: 'it', esp: 'es', ned: 'nl', rom: 'ro', cro: 'hr', srb: 'rs', bul: 'bg', swe: 'se', nor: 'no', den: 'dk', fin: 'fi', por: 'pt', tur: 'tr', rus: 'ru', ukr: 'ua' };
-var LOGO_WORDS_LAND = [[/\b(czech|cesk|cesko|czechia)/, 'cz'], [/\b(slovak|slovensk)/, 'sk'], [/\b(united kingdom|england|british|britain)/, 'uk'], [/\bcanad/, 'ca'], [/\b(united states|america)/, 'us'], [/\b(german|deutsch)/, 'de'], [/\b(austria|osterreich)/, 'at'], [/\b(polsk|poland|polish)/, 'pl'], [/\b(hungar|magyar)/, 'hu'], [/\b(france|french)/, 'fr'], [/\b(ital)/, 'it'], [/\b(spain|spanish|espan)/, 'es'], [/\b(netherland|dutch)/, 'nl']];
+var LOGO_WORDS_LAND = [[/\b(czech|cesk|cesko|czechia)/, 'cz'], [/\b(slovak|slovensk)/, 'sk'], [/\b(united kingdom|england|british|britain)/, 'uk'], [/\bcanad/, 'ca'], [/\b(united states|america)/, 'us'], [/\b(german|deutsch)/, 'de'], [/\b(austria|osterreich)/, 'at'], [/\b(polsk|poland|polish)/, 'pl'], [/\b(hungar|magyar)/, 'hu'], [/\b(france|french)/, 'fr'], [/\b(ital)/, 'it'], [/\b(spain|spanish|espan)/, 'es'], [/\b(netherland|dutch)/, 'nl'], [/\b(swed|svensk|sverige)/, 'se'], [/\b(norw|norsk|norge)/, 'no'], [/\b(denmark|danish|dansk|danmark)/, 'dk'], [/\b(finland|finnish|suomi)/, 'fi'], [/\b(portug)/, 'pt'], [/\b(turk|türk)/, 'tr'], [/\b(swiss|schweiz|switzerland)/, 'ch'], [/\b(belgi)/, 'be'], [/\b(croat|hrvat)/, 'hr'], [/\b(serbi|srbija)/, 'rs'], [/\b(australia)/, 'au'], [/\b(new zealand)/, 'nz'], [/\b(greece|greek)/, 'gr'], [/\b(romania)/, 'ro'], [/\b(ireland|irish)/, 'ie'], [/\b(brazil|brasil)/, 'br'], [/\b(mexic)/, 'mx']];
 var LOGO_ORDER = ['cz', 'sk', 'uk', 'us', 'de', 'at', 'pl', 'hu', 'int'];
 function logoPlain(s) {
   s = String(s || '').toLowerCase();
@@ -26,7 +26,7 @@ function logoParts(raw) {
   return { land: land, name: s };
 }
 // Common short forms seen in provider playlists.
-var LOGO_ALIAS = [[/\bng\b/g, 'nat geo'], [/\bnatgeo\b/g, 'nat geo'], [/\bnational geographic\b/g, 'nat geo'], [/\bf ?& ?h\b/g, 'fishing and hunting'], [/\bjoj ?\+/g, 'joj plus'], [/\bct ?:d\b/g, 'ct d'], [/\bsky sport (?=(main|premier|pl|f1|golf|arena|action|cricket|football|news|tennis|mix|racing|nfl|plus|box office)\b)/g, 'sky sports '], [/\bmain events\b/g, 'main event'], [/\bsky sports pl\b/g, 'sky sports premier league'], [/^(dajto|dajito)\b/, 'markiza dajto'], [/^doma\b/, 'markiza doma'], [/^krimi\b/, 'markiza krimi'], [/^premier sport$/, 'premier sport 1'], [/\bice cent(er|re) pass\b/g, 'center ice'], [/\bespn plus\b/g, 'espn+']];
+var LOGO_ALIAS = [[/\bng\b/g, 'nat geo'], [/\bnatgeo\b/g, 'nat geo'], [/\bnational geographic\b/g, 'nat geo'], [/\bf ?& ?h\b/g, 'fishing and hunting'], [/\bjoj ?\+/g, 'joj plus'], [/\bct ?:d\b/g, 'ct d'], [/\bsky sport (?=(main|premier|pl|f1|golf|arena|action|cricket|football|news|tennis|mix|racing|nfl|plus|box office)\b)/g, 'sky sports '], [/\bmain events\b/g, 'main event'], [/\bsky sports pl\b/g, 'sky sports premier league'], [/^(dajto|dajito)\b/, 'markiza dajto'], [/^doma\b/, 'markiza doma'], [/^krimi\b/, 'markiza krimi'], [/^premier sport$/, 'premier sport 1'], [/\bice cent(er|re) pass\b/g, 'center ice'], [/\bespn plus\b/g, 'espn+'], [/^t[ -]?home /, ''], [/\bn[ -]?tv\b/g, 'ntv'], [/\bdoku\b/g, 'docu'], [/\bpro ?7\b/g, 'prosieben'], [/\bkabel ?(1|one)\b/g, 'kabel eins'], [/\brtl ?(2|ii)\b/g, 'rtlzwei'], [/\brtl nitro\b/g, 'nitro'], [/\bard tagesschau\b/g, 'tagesschau'], [/\bsat ?1\b/g, 'sat1'], [/\bservus tv osterreich\b/g, 'servus tv']];
 function logoKey(s) {
   s = logoPlain(s);
   for (var a = 0; a < LOGO_ALIAS.length; a++) s = s.replace(LOGO_ALIAS[a][0], LOGO_ALIAS[a][1]);
@@ -42,10 +42,11 @@ function logoKeys(raw) {
   raw = String(raw || '').replace(/([a-z])(HD|FHD|UHD|4K)\b/g, '$1 $2');
   var p = logoParts(raw), base = logoPlain(p.name).replace(/[\[(][^\])]*[\])]/g, ' ').trim(), cut, out0;
   // "ITV 1  1" (feed number), "JOJ+1" / "Prima +2" (timeshift), "Sky Sport 1 UHD 4K B" (feed letter)
-  cut = base.replace(/\s+(czech|cesko|ceska|slovakia|slovensko|poland|polska|germany|deutschland|hungary|magyar|canada|usa|america|uk|cz|sk)$/, '').replace(/\s{2,}\d{1,2}$/, '').replace(/\s*\+\s*\d{1,2}$/, '').replace(/\s+[a-d]$/, '').replace(LOGO_REGION, '');
-  if (cut !== base) p.name = cut;
+  base = base.replace(/(\s+(hd|fhd|uhd|sd|hq|4k|8k|hevc|hdr|1080p|720p|50fps|p50|p25|raw|backup))+$/, '');
+  cut = base.replace(/(\s+(czech|cesko|ceska|slovakia|slovensko|poland|polska|germany|deutschland|hungary|magyar|canada|usa|america|uk|cz|sk|norway|norge|denmark|danmark|sweden|sverige|finland|suomi|austria|osterreich|nordic|nordics|scandinavia|europe|international|qatar|france|portugal|china|ireland|india|us|gb|spain|italy|netherlands|belgium|switzerland|turkey|greece|romania|serbia|croatia|australia|africa|arabia|mena))+$/, '').replace(/\s{2,}\d{1,2}$/, '').replace(/\s*\+\s*\d{1,2}$/, '').replace(/\s+[a-d]$/, '').replace(LOGO_REGION, '');
+  if (cut !== base && logoKey(cut).length >= 2 && !LOGO_WORDS.test(logoKey(cut))) p.name = cut;
   var k = logoKey(p.name), out = [k], m = /^(.*?)\s+([a-z]{2,3})$/.exec(logoPlain(p.name).replace(/[\[(][^\])]*[\])]/g, ' ').replace(/[^a-z0-9+&]+/g, ' ').trim()), land = p.land;
-  if (m && logoLand(m[2]) && m[1]) { out.push(logoKey(m[1])); land = land || logoLand(m[2]); }
+  if (m && logoLand(m[2]) && !LOGO_WORDS.test(m[2]) && m[1]) { out.push(logoKey(m[1])); land = land || logoLand(m[2]); }
   // Last resort, only for words without digits: "CBC Calgary" -> "CBC", "Telemundo Miami" -> "Telemundo".
   var words = logoPlain(p.name).replace(/[\[(][^\])]*[\])]/g, ' ').replace(/[^a-z0-9+&' ]+/g, ' ').trim().split(/\s+/).filter(function (w) { return !LOGO_WORDS.test(w); }), n;
   for (n = words.length - 1; n >= 1 && n >= words.length - 2; n--) {
