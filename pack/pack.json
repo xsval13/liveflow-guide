@@ -1,8 +1,12 @@
 {
  "v": 1,
- "rev": "202612202110",
+ "rev": "202612202114",
  "events": true,
  "logos": [
+  {
+   "n": "^UK: Sky Cinema Animation",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/sky-cinema-animation-uk.png"
+  },
   {
    "n": "^UK: Sky Documentary",
    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/sky-documentaries-uk.png"
@@ -517,6 +521,15 @@
   "ie/rte2": "ie:rtetwo",
   "ie/rtejr": "ie:rtekidsjr",
   "ie/rtenews": "ie:rtenewsnow",
-  "ie/tv3ir": "ie:virginmediaone"
+  "ie/tv3ir": "ie:virginmediaone",
+  "uk/skymoviesactionandadv": "uk:skycinemaaction",
+  "uk/skymoviescomedy": "uk:skycinemacomedy",
+  "uk/skymoviesdrama": "uk:skycinemadrama",
+  "uk/skymoviesfamily": "uk:skycinemafamily",
+  "uk/skymoviesmoderngeant": "uk:skycinemagreats",
+  "uk/skymoviespremiere": "uk:skycinemapremiere",
+  "uk/skymoviesscifi": "uk:skycinemascifiandhorror",
+  "uk/skymoviesselect": "uk:skycinemaselect",
+  "uk/skymoviesthriller": "uk:skycinemathriller"
  }
 }
