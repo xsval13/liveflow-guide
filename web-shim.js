@@ -46,7 +46,7 @@
     var x;
     try { x = new URL(u, location.href); } catch (e) { return false; }
     if (x.protocol !== 'http:' && x.protocol !== 'https:') return false;
-    if (x.host === location.host) return false;
+    if (x.host === location.host || x.host === '127.0.0.1:47800') return false;
     if (x.protocol === 'http:' && location.protocol === 'https:') return true;
     if (x.host === providerHost()) return true;
     return /\/(player_api|get|xmltv)\.php$|\/live\/[^/]+\/[^/]+\//.test(x.pathname);
@@ -59,9 +59,23 @@
     if (x.protocol === 'http:') { x.protocol = 'https:'; x.port = HTTPS_PORT[x.port] !== undefined ? HTTPS_PORT[x.port] : x.port; }
     return x.href;
   }
+  // The LiveFlow helper on this PC (LiveFlowHelper.exe) reaches the provider from your own connection,
+  // like the LG app does. When it runs, every provider request goes through it.
+  var HELPER = 'http://127.0.0.1:47800', helperOn = false;
+  function findHelper() {
+    if (!token) return;
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 2500);
+    nativeFetch(HELPER + '/ping', { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined }).then(function (r) { return r.json(); })
+      .then(function (j) { helperOn = !!(j && j.liveflow === 'helper'); })
+      .catch(function () { helperOn = false; })
+      .then(function () { clearTimeout(timer); window.lfHelper = helperOn; });
+  }
+  window.lfFindHelper = findHelper;
   function route(u) {
     if (typeof u !== 'string' || !needsRelay(u)) return u;
     var x = new URL(u, location.href);
+    if (helperOn) return HELPER + '/p/' + token + '/' + b64url(x.href);
     if (directHosts()[x.hostname]) return direct(x);
     return location.origin + '/p/' + token + '/' + b64url(x.href);
   }
@@ -88,7 +102,7 @@
     if (host) {
       var d = directHosts(); d[host] = 1;
       try { localStorage.lfDirect = JSON.stringify(d); } catch (e) {}
-      why += ' | switched to a direct connection: press Connect / check now again';
+      why += ' | the provider blocks Cloudflare: start LiveFlowHelper.exe on this PC, then press Connect / check now again';
     }
     var bar = document.getElementById('lfRelayNote');
     if (!bar) {
@@ -106,6 +120,8 @@
     if (open) open.querySelector('.lfRelayCopy').textContent = 'Relay: ' + why;
   }
   var nativeFetch = window.fetch;
+  setTimeout(findHelper, 0);
+  setInterval(function () { if (!helperOn) findHelper(); }, 15000);
   window.fetch = function (input, init) {
     if (typeof input === 'string') input = route(input);
     else if (input && input.url) { var to = route(input.url); if (to !== input.url) input = new Request(to, input); }
