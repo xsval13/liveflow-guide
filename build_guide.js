@@ -100,6 +100,7 @@ function expand(s) {
     .replace(/\bMain Ev\b/g, 'Main Event').replace(/\bF ?ball\b/g, 'Football').replace(/\bBox ?Off\b/g, 'Box Office').replace(/\bTNTS\b/g, 'TNT Sports')
     .replace(/\bCent\b/g, 'Central').replace(/\bDisc\.\s*/g, 'Discovery ').replace(/\bNetwrk\b|\bNet\b(?= HD|$)/g, 'Network').replace(/\bPlnt\b/g, 'Planet')
     .replace(/\bCrime\s*\+\s*Inv\b/g, 'Crime & Investigation').replace(/^U and /, 'U&').replace(/\bLon\b/g, 'London').replace(/\bSci\b/g, 'Science')
+    .replace(/^Sky (Action|Family|Greats|Premiere|Thriller|Drama|Animation|Disney|Select|Hits|Sc ?Fi\/Hor|Sci-Fi)\b/, 'Sky Cinema $1').replace(/\bSc ?Fi\/Hor\b/, 'Sci-Fi & Horror')
     .replace(/^SK (\d+)/, 'Sport Klub $1').replace(/\s+(AR|EN)$/, '').replace(/\s+/g, ' ').trim();
 }
 // "KSMS-DT", "WNYT-TV" -> "ksms", "wnyt": the call sign the app finds in "NBC Albany New York WNYT TV".
@@ -196,7 +197,7 @@ async function fileList() {
         keys.add('ctd'); keys.add('ctdecko'); keys.add('decko');
       }
       for (const n of raw.concat(raw.map(expand))) {
-        for (const k of L.logoKeys(n).keys) if (k[0] !== '~' && k.length > 1) keys.add(k);
+        for (const k of L.logoKeys(n).keys) if (k[0] !== '~' && k[0] !== '^' && k.length > 1) keys.add(k);
         if (land === 'us') { const s = callSign(n); if (s) keys.add(s); }
       }
       const before = rows.length;

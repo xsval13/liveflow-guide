@@ -26,7 +26,7 @@ function logoParts(raw) {
   return { land: land, name: s };
 }
 // Common short forms seen in provider playlists.
-var LOGO_ALIAS = [[/\bng\b/g, 'nat geo'], [/\bnatgeo\b/g, 'nat geo'], [/\bnational geographic\b/g, 'nat geo'], [/\bf ?& ?h\b/g, 'fishing and hunting'], [/\bjoj ?\+/g, 'joj plus'], [/\bct ?:d\b/g, 'ct d'], [/\bsky sport (?=(main|premier|pl|f1|golf|arena|action|cricket|football|news|tennis|mix|racing|nfl|plus|box office)\b)/g, 'sky sports '], [/\bmain events\b/g, 'main event'], [/\bsky sports pl\b/g, 'sky sports premier league'], [/^(dajto|dajito)\b/, 'markiza dajto'], [/^doma\b/, 'markiza doma'], [/^krimi\b/, 'markiza krimi'], [/^premier sport$/, 'premier sport 1'], [/\bice cent(er|re) pass\b/g, 'center ice'], [/\bespn plus\b/g, 'espn+'], [/^t[ -]?home /, ''], [/\bn[ -]?tv\b/g, 'ntv'], [/\bdoku\b/g, 'docu'], [/\bpro ?7\b/g, 'prosieben'], [/\bkabel ?(1|one)\b/g, 'kabel eins'], [/\brtl ?(2|ii)\b/g, 'rtlzwei'], [/\brtl nitro\b/g, 'nitro'], [/\bard tagesschau\b/g, 'tagesschau'], [/\bsat ?1\b/g, 'sat1'], [/\bservus tv osterreich\b/g, 'servus tv']];
+var LOGO_ALIAS = [[/\bng\b/g, 'nat geo'], [/\bnatgeo\b/g, 'nat geo'], [/\bnational geographic\b/g, 'nat geo'], [/\bf ?& ?h\b/g, 'fishing and hunting'], [/\bjoj ?\+/g, 'joj plus'], [/\bct ?:d\b/g, 'ct d'], [/\bsky sport (?=(main|premier|pl|f1|golf|arena|action|cricket|football|news|tennis|mix|racing|nfl|plus|box office)\b)/g, 'sky sports '], [/\bmain events\b/g, 'main event'], [/\bsky sports pl\b/g, 'sky sports premier league'], [/^(dajto|dajito)\b/, 'markiza dajto'], [/^doma\b/, 'markiza doma'], [/^krimi\b/, 'markiza krimi'], [/^premier sport$/, 'premier sport 1'], [/\bice cent(er|re) pass\b/g, 'center ice'], [/\bespn plus\b/g, 'espn+'], [/^t[ -]?home /, ''], [/\bbein sport\b/g, 'bein sports'], [/^bbc (1|one)\b/, 'bbc one'], [/^bbc (2|two)\b/, 'bbc two'], [/^bbc (3|three)\b/, 'bbc three'], [/^bbc (4|four)\b/, 'bbc four'], [/^itv$/, 'itv1'], [/\bsc ?-?fi\b/g, 'sci fi'], [/^bein (?!sports?\b|movies|series|drama|max|xtra|1|2|3)/, ''], [/\bn[ -]?tv\b/g, 'ntv'], [/\bdoku\b/g, 'docu'], [/\bpro ?7\b/g, 'prosieben'], [/\bkabel ?(1|one)\b/g, 'kabel eins'], [/\brtl ?(2|ii)\b/g, 'rtlzwei'], [/\brtl nitro\b/g, 'nitro'], [/\bard tagesschau\b/g, 'tagesschau'], [/\bsat ?1\b/g, 'sat1'], [/\bservus tv osterreich\b/g, 'servus tv']];
 function logoKey(s) {
   s = logoPlain(s);
   for (var a = 0; a < LOGO_ALIAS.length; a++) s = s.replace(LOGO_ALIAS[a][0], LOGO_ALIAS[a][1]);
@@ -39,12 +39,13 @@ function logoKey(s) {
 // Names to try, most exact first: "nova cinema cz" -> ["novacinemacz", "novacinema"].
 var LOGO_REGION = /\s+(east|west|pacific|atlantic|central|mountain|north|south|eastern|western|hd east|hd west)$/;
 function logoKeys(raw) {
-  raw = String(raw || '').replace(/([a-z])(HD|FHD|UHD|4K)\b/g, '$1 $2');
+  raw = String(raw || '').replace(/([a-z0-9])(HD|FHD|UHD|SD|4K)\b/g, '$1 $2');
   var p = logoParts(raw), base = logoPlain(p.name).replace(/[\[(][^\])]*[\])]/g, ' ').trim(), cut, out0;
   // "ITV 1  1" (feed number), "JOJ+1" / "Prima +2" (timeshift), "Sky Sport 1 UHD 4K B" (feed letter)
-  base = base.replace(/(\s+(hd|fhd|uhd|sd|hq|4k|8k|hevc|hdr|1080p|720p|50fps|p50|p25|raw|backup))+$/, '');
+  var orig = base;
+  base = base.replace(/(\s+(hd|fhd|uhd|sd|hq|4k|4s|8k|hevc|hdr|1080p|720p|50fps|p50|p25|raw|backup\d?|bkup\d?|g|l))+$/, '');
   cut = base.replace(/(\s+(czech|cesko|ceska|slovakia|slovensko|poland|polska|germany|deutschland|hungary|magyar|canada|usa|america|uk|cz|sk|norway|norge|denmark|danmark|sweden|sverige|finland|suomi|austria|osterreich|nordic|nordics|scandinavia|europe|international|qatar|france|portugal|china|ireland|india|us|gb|spain|italy|netherlands|belgium|switzerland|turkey|greece|romania|serbia|croatia|australia|africa|arabia|mena))+$/, '').replace(/\s{2,}\d{1,2}$/, '').replace(/\s*\+\s*\d{1,2}$/, '').replace(/\s+[a-d]$/, '').replace(LOGO_REGION, '');
-  if (cut !== base && logoKey(cut).length >= 2 && !LOGO_WORDS.test(logoKey(cut))) p.name = cut;
+  if (cut !== orig && logoKey(cut).length >= 2 && !LOGO_WORDS.test(logoKey(cut))) p.name = cut;
   var k = logoKey(p.name), out = [k], m = /^(.*?)\s+([a-z]{2,3})$/.exec(logoPlain(p.name).replace(/[\[(][^\])]*[\])]/g, ' ').replace(/[^a-z0-9+&]+/g, ' ').trim()), land = p.land;
   if (m && logoLand(m[2]) && !LOGO_WORDS.test(m[2]) && m[1]) { out.push(logoKey(m[1])); land = land || logoLand(m[2]); }
   // Last resort, only for words without digits: "CBC Calgary" -> "CBC", "Telemundo Miami" -> "Telemundo".
@@ -57,7 +58,14 @@ function logoKeys(raw) {
   // Numbered package channels: "ESPN Plus 01", "Sky Store 3", "BTN+ 7" -> the package's logo.
   if (words.length >= 2 && /^\d{1,3}$/.test(words[words.length - 1])) {
     var pack = logoKey(words.slice(0, -1).join(' '));
-    if (pack.length >= 3 && !/^(channel|sport|sports|tv|news)$/.test(pack)) { out.push('~' + pack); var bare = pack.replace(/(\+|plus)$/, ''); if (bare !== pack && bare.length >= 3) out.push('~' + bare); }
+    if (pack.length >= 3 && !/^(channel|sport|sports|tv|news)$/.test(pack)) { out.push('~' + pack); var bare = pack.replace(/(\+|plus)$/, ''); if (bare !== pack && bare.length >= 3) out.push('~' + bare); out.push('^' + pack); }
+    // "ESPN Play 7", "DAZN Bar 2", "Canal+ Live 3": the brand before the package word, from any country.
+    var pw = words.slice(0, -1);
+    while (pw.length > 1 && /^(play|plus|\+|live|extra|event|events|bar|ppv|pass|select|premium|max|now|go|multi|feed|stream|direct|direkt|kanal|channel)$/.test(pw[pw.length - 1])) {
+      pw = pw.slice(0, -1);
+      var brand0 = logoKey(pw.join(' '));
+      if (brand0.length >= 3) out.push('^' + brand0);
+    }
   }
   // Local stations of US and Canadian networks: "NBC Albany New York WNYT TV" -> NBC.
   var brand = /^(nbc|cbs|abc|fox|cw|pbs|ctv|cbc|city|citytv|global|telemundo|univision|my ?network ?tv)\b/.exec(words.join(' '));
@@ -116,7 +124,7 @@ function logoFind(db, name, group) {
   var near = logoNear(db, k.keys[0], land);
   if (near) k.keys.splice(1, 0, '~' + near);
   for (i = 0; i < k.keys.length; i++) {
-    key = k.keys[i]; loose = key.charAt(0) === '~'; if (loose) key = key.slice(1);
+    key = k.keys[i]; loose = key.charAt(0) === '~'; if (loose || key.charAt(0) === '^') key = key.slice(1);
     e = db[key]; if (!e) continue;
     if (loose && (!land || (' ' + e.replace(/\|/g, ' ')).indexOf(' ' + land + ' ') < 0)) continue;
     e = e.split('|'); best = ''; rank = 99;
