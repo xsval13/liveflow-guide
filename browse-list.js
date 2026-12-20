@@ -70,8 +70,8 @@ function nowAsk(list) {
     nowAsk(saved.recent.slice(0, 12).map(function (r) { return r.j; }));
   };
   var css = document.createElement('style');
-  css.textContent = '#nearby .nearNow{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:1vw;color:#8fb0d4;min-height:1.3vw}' +
+  css.textContent = '#nearby .nearNow{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:calc(1 * var(--u));line-height:1.3;color:#8fb0d4;min-height:calc(1.3 * var(--u))}' +
     '#nearby .nearNow.nowon{color:#9ee6bd}#nearby .picked .nearNow.nowon{color:#d9fbe6}' +
-    '.wide .strip small.recentNow{display:block;width:100%;overflow:hidden;text-overflow:ellipsis;min-height:1.3em}.wide .strip small.recentNow.nowon{color:#9ee6bd}';
+    '.wide .strip small.recentNow{display:block;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:calc(1.02 * var(--u));line-height:1.25;min-height:1.3em}.wide .strip small.recentNow.nowon{color:#9ee6bd}';
   document.head.appendChild(css);
 })();

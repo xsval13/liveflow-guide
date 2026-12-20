@@ -5,17 +5,18 @@
 //            mode: "force" (always) | "fill" (only when there is no built-in station logo)}]
 //            logo "none" keeps a channel on its letters instead of a wrong logo from the directory.
 //  - guide: {"land/key": "land:key"} sends a channel to another guide entry, "" turns the guide off for it
+//  - prefer: [name regex] channels whose provider listing is wrong: the LiveFlow guide is used instead
 //  - events: shows the event written in a channel's name ("[DS] (20/12) 11:40 Aalborg - Vojens",
 //            "PEACOCK 01| NFL … (2026-12-21 03:30:00)") as what is on, when there is no guide.
 var PACK_BASE = 'https://raw.githubusercontent.com/xsval13/liveflow-guide/main/pack/';
-var lfPack = { v: 0, rules: [], guide: {}, events: true };
+var lfPack = { v: 0, rules: [], guide: {}, prefer: [], events: true };
 (function () {
   var STORE = 'lfPack1';
   function re(s) { if (!s || typeof s !== 'string' || s.length > 300) return null; try { return new RegExp(s, 'i'); } catch (e) { return null; } }
   function use(p) {
     if (!p || p.v !== 1) return false;
     var rules = [];
-    (Array.isArray(p.logos) ? p.logos : []).slice(0, 400).forEach(function (r) {
+    (Array.isArray(p.logos) ? p.logos : []).slice(0, 1200).forEach(function (r) {
       if (!r || typeof r.logo !== 'string' || !/^(none|[\w.+-]+\.png|https:\/\/[^\s"'<>]+)$/.test(r.logo)) return;
       var x = { g: re(r.g), n: re(r.n), skip: re(r.skip), url: r.logo === 'none' ? '' : /^https:/.test(r.logo) ? r.logo : PACK_BASE + 'logos/' + r.logo, mode: r.logo === 'none' ? 'none' : r.mode === 'fill' ? 'fill' : 'force' };
       if (x.g || x.n) rules.push(x);
@@ -24,7 +25,8 @@ var lfPack = { v: 0, rules: [], guide: {}, events: true };
     if (p.guide && typeof p.guide === 'object') Object.keys(p.guide).slice(0, 5000).forEach(function (k) {
       var v = p.guide[k]; if (/^[a-z]{2,3}\/[a-z0-9]+$/.test(k) && typeof v === 'string' && (v === '' || /^[a-z]{2,3}:[a-z0-9]+$/.test(v))) guide[k] = v;
     });
-    lfPack = { v: p.v, rev: p.rev || '', rules: rules, guide: guide, events: p.events !== false };
+    var prefer = (Array.isArray(p.prefer) ? p.prefer : []).slice(0, 200).map(re).filter(Boolean);
+    lfPack = { v: p.v, rev: p.rev || '', rules: rules, guide: guide, prefer: prefer, events: p.events !== false };
     return true;
   }
   try { use(JSON.parse(localStorage.getItem(STORE) || 'null')); } catch (e) {}
@@ -40,8 +42,8 @@ var lfPack = { v: 0, rules: [], guide: {}, events: true };
       try { localStorage.setItem(STORE, x.responseText); } catch (e) {}
       if (before !== lfPack.rev) {
         eventCache = {};
-        // Forget "nothing on" answers so channels with a new guide fix are asked again.
-        try { nowRevision++; nowPending.clear(); nowTitles.forEach(function (v, k) { if (!v || !v.title) nowTitles.delete(k); }); } catch (e) {}
+        // Ask again what is on: a new pack can change where a channel's programme comes from.
+        try { nowRevision++; nowPending.clear(); nowTitles.clear(); } catch (e) {}
         if (typeof live !== 'undefined' && live) try { render(); details(); } catch (e) {}
       }
     };
@@ -64,6 +66,29 @@ var lfPack = { v: 0, rules: [], guide: {}, events: true };
     return '';
   };
   window.packBlocked = function (name, group) { return packLogo(name, group, 'none') === 'none'; };
+  // Guide: for channels in "prefer" the provider's own listing is skipped, so the LiveFlow guide shows.
+  window.packPrefers = function (name) {
+    name = plain(name);
+    for (var i = 0; i < lfPack.prefer.length; i++) if (lfPack.prefer[i].test(name)) return true;
+    return false;
+  };
+  function wrapApi() {
+    if (typeof api !== 'function' || api.lfPrefer) return;
+    var provider = api;
+    api = function (account, action, o) {
+      if (action === 'get_short_epg' && o && lfPack.prefer.length) {
+        var id = String(o.stream_id), name = '';
+        try { name = (logoHints[id] && logoHints[id].name) || ''; } catch (e) {}
+        if (!name) try { var j = streamIds.indexOf(id); if (j < 0) j = streamIds.indexOf(Number(id)); if (j >= 0) name = channels[j][0]; } catch (e) {}
+        if (name && packPrefers(name)) return Promise.resolve({ epg_listings: [] });
+      }
+      return provider.apply(this, arguments);
+    };
+    api.lfPrefer = true;
+  }
+  window.addEventListener('load', wrapApi);
+  setTimeout(wrapApi, 0);
+
   // Logos: pack "force" rules first, then the built-in rules, then pack "fill" rules for channels
   // without a built-in station logo. Everything that asks brandLogo (TV list, phone remote) gets it.
   var builtIn = brandLogo;
