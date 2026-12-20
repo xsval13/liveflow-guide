@@ -1,0 +1,147 @@
+{
+ "v": 1,
+ "rev": "202612202030",
+ "events": true,
+ "logos": [
+  {
+   "g": "^USA - Flo (Sport|College)$",
+   "logo": "brand-pkg-flosports.png"
+  },
+  {
+   "g": " - Prime Video$",
+   "logo": "brand-pkg-prime-video.png"
+  },
+  {
+   "g": "^Finland - VeikkausTV$",
+   "logo": "brand-pkg-veikkaus.png"
+  },
+  {
+   "g": "^United Kingdom - (League One & Two|Championship)$",
+   "logo": "brand-pkg-efl.png"
+  },
+  {
+   "g": "^Finland - Ruutu\\+$",
+   "logo": "brand-pkg-ruutu.png"
+  },
+  {
+   "g": "^USA - MILB$",
+   "logo": "brand-pkg-milb.png"
+  },
+  {
+   "g": "^USA - MLS$",
+   "logo": "brand-pkg-mls-season-pass.png"
+  },
+  {
+   "g": "^USA - Peacock$",
+   "logo": "brand-pkg-peacock.png"
+  },
+  {
+   "g": " - Disney\\+$",
+   "logo": "brand-pkg-disney-plus.png"
+  },
+  {
+   "g": " - HBO Max Sport$",
+   "logo": "brand-pkg-hbo-max.png"
+  },
+  {
+   "g": "^USA - Formula 1$",
+   "logo": "brand-pkg-f1-tv.png"
+  },
+  {
+   "g": "^USA - NCAAF$",
+   "logo": "brand-pkg-ncaa.png"
+  },
+  {
+   "g": "^Finland - MTV Urheilu\\+$",
+   "logo": "brand-pkg-mtv-urheilu.png"
+  },
+  {
+   "g": "^Spain - Liga De Campeones$",
+   "logo": "brand-pkg-liga-de-campeones.png"
+  },
+  {
+   "g": "^Canada - OHL TV$",
+   "logo": "brand-pkg-ohl.png"
+  },
+  {
+   "g": "^Finland - LeijonatTV$",
+   "logo": "brand-pkg-leijonat.png"
+  },
+  {
+   "g": "^Sweden - Sport Expressen$",
+   "logo": "brand-pkg-sport-expressen.png"
+  },
+  {
+   "g": " - DAZN( NL)?$",
+   "logo": "brand-pkg-dazn.png",
+   "mode": "fill",
+   "skip": "DAZN\\s*(\\d|Bar|Rise|Fast|NBA|PLL|Combat|Women|LaLiga|F1|Ringside)"
+  },
+  {
+   "g": "Magenta Sport$",
+   "logo": "brand-pkg-magenta-sport.png",
+   "mode": "fill"
+  }
+ ],
+ "guide": {
+  "sk/stv1": "sk:jednotka",
+  "sk/stv2": "sk:dvojka",
+  "sk/rtvssport": "cz:rtvssport",
+  "sk/canalplussport2": "cz:canalplussport2",
+  "sk/canalplussport3": "cz:canalplussport3",
+  "sk/discovery": "sk:discoverychannel",
+  "sk/kanal1sport": "cz:kanal1sport",
+  "sk/sport1": "cz:sport1",
+  "cz/discovery": "cz:discoverychannel",
+  "cz/disney": "cz:disneychannel",
+  "cz/disneyjr": "cz:disneyjunior",
+  "cz/golf": "cz:golfchannel",
+  "cz/seznam": "cz:seznamcz",
+  "cz/rtvs24": "cz:stvr24",
+  "uk/itvbe": "",
+  "uk/tntsportultimate": "uk:tntsportsultimate",
+  "uk/tntsport1": "uk:tntsports1",
+  "uk/tntsport2": "uk:tntsports2",
+  "uk/tntsport3": "uk:tntsports3",
+  "uk/premiersport1": "uk:premiersports1",
+  "uk/premiersport2": "uk:premiersports2",
+  "uk/bbconescotland": "uk:bbconescot",
+  "uk/bbconewales": "uk:bbconewal",
+  "uk/bbctwowales": "uk:bbctwowal",
+  "uk/bbcone1": "uk:bbcone",
+  "uk/bbcone2": "uk:bbcone",
+  "uk/lfc": "uk:lfctv",
+  "uk/cnbcnews": "uk:cnbc",
+  "ca/ctvlife": "ca:ctvlifechannel",
+  "ca/ctvcomedy": "ca:ctvcomedychannel",
+  "ca/ctvscifi": "ca:ctvscifichannel",
+  "ca/discovery": "ca:discoverychannel",
+  "ca/disney": "ca:disneychannel",
+  "ca/foxnews": "ca:foxnewschannel",
+  "ca/golf": "ca:golfchannel",
+  "ca/smithsonian": "ca:smithsonianchannel",
+  "ca/ytve": "ca:ytv",
+  "ca/cbclgary": "ca:cbccalgary",
+  "ca/ctvlgary": "ca:ctvcalgary",
+  "ca/hpitvint": "ca:hpitv",
+  "de/skysporttopevents": "de:skysporttopevent",
+  "at/servustv": "at:servus",
+  "at/orf2wien": "at:orf2",
+  "at/melodieneu": "at:melodie",
+  "us/fanduelsportsindianna": "us:fanduelsportsindiana",
+  "us/cbssportnetwork": "us:cbssportsnetwork",
+  "us/cheddarnews": "us:cheddar",
+  "us/discoveryfamily": "us:discoveryfamilychannel",
+  "us/discoverylife": "us:discoverylifechannel",
+  "us/foxnews": "us:foxnewschannel",
+  "us/fxmovie": "us:fxmoviechannel",
+  "us/fyi": "us:fyichannel",
+  "us/hallmark": "us:hallmarkchannel",
+  "us/nbcsport": "us:nbcsports",
+  "us/disneyjr": "us:disneyjunior",
+  "us/cinemaxactionmax": "us:cinemaxaction",
+  "us/beinsportsxtra": "",
+  "us/beinsports7": "",
+  "us/nba1": ""
+ }
+}
