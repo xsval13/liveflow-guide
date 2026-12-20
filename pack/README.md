@@ -13,3 +13,4 @@ kept on the device. Changes here reach the apps without a new version.
 - Bump `rev` with every change.
 
 - `prefer`: list of channel-name patterns whose provider listing is wrong. The app skips the provider's own programme for them and shows the LiveFlow guide instead (LG 0.5.28 / web 0.6.9 and later).
+- `lands`: `[group regex, country]` pairs for groups the app does not recognise (e.g. `Malaysia` → `my`), used for logos and the guide (LG 0.5.29 / web 0.6.9 and later).

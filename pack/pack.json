@@ -1,8 +1,272 @@
 {
  "v": 1,
- "rev": "202612202312",
+ "rev": "202612202320",
  "events": true,
  "logos": [
+  {
+   "n": "^SE: WILD\\b",
+   "logo": "none"
+  },
+  {
+   "n": "^SE: Vision Sverige",
+   "logo": "none"
+  },
+  {
+   "n": "^SE: Malmo FF",
+   "logo": "none"
+  },
+  {
+   "n": "^NO: TV1$",
+   "logo": "none"
+  },
+  {
+   "n": "^NO: Vision Norge",
+   "logo": "none"
+  },
+  {
+   "n": "^DK: TV2 Comedy",
+   "logo": "none"
+  },
+  {
+   "n": "^DK: Viaplay Xtra",
+   "logo": "none"
+  },
+  {
+   "n": "^DK: TV Øst",
+   "logo": "none"
+  },
+  {
+   "n": "^NL: Canal\\+ Action",
+   "logo": "none"
+  },
+  {
+   "n": "^NL: 100% TV",
+   "logo": "none"
+  },
+  {
+   "n": "^NL: TV OOST",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/netherlands/rtv-oost-nl.png"
+  },
+  {
+   "n": "^NL: TV WEST",
+   "logo": "none"
+  },
+  {
+   "n": "^NL: Formula 1 TV",
+   "logo": "none"
+  },
+  {
+   "n": "^FI: Alpha HD",
+   "logo": "none"
+  },
+  {
+   "n": "^FI: STAR HD",
+   "logo": "none"
+  },
+  {
+   "n": "^FI: TV ?7\\b",
+   "logo": "none"
+  },
+  {
+   "n": "^NZ: Sky Sports? 1\\b",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/new-zealand/sky-sport-1-nz.png"
+  },
+  {
+   "n": "^NZ: Sky Sports? 2\\b",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/new-zealand/sky-sport-2-nz.png"
+  },
+  {
+   "n": "^NZ: Sky Sports? 3\\b",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/new-zealand/sky-sport-3-nz.png"
+  },
+  {
+   "n": "^AU: Club$",
+   "logo": "none"
+  },
+  {
+   "n": "^AU: Max$",
+   "logo": "none"
+  },
+  {
+   "n": "^AU: Kids$",
+   "logo": "none"
+  },
+  {
+   "n": "^AU: 7 News",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/australia/seven-au.png"
+  },
+  {
+   "n": "^AU: TV12",
+   "logo": "none"
+  },
+  {
+   "n": "^NZ: ESPN FHD$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/australia/espn-au.png"
+  },
+  {
+   "n": "^HU: Canal\\+ Action",
+   "logo": "none"
+  },
+  {
+   "n": "^SG: M Live",
+   "logo": "none"
+  },
+  {
+   "n": "^SG: CH-8$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/singapore/channel-8-sg.png"
+  },
+  {
+   "n": "^SG: Mediacorp 8",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/singapore/channel-8-sg.png"
+  },
+  {
+   "n": "^SG: CH-5$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/singapore/channel-5-sg.png"
+  },
+  {
+   "n": "^SG: CH-U$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/singapore/channel-u-sg.png"
+  },
+  {
+   "n": "^SG: KTV",
+   "logo": "none"
+  },
+  {
+   "n": "^SG: ONE HD",
+   "logo": "none"
+  },
+  {
+   "n": "^SG: Sun TV",
+   "logo": "none"
+  },
+  {
+   "n": "^SG: tvN\\b",
+   "logo": "none"
+  },
+  {
+   "n": "^AU: Movies Family",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/australia/foxtel-movies/foxtel-movies-family-au.png"
+  },
+  {
+   "n": "^AU: 10 Drama",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/australia/network-10-drama-au.png"
+  },
+  {
+   "n": "^AU: 10 Comedy",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/australia/network-10-comedy-au.png"
+  },
+  {
+   "n": "^AU: SBS Movies",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/australia/sbs-world-movies-au.png"
+  },
+  {
+   "n": "^AU: 7$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/australia/seven-au.png"
+  },
+  {
+   "n": "^AU: 9 HD$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/australia/nine-au.png"
+  },
+  {
+   "n": "^MLZ: ASTRO PREMIERE LEAGUE FHD",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/malaysia/astro-premier-league-my.png"
+  },
+  {
+   "n": "^MLZ: ASTRO PREMIERE LEAGUE 2",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/malaysia/astro-premier-league-2-my.png"
+  },
+  {
+   "n": "^MLZ: ASTRO PREMIERE LEAGUE 3",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/malaysia/astro-premier-league-3-my.png"
+  },
+  {
+   "n": "^MLZ: ASTRO BOLA FHD",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/malaysia/astro-arena-bola-my.png"
+  },
+  {
+   "n": "^MLZ: ASTRO BOLA 2",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/malaysia/astro-arena-bola-2-my.png"
+  },
+  {
+   "n": "^(NL|SG): Paramount",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/international/paramount-channel-hd-int.png"
+  },
+  {
+   "n": "^SG: Smithsonian",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/smithsonian-channel-uk.png"
+  },
+  {
+   "n": "^NL: Nick Hits",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/nick-music-us.png"
+  },
+  {
+   "n": "^NL: Discover Science",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/netherlands/discovery-science-nl.png"
+  },
+  {
+   "n": "^NL: E! entert",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/netherlands/e-entertainment-nl.png"
+  },
+  {
+   "n": "^NL: Djazz",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/netherlands/stingray-djazz-nl.png"
+  },
+  {
+   "n": "^NL: KIJK 538",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/netherlands/tv-538-nl.png"
+  },
+  {
+   "n": "^NL: L1 Limburg",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/netherlands/l1-tv-nl.png"
+  },
+  {
+   "n": "^NL: NOORD$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/netherlands/rtv-noord-nl.png"
+  },
+  {
+   "n": "^NL: TV RIJNMOND",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/netherlands/rtv-rijnmond-nl.png"
+  },
+  {
+   "n": "^NL: Zeeland",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/netherlands/omroep-zeeland-nl.png"
+  },
+  {
+   "n": "^NL: Flevoland",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/netherlands/omroep-flevoland-nl.png"
+  },
+  {
+   "n": "^NL: Frys",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/netherlands/omrop-fryslan-nl.png"
+  },
+  {
+   "n": "^NL: BO$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/netherlands/omroep-brabant-nl.png"
+  },
+  {
+   "n": "^NL: DanceTrippin",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/netherlands/dance-television-nl.png"
+  },
+  {
+   "n": "^NZ: Maori",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/new-zealand/maori-television-nz.png"
+  },
+  {
+   "n": "^NZ: DUKE",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/new-zealand/tvnz-duke-nz.png"
+  },
+  {
+   "n": "^HU: Minimax",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/hungary/minimax-hu.png"
+  },
+  {
+   "n": "^HU: Mozi$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/hungary/magyar-mozi-tv-hu.png"
+  },
+  {
+   "n": "^HU: Magyar Slager",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/hungary/slager-tv-hu.png"
+  },
   {
    "n": "^PL: AMC\\b",
    "logo": "none"
@@ -1134,9 +1398,163 @@
   "pl/extremesports": "pl:extremechannel",
   "pl/canalplus": "pl:canal",
   "pl/canalplus1": "pl:canal",
-  "pl/nationalgeo": "pl:natgeo"
+  "pl/nationalgeo": "pl:natgeo",
+  "se/svt1dalarna": "se:svt1",
+  "se/svt2dalarna": "se:svt2",
+  "se/svt1gavleborg": "se:svt1",
+  "se/svt2gavleborg": "se:svt2",
+  "se/svt1jamtland": "se:svt1",
+  "se/svt2jamtland": "se:svt2",
+  "se/svt1jonkoping": "se:svt1",
+  "se/svt2jonkoping": "se:svt2",
+  "se/svt1norrbotten": "se:svt1",
+  "se/svt2norrbotten": "se:svt2",
+  "se/svt1skane": "se:svt1",
+  "se/svt2skane": "se:svt2",
+  "se/svt1smaland": "se:svt1",
+  "se/svt2smaland": "se:svt2",
+  "se/svt1varmland": "se:svt1",
+  "se/svt2varmland": "se:svt2",
+  "se/svt1vast": "se:svt1",
+  "se/svt2vast": "se:svt2",
+  "se/svt1vasterbotten": "se:svt1",
+  "se/svt2vasterbotten": "se:svt2",
+  "se/svt1vasternorrland": "se:svt1",
+  "se/svt2vasternorrland": "se:svt2",
+  "se/svt1orebro": "se:svt1",
+  "se/svt2orebro": "se:svt2",
+  "se/svt1ost": "se:svt1",
+  "se/svt2ost": "se:svt2",
+  "se/svt24b": "se:svt24",
+  "se/svtbarnkanalen": "se:svtbarn",
+  "se/sjuan7": "se:sjuan",
+  "se/viasatexplorer": "se:viasatexplore",
+  "no/nrk1lydtekst": "no:nrk1",
+  "no/nrk1undertekst": "no:nrk1",
+  "no/nrk1innlandet": "no:nrk1",
+  "no/nrk1midtnytt": "no:nrk1",
+  "no/nrk1mreogromsdal": "no:nrk1",
+  "no/nrk1nordland": "no:nrk1",
+  "no/nrk1nordnytt": "no:nrk1",
+  "no/nrk1srlandet": "no:nrk1",
+  "no/nrk1vestfoldogtelemark": "no:nrk1",
+  "no/nrk1vestlandsrevyen": "no:nrk1",
+  "no/nrk1ostlandssendingen": "no:nrk1",
+  "no/nrk1ostafjells": "no:nrk1",
+  "no/nrk2lydtekst": "no:nrk2",
+  "no/nrk2undertekst": "no:nrk2",
+  "no/nrk3lydtekst": "no:nrk3",
+  "no/nrk3super": "no:nrk3",
+  "no/norge": "no:tvnorge",
+  "no/discovery": "no:discoverychannel",
+  "no/discoveryinvestigation": "no:investigationdiscovery",
+  "no/nationalgeo": "no:natgeo",
+  "no/rikstotodirekte": "no:rikstoto",
+  "dk/dr1syn": "dk:dr1synstolkning",
+  "dk/dr2syn": "dk:dr2synstolkning",
+  "fi/discoveryinvestigation": "fi:investigationdiscovery",
+  "fi/star": "fi:starchannel",
+  "nl/ziggosport": "nl:ziggosport1",
+  "nl/veronica": "nl:veronicadisney",
+  "nl/veronicadisnery": "nl:veronicadisney",
+  "nl/100": "nl:100nl",
+  "nl/192": "nl:192tv",
+  "nl/discoverychannel": "nl:discovery",
+  "nl/discoverscience": "nl:discoveryscience",
+  "nl/flevoland": "nl:omroepflevoland",
+  "nl/frys": "nl:omropfryslan",
+  "nl/historychannelnl": "nl:history",
+  "nl/duck": "nl:ducktv",
+  "nl/noord": "nl:rtvnoord",
+  "nl/out": "nl:outtv",
+  "nl/538": "nl:tv538",
+  "nl/kijk538": "nl:tv538",
+  "nl/rijnmond": "nl:rtvrijnmond",
+  "nl/zeelandtelevisie": "nl:omroepzeeland",
+  "nl/npopolitieksport": "nl:npopolitiekennieuws",
+  "nz/skysports1": "nz:skysport1",
+  "nz/skysports2": "nz:skysport2",
+  "nz/skysports3": "nz:skysport3",
+  "nz/skysports4": "nz:skysport4",
+  "nz/skysports5": "nz:skysport5",
+  "nz/skysports6": "nz:skysport6",
+  "nz/skysports7": "nz:skysport7",
+  "nz/skysports8": "nz:skysport8",
+  "nz/skysports9": "nz:skysport9",
+  "nz/duke": "nz:tvnzduke",
+  "au/7": "au:7sydney",
+  "au/7flix": "au:7flixsydney",
+  "au/7mate": "au:7matesydney",
+  "au/7two": "au:7twosydney",
+  "au/9gem": "au:9gemsydney",
+  "au/9go": "au:9gosydney",
+  "au/9life": "au:9lifesydney",
+  "au/9rush": "au:9rushsydney",
+  "au/abckids": "au:abckidssydney",
+  "au/abcnews": "au:abcnewssydney",
+  "au/nitv": "au:nitvsydney",
+  "au/sbs": "au:sbssydney",
+  "au/sbsfood": "au:sbsfoodsydney",
+  "au/sbsviceland": "au:sbsvicelandsydney",
+  "au/sbsworldmovies": "au:sbsworldmoviessydney",
+  "au/sbsmovies": "au:sbsworldmoviessydney",
+  "au/moviesfamily": "au:foxtelmoviesfamily",
+  "au/9": "au:9sydney",
+  "au/10": "au:10sydney",
+  "au/abc": "au:abcsydney",
+  "hu/discoveryid": "hu:investigationdiscovery",
+  "hu/history": "hu:historychannel",
+  "hu/minimaxc8": "hu:minimax",
+  "hu/ozonenetwork": "hu:ozonetv",
+  "sg/hubsport1": "sg:hubsports1",
+  "sg/hubsport2": "sg:hubsports2",
+  "sg/hubsport3": "sg:hubsports3",
+  "sg/hubsport4": "sg:hubsports4",
+  "sg/hubsport5": "sg:hubsports5",
+  "sg/hubsport6": "sg:hubsports6",
+  "sg/hubsport7": "sg:hubsports7",
+  "sg/hubsport8": "sg:hubsports8",
+  "sg/mediacorp8": "sg:ch8",
+  "sg/adithyatv": "sg:adithya",
+  "sg/cnbc": "sg:cnbcasia",
+  "sg/gmalifetv": "sg:gmalife",
+  "sg/gmapinoytv": "sg:gmapinoy",
+  "sg/nickelodeon": "sg:nickelodeonasia",
+  "sg/tvbxinghechannel": "sg:tvbxinghe",
+  "sg/dw": "sg:deutschewelle",
+  "sg/channelnewsasia": "sg:cna",
+  "sg/sonyentertainmenttelevision": "sg:set",
+  "sg/dragontv": "sg:dragonintl",
+  "sg/cti": "sg:ctiasia",
+  "my/astrosupersports": "my:astrosports",
+  "my/astroarenabola": "my:arenabola",
+  "my/astroarenabola2": "my:arenabola2",
+  "my/astropremiereleague": "my:astropremierleague",
+  "my/astropremiereleague2": "my:astropremierleague2",
+  "my/astropremiereleague3": "my:astropremierleague3",
+  "my/astropremiereleague4": "my:astropremierleague4",
+  "my/astrobola": "my:arenabola",
+  "my/astrobola2": "my:arenabola2",
+  "my/astrosupersportsplus": "my:astrosportsplus",
+  "my/astrosportplus": "my:astrosportsplus",
+  "my/aljazeera": "my:aljazeeraenglish",
+  "my/beinsports": "my:beinsports1",
+  "my/crimeplusinvestigation": "my:crimeandinvestigation",
+  "my/discovery": "my:discoverychannel",
+  "my/dw": "my:dwenglish",
+  "my/moonbugkids": "my:moonbug",
+  "my/astroboo": "my:boo",
+  "my/astroquanjia": "my:astroqj",
+  "my/astrothangathirai": "my:abomoviesthangathirai",
+  "my/afn": "my:asianfoodnetwork"
  },
  "prefer": [
   "^UK: TNT Sports? Ultimate"
+ ],
+ "lands": [
+  [
+   "^Malaysia\\b",
+   "my"
+  ]
  ]
 }
