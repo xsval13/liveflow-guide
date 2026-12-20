@@ -2,7 +2,7 @@
 //  - Text size (Settings), kept in this browser.
 //  - Column widths can be dragged; double-click a grip to reset.
 //  - The picture can pop out into its own window (picture-in-picture), sized freely and kept on top.
-//  - Footer and Shortcuts show keyboard keys instead of the TV remote's colour buttons.
+//  - Keep keyboard shortcuts active without displaying hints.
 (function () {
   var SIZES = [0.72, 0.8, 0.88, 0.94, 1, 1.07, 1.15, 1.25, 1.4];
   var DEFAULT_SIZE = 4, DEFAULT_COLS = [20, 30];
@@ -84,20 +84,7 @@
     else if (e.keyCode === 80) { e.preventDefault(); lfPopOut(); }
   }, true);
 
-  // ---- Footer hints and Shortcuts ----
-  function k(key, text) { return '<kbd>' + key + '</kbd>' + text + '<span class="gap"></span>'; }
-  hints = function () {
-    $('keys').innerHTML = full
-      ? k('↑ ↓', 'Browse') + k('Enter', 'Watch') + k('←', 'Recent') + k('→', 'Info') + k('A', 'Audio') + k('P', 'Separate window') + k('Esc', 'Back to list')
-      : k('Enter', 'Preview / full screen') + k('F', 'Favourite') + k('R', 'Recent') + k('G', 'Guide') + k('A', 'Audio') + k('I', 'Info') + k('P', 'PiP') + k('/', 'Search');
-  };
-  help = function () {
-    popup('Keyboard &amp; mouse',
-      '<p><b>Mouse</b> · Click a channel to preview it, click it again (or the picture) for full screen. Drag the lines between the columns to resize them; double-click a line to reset.</p>' +
-      '<p><b>Keys</b> · ↑ ↓ ← → move, Enter selects, Esc goes back. PgUp / PgDn change channel. Type a channel number and press Enter; 0 or Q switches back to the previous channel.</p>' +
-      '<p>F favourite · R recent · G guide · A audio · I stream info · P picture in a separate window · / search all channels.</p>' +
-      '<p>M mute · Space stop / play · V open in VLC. Text size and autoplay are in Settings.</p>' + btn('Close', 'm.close()', 'on'));
-  };
+  hints=function(){};
   var showDetails = details;
   details = function () {
     showDetails();
@@ -106,7 +93,11 @@
       var b = document.createElement('button'); b.id = 'lfPopBtn'; b.className = 'chip';
       b.textContent = document.pictureInPictureElement ? 'Window back' : 'Separate window';
       b.onclick = function () { lfPopOut(); };
+      b.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2"/><rect x="11" y="11" width="8" height="6" rx=".7" fill="currentColor" stroke="none"/></svg>');
       row.appendChild(b);
+      var v=document.createElement('button');
+      v.id='lfVlc';v.className='chip';v.title='Open in VLC';v.innerHTML='VLC <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6m0-6-10 10M10 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5"/></svg>';
+      v.onclick=function(){LF.vlc()};row.appendChild(v);
     }
   };
   var showSettings = settings;

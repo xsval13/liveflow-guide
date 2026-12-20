@@ -209,7 +209,7 @@ const LF=(()=>{
  function controls(){
   $('lfBar').hidden=!live;
   $('lfStop').textContent=video||ext?'Stop':'Play';
-  $('lfFull').textContent=full?'Exit full screen':'Full screen';
+  $('lfStop').classList.toggle('paused',!video&&!ext);
   const retry=document.querySelector('#info .compactActions button[onclick="playLive()"]');
   if(retry)retry.textContent=video?'Retry':'Play'
  }
@@ -223,9 +223,23 @@ const LF=(()=>{
   if(!live)return;if(full)leave();end();ready();focusCurrent()
  }
  function stopPlay(){if(video||ext)stop();else restoreRoute()}
+ function paint(slider,out){
+  slider.style.setProperty('--at',100*(slider.value-slider.min)/(slider.max-slider.min)+'%');
+  $(out).textContent=slider.value+'%';
+  slider.setAttribute('aria-valuetext',slider.value+'%')
+ }
+ function brightness(){
+  const s=$('lfBrightness');
+  document.documentElement.style.setProperty('--lfLight',s.value+'%');
+  paint(s,'lightNum')
+ }
  function volume(){
-  if(video){video.volume=+$('lfVolume').value/100;video.muted=muted}
-  $('lfMute').textContent=muted||!+$('lfVolume').value?'Unmute':'Mute'
+  const s=$('lfVolume'),b=$('lfMute'),off=muted||+s.value===0;
+  if(video){video.volume=+s.value/100;video.muted=muted}
+  b.classList.toggle('off',off);b.title=off?'Unmute':'Mute';
+  b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',String(off));
+  paint(s,'volNum');
+  if(muted){$('volNum').textContent='0%';s.style.setProperty('--at','0%')}
  }
  function mute(){
   if(!+$('lfVolume').value){$('lfVolume').value=60;muted=false}else muted=!muted;
@@ -292,7 +306,8 @@ const LF=(()=>{
  function autoplay(){put('lfAutoPlay',auto()?'no':'yes');settings();m.scrollTop=m.scrollHeight}
  function route(){put('lfV3Direct',read('lfV3Direct')==='yes'?'no':'yes');settings();m.scrollTop=m.scrollHeight;toast('Applies on the next request')}
  window.addEventListener('keydown',e=>{
-  if(e.ctrlKey||e.altKey||e.metaKey||e.target.closest('#lfBar')){e.stopPropagation();return}
+  if(e.ctrlKey||e.altKey||e.metaKey||(e.target.closest('#lfBar')&&['ArrowRight','ArrowLeft','Enter',' '].includes(e.key))){e.stopPropagation();return}
+  if(full&&e.target.closest('#lfBar')&&['ArrowUp','ArrowDown'].includes(e.key))$('screen').focus({preventScroll:true});
   if(e.target.tagName==='INPUT'){
    if(e.target.closest('form')&&e.key!=='Escape')e.stopPropagation();
    return
@@ -318,7 +333,11 @@ const LF=(()=>{
  addEventListener('storage',e=>{if(e.key==='lfWebKey'&&e.oldValue&&!e.newValue&&live)location.reload()});
  $('lfVolume').value=read('lfVolume','90');
  $('lfVolume').oninput=()=>{muted=false;put('lfVolume',$('lfVolume').value);volume()};
- volume();new ResizeObserver(rect).observe($('screen'));
+ $('lfBrightness').value=read('lfBrightness','100');
+ $('lfBrightness').oninput=()=>{put('lfBrightness',$('lfBrightness').value);brightness()};
+ $('lfReset').onclick=()=>{$('lfBrightness').value=100;$('lfBrightness').oninput()};
+ $('lfBar').addEventListener('click',e=>{if(full&&e.detail>0)$('screen').focus({preventScroll:true})});
+ brightness();volume();new ResizeObserver(rect).observe($('screen'));
  return {begin,ask,manual,menu,api,forget,first,ready,stopPlay,mute,showBar,vlc,attach,destroy,metrics,reportVideo,audio,choose,sound,options,autoplay,route,controls,gesture:()=>!!player?.gesture};
 })();
 api=LF.api;audioMenu=LF.audio;
