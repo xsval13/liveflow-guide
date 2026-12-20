@@ -96,7 +96,7 @@ function text(s) {
 }
 // Listings shorten or decorate names: "SkySpMainEvHD", "SkySp Fball", "ComedyCentHD", "U and Dave", "[SVT1HD] SVT1 HD", "SK 1 HD (HR)", "Alkass_1_AR".
 function expand(s) {
-  return s.replace(/^\[[^\]]*\]\s*/, '').replace(/_/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2').replace(/\bSky ?Sp\b\s*\+/g, 'Sky Sports Plus ').replace(/\bSky ?Sp\b/g, 'Sky Sports')
+  return s.replace(/^\[[^\]]*\]\s*/, '').replace(/^NEW_/, '').replace(/_(ENGLISH|FRENCH)?_?DIGITAL.*$/i, '').replace(/_/g, ' ').replace(/-/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2').replace(/\bSky ?Sp\b\s*\+/g, 'Sky Sports Plus ').replace(/\bSky ?Sp\b/g, 'Sky Sports')
     .replace(/\bMain Ev\b/g, 'Main Event').replace(/\bF ?ball\b/g, 'Football').replace(/\bBox ?Off\b/g, 'Box Office').replace(/\bTNTS\b/g, 'TNT Sports')
     .replace(/\bCent\b/g, 'Central').replace(/\bDisc\.\s*/g, 'Discovery ').replace(/\bNetwrk\b|\bNet\b(?= HD|$)/g, 'Network').replace(/\bPlnt\b/g, 'Planet')
     .replace(/\bCrime\s*\+\s*Inv\b/g, 'Crime & Investigation').replace(/^U and /, 'U&').replace(/\bLon\b/g, 'London').replace(/\bSci\b/g, 'Science')
