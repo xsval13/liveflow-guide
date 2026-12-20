@@ -3,6 +3,8 @@
 // Countries in FULL get every channel. Every other file on epgshare01 adds only its sports channels,
 // so sport from anywhere in the world has a schedule without the guide growing with general TV.
 //
+// Czech and Slovak channels also get Czech listings from tv.seznam.cz (see seznam()).
+//
 // Output (folder "out"):
 //   guide.json        what exists: { v:2, built, lands:[...], full:[...] }
 //   idx/<land>.json   names of one country's channels: { ch:[[key, file], ...] }
@@ -142,6 +144,78 @@ async function readXml(name, onChannel, onProgramme) {
   }
 }
 
+// Czech listings from tv.seznam.cz: Czech titles for Czech and Slovak channels. The epgshare01 file for CZ
+// also carries Croatian, Polish, Hungarian and German feeds under the same names (Sport1, Nickelodeon,
+// Eurosport…), so these rows come first and win for land "cz". A failure here never stops the build.
+const SZN = 'https://tv.seznam.cz/api/', SZN_HEADERS = {Accept: 'application/vnd.seznam.tv.api+hal+json;profile=web;version=1', 'User-Agent': 'LiveFlowGuide/1.0 (personal TV guide)'};
+async function sznJson(p) {
+  for (let t = 0; t < 3; t++) {
+    try {
+      const r = await fetch(SZN + p, {headers: SZN_HEADERS, signal: AbortSignal.timeout(30000)});
+      if (r.ok) return await r.json();
+      if (r.status < 500) throw Error('HTTP ' + r.status);
+    } catch (e) { if (t === 2) throw e; }
+    await new Promise(r => setTimeout(r, 2000 * (t + 1)));
+  }
+}
+function pragueDay(sec) { return new Date(sec * 1000).toLocaleDateString('sv-SE', {timeZone: 'Europe/Prague'}); }
+let sznEvents = 0;
+async function seznam(rows, seen, ids, available) {
+  if (local && !process.env.SEZNAM) return 0;
+  const types = await sznJson('channel_types');
+  const idList = [...new Set(types._embedded['tv:channel_type'].flatMap(t => t.channels))].sort((a, b) => a - b);
+  const names = new Map(), lists = new Map();
+  const days = [...new Set([now - 10800, now, now + 86400, now + 129600].map(pragueDay))];
+  for (let i = 0; i < idList.length; i += 25) {
+    const part = idList.slice(i, i + 25);
+    for (const day of days) {
+      const d = await sznJson('schedules?channel_ids=' + part.join('%2C') + '&day=' + day);
+      for (const s of (d._embedded || {})['tv:schedule'] || []) {
+        const id = +(/\/schedule\/(\d+)/.exec(s._links.self.href) || [])[1];
+        if (!id) continue;
+        const list = lists.get(id) || [];
+        for (const p of (s._embedded || {})['tv:programme'] || []) {
+          if (!p.name || !(p.time_to > p.time_from) || p.time_to < FROM || p.time_from > TO) continue;
+          list.push([p.time_from, p.time_to, String(p.name).slice(0, 200)]);
+        }
+        lists.set(id, list);
+      }
+    }
+    for (const id of part) if (!names.has(id)) names.set(id, null);
+  }
+  await Promise.all([...lists.keys()].map(async id => {
+    try { names.set(id, (await sznJson('channel/' + id)).name.trim()); } catch (e) {}
+  }));
+  const chans = [];
+  for (const [id, list] of lists) {
+    const name = names.get(id);
+    if (!name || !list.some(p => p[1] > now)) continue;
+    const land = / SK$/.test(name) ? 'sk' : 'cz', base = name.replace(/ SK$/, '');
+    let keys = L.logoKeys(base).keys.filter(k => k[0] !== '~' && k[0] !== '^' && k.length > 1);
+    if (/^[čc]t\s*:?\s*d$/i.test(base)) keys = ['ctd', 'ctdecko', 'decko'];
+    if (!keys.length) continue;
+    const seenStart = new Set(), uniq = list.sort((x, y) => x[0] - y[0]).filter(p => !seenStart.has(p[0]) && seenStart.add(p[0]));
+    chans.push({id, name, land, keys, list: uniq, sport: SPORT.test(name)});
+  }
+  let count = 0;
+  for (const pass of [0, 1]) for (const c of chans) {
+    const file = channelFile(c.land, 'seznam' + c.id);
+    for (const k of pass ? c.keys.slice(1) : c.keys.slice(0, 1)) {
+      const sig = c.land + ' ' + k;
+      if (seen.has(sig)) continue;
+      seen.add(sig);
+      rows.push(c.sport ? [k, c.land, file, 1] : [k, c.land, file]);
+      if (!ids.has(file)) {
+        ids.add(file); count++; sznEvents += c.list.length;
+        fs.writeFileSync(path.join(out, 'ch', file + '.json'), JSON.stringify(c.list));
+        available.add(c.land);
+      }
+    }
+  }
+  console.log('tv.seznam.cz →', chans.length, 'channels,', count, 'kept');
+  return count;
+}
+
 async function fileList() {
   if (local) return fs.readdirSync(local).filter(f => f.endsWith('.xml.gz')).map(f => f.replace(/^epg_ripper_/, '').replace(/\.xml\.gz$/, ''));
   const r = await fetch(BASE, {signal: AbortSignal.timeout(60000)});
@@ -157,6 +231,7 @@ async function fileList() {
   const names = (await fileList()).filter(n => !SKIP.test(n)).sort();
   const rows = [], seen = new Set(), available = new Set(), wanted = new Set(), ids = new Set();
   let files = 0, events = 0;
+  try { files += await seznam(rows, seen, ids, available); events += sznEvents; } catch (e) { console.log('skipped tv.seznam.cz', e.message); }
   for (const name of names) {
     const land = landOf(name), full = FULL.includes(land), sportFile = SPORT_FILES.test(name);
     wanted.add(land);
