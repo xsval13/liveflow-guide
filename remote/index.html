@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f6fa">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="/manifest.json">
+<title>LiveFlow Remote</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--ink:#14213a;--soft:#5d6b82;--line:#e2e7ef;--blue:#1b6fe0;--blue2:#e8f1fe;--green:#13865a;--red:#c93a3a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(10px + env(safe-area-inset-top)) 14px 8px}
+.bar{display:flex;align-items:center;gap:10px}
+.brand{font-weight:700;font-size:17px;display:flex;align-items:center;gap:8px}
+.brand i{display:inline-block;width:22px;height:22px;border-radius:6px;background:var(--blue);position:relative}
+.brand i:after{content:"";position:absolute;left:8px;top:6px;border-left:8px solid #fff;border-top:5px solid transparent;border-bottom:5px solid transparent}
+.tv{margin-left:auto;display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:13px;color:var(--soft);max-width:55%}
+.tv b{font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dot{width:8px;height:8px;border-radius:50%;background:#b9c2cf;flex:none}.dot.on{background:#21b26f}.dot.wait{background:#e0a21b}
+.now{margin-top:10px;display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-height:64px}
+.now .txt{min-width:0;flex:1}.now .ch{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.now .pg{color:var(--green);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.keys button{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 4px;font-weight:600;font-size:13px}
+.keys button:active,.row:active{background:var(--blue2)}
+.search{margin-top:10px;position:relative}
+.search input{width:100%;padding:11px 36px 11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);outline:none}
+.search input:focus{border-color:var(--blue)}
+.search button{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:28px;height:28px;color:var(--soft);font-size:18px}
+.tabs{display:flex;gap:6px;margin-top:10px;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;padding:7px 13px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--soft)}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.head{display:flex;align-items:center;gap:8px;padding:4px 16px 6px;color:var(--soft);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.head button{color:var(--blue);font-weight:600;text-transform:none;letter-spacing:0;font-size:14px;padding:0}
+.list{padding:0 10px calc(24px + env(safe-area-inset-bottom))}
+.row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:9px 8px;border-radius:12px}
+.row+.row{border-top:1px solid var(--line);border-radius:0}
+.row.cur{background:var(--blue2);border-radius:12px}
+.row .txt{min-width:0;flex:1}
+.row .nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .pg{font-size:13px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:17px}
+.row .pg.on{color:var(--green)}
+.row .cnt{color:var(--soft);font-size:13px}
+.logo{flex:none;width:54px;height:36px;border-radius:8px;background:#1d2b44;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#cfe0f7;font-size:11px;font-weight:700;letter-spacing:.02em}
+.logo img{max-width:88%;max-height:80%;object-fit:contain}
+.empty{padding:30px 16px;color:var(--soft);text-align:center}
+.pair{max-width:420px;margin:12vh auto 0;padding:24px 20px;background:var(--card);border:1px solid var(--line);border-radius:18px}
+.pair h1{font-size:20px;margin:0 0 8px}.pair p{color:var(--soft);margin:0 0 14px}
+.pair input{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
+.pair button{margin-top:12px;width:100%;padding:12px;border-radius:12px;background:var(--blue);color:#fff;font-weight:700}
+.pair .err{color:var(--red);font-size:14px;min-height:20px;margin-top:8px}
+.menu{position:fixed;inset:0;background:rgba(20,33,58,.35);display:flex;align-items:flex-end;z-index:20}
+.menu div{width:100%;background:var(--card);border-radius:18px 18px 0 0;padding:14px 10px calc(14px + env(safe-area-inset-bottom))}
+.menu button{display:block;width:100%;text-align:left;padding:12px;border-radius:10px;font-weight:600}
+.menu button.on{color:var(--blue)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#14213a;color:#fff;padding:9px 14px;border-radius:10px;font-size:14px;z-index:30;max-width:90%}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+'use strict';
+var KEY_STORE = 'lfRemoteKey', TV_STORE = 'lfRemoteTv', RAW = 'https://raw.githubusercontent.com/xsval13/liveflow-guide/web/';
+var ws = null, retry = 0, alive = 0, tvs = [], tvId = '', cat = null, nowMap = {}, logoMap = {}, wantNow = new Set(), wantLogo = new Set();
+var view = { tab: 'fav', group: -1, q: '' }, renderTimer = 0, askTimer = 0, toastTimer = 0, lastState = null;
+var $ = function (s) { return document.querySelector(s); };
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
+function store(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} }
+function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function toast(t) { var d = $('.toast'); if (!d) { d = document.createElement('div'); d.className = 'toast'; document.body.appendChild(d); } d.textContent = t; d.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(function () { d.hidden = true; }, 2200); }
+function normKey(k) { return String(k || '').toLowerCase().replace(/[^0-9a-f]/g, ''); }
+function sha(text) { return crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)).then(function (d) { return Array.from(new Uint8Array(d), function (b) { return b.toString(16).padStart(2, '0'); }).join(''); }); }
+
+// ---- pairing ----
+(function () {
+  var m = /[#&]k=([0-9a-fA-F\s]{16,})/.exec(location.hash);
+  if (m) { store(KEY_STORE, normKey(decodeURIComponent(m[1]))); history.replaceState(null, '', location.pathname); }
+})();
+function pairPage(err) {
+  $('#app').innerHTML = '<div class="pair"><h1>Pair with LiveFlow</h1><p>On the TV open <b>Remote</b> and scan the QR code with this phone, or type the private key from LiveFlow Manager.</p>' +
+    '<input id="key" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Private key"><button id="go">Connect</button><div class="err">' + esc(err || '') + '</div></div>';
+  $('#go').onclick = function () { var k = normKey($('#key').value); if (k.length < 32) { $('.err').textContent = 'The key looks too short.'; return; } store(KEY_STORE, k); start(); };
+}
+
+// ---- connection ----
+function start() {
+  var key = load(KEY_STORE); if (!key) return pairPage();
+  if (!cat) shell();
+  sha('LiveFlow auth ' + key).then(function (token) { connect(token); });
+}
+function connect(token) {
+  try { if (ws) ws.close(); } catch (e) {}
+  setDot('wait', 'Connecting…');
+  ws = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/ws');
+  ws.onopen = function () { ws.send(JSON.stringify({ t: 'auth', token: token, role: 'remote', name: 'Phone' })); };
+  ws.onmessage = function (e) { var m; try { m = JSON.parse(e.data); } catch (x) { return; } alive = Date.now(); onMessage(m); };
+  ws.onclose = function (e) {
+    if (e.code === 4001) { store(KEY_STORE, null); cat = null; return pairPage('This key is not accepted. Check it in LiveFlow Manager.'); }
+    setDot('', 'Offline'); retry = Math.min(retry + 1, 6);
+    setTimeout(function () { if (!document.hidden) connect(token); else pendingToken = token; }, 600 * retry);
+  };
+}
+var pendingToken = null;
+document.addEventListener('visibilitychange', function () {
+  if (document.hidden) return;
+  if (pendingToken) { var t = pendingToken; pendingToken = null; return connect(t); }
+  if (!ws || ws.readyState > 1) start(); else send({ c: 'state' });
+});
+setInterval(function () { if (ws && ws.readyState === 1) ws.send('{"t":"ping"}'); }, 25000);
+function send(msg) { if (ws && ws.readyState === 1 && tvId) { ws.send(JSON.stringify({ t: 'to', id: tvId, msg: msg })); return true; } toast(tvs.length ? 'Choose a TV first' : 'No TV online · start LiveFlow on the TV'); return false; }
+function onMessage(m) {
+  if (m.t === 'ok') { retry = 0; return; }
+  if (m.t === 'tvs') {
+    tvs = m.list || [];
+    var saved = load(TV_STORE), pick = tvs.filter(function (t) { return t.id === tvId; })[0] || tvs.filter(function (t) { return t.id === saved; })[0] || tvs[0];
+    var changed = (pick && pick.id) !== tvId; tvId = pick ? pick.id : '';
+    if (pick && pick.state) setState(pick.state);
+    showTv();
+    if (changed && tvId) { cat = null; wantNow.clear(); send({ c: 'list' }); }
+    if (!tvId) { $('#list') && ($('#list').innerHTML = '<div class="empty">No TV online.<br>Start LiveFlow on the TV and it will appear here.</div>'); }
+    return;
+  }
+  if (m.t === 'state') { if (m.from === tvId) setState(m.state); return; }
+  if (m.t === 'reply' && m.from === tvId) {
+    var r = m.msg || {};
+    if (r.c === 'list') { cat = r; nowMap = {}; logoMap = {}; if (!cat.fav.length && view.tab === 'fav') view.tab = cat.recent.length ? 'recent' : 'groups'; render(); }
+    else if (r.c === 'now') { Object.keys(r.items || {}).forEach(function (k) { nowMap[k] = r.items[k]; }); paintNow(); }
+    else if (r.c === 'logos') { Object.keys(r.items || {}).forEach(function (k) { logoMap[k] = r.items[k]; }); paintLogos(); }
+    else if (r.c === 'error') toast(r.text || 'TV could not do that');
+  }
+}
+
+// ---- UI ----
+function shell() {
+  $('#app').innerHTML = '<div class="top"><div class="bar"><div class="brand"><i></i>LiveFlow</div><button class="tv" id="tv"><span class="dot"></span><b>Connecting…</b></button></div>' +
+    '<div class="now" id="now"><div class="logo">TV</div><div class="txt"><div class="ch">Waiting for the TV</div><div class="pg"></div></div></div>' +
+    '<div class="keys"><button data-k="down">◀ CH −</button><button data-k="up">CH + ▶</button><button data-k="prev">↺ Prev</button><button data-k="full">⛶ Full</button></div>' +
+    '<div class="search"><input id="q" type="search" placeholder="Search channels" autocomplete="off"><button id="qx" hidden>×</button></div>' +
+    '<div class="tabs" id="tabs"></div></div><div class="head" id="head"></div><div class="list" id="list"></div>';
+  $('#tv').onclick = chooseTv;
+  Array.prototype.forEach.call(document.querySelectorAll('.keys button'), function (b) {
+    b.onclick = function () { var k = b.getAttribute('data-k'); send(k === 'up' ? { c: 'step', d: 1 } : k === 'down' ? { c: 'step', d: -1 } : k === 'prev' ? { c: 'prev' } : { c: 'full' }); };
+  });
+  $('#q').oninput = function () { view.q = this.value; $('#qx').hidden = !view.q; render(); };
+  $('#qx').onclick = function () { $('#q').value = view.q = ''; this.hidden = true; render(); };
+  $('#list').onclick = function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.hasAttribute('data-g')) { view.group = +b.getAttribute('data-g'); window.scrollTo(0, 0); return render(); }
+    if (b.hasAttribute('data-i')) { var i = +b.getAttribute('data-i'); if (send({ c: 'tune', sid: cat.ch[i][0] })) { markCurrent(cat.ch[i][0]); } }
+  };
+  $('#head').onclick = function (e) { if (e.target.id === 'back') { view.group = -1; render(); } };
+}
+function setDot(cls, text) { var t = $('#tv'); if (!t) return; t.querySelector('.dot').className = 'dot ' + cls; t.querySelector('b').textContent = text; }
+function showTv() {
+  var t = tvs.filter(function (x) { return x.id === tvId; })[0];
+  if (t) setDot('on', t.name + (tvs.length > 1 ? ' ▾' : '')); else setDot('wait', 'No TV online');
+}
+function chooseTv() {
+  var box = document.createElement('div'); box.className = 'menu';
+  box.innerHTML = '<div>' + tvs.map(function (t) { return '<button data-id="' + esc(t.id) + '" class="' + (t.id === tvId ? 'on' : '') + '">' + esc(t.name) + '</button>'; }).join('') +
+    (tvs.length ? '' : '<p class="empty">No TV online</p>') + '<button data-forget="1" style="color:var(--red)">Forget key on this phone</button></div>';
+  box.onclick = function (e) {
+    var b = e.target.closest('button');
+    if (b && b.getAttribute('data-id')) { tvId = b.getAttribute('data-id'); store(TV_STORE, tvId); cat = null; showTv(); send({ c: 'list' }); send({ c: 'state' }); }
+    if (b && b.getAttribute('data-forget')) { store(KEY_STORE, null); try { ws.onclose = null; ws.close(); } catch (x) {} box.remove(); cat = null; return pairPage(); }
+    box.remove();
+  };
+  document.body.appendChild(box);
+}
+function setState(s) {
+  lastState = s || null; var n = $('#now'); if (!n || !s) return;
+  n.innerHTML = logoBox(s.logo, s.name) + '<div class="txt"><div class="ch">' + esc(s.name || '—') + '</div><div class="pg">' + esc(s.title || '') + '</div></div>';
+  markCurrent(s.sid);
+}
+function markCurrent(sid) {
+  Array.prototype.forEach.call(document.querySelectorAll('.row.cur'), function (r) { r.classList.remove('cur'); });
+  if (!cat) return;
+  Array.prototype.forEach.call(document.querySelectorAll('.row[data-i]'), function (r) { if (cat.ch[+r.getAttribute('data-i')][0] === sid) r.classList.add('cur'); });
+}
+function initials(name) { return esc(String(name || '').replace(/^[A-Z]{2,3}\s*[:|]\s*/, '').split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0); }).join('').toUpperCase()); }
+function logoBox(list, name, sid) {
+  list = (list || []).map(function (u) { return /^https?:/.test(u) ? u.replace(/^http:/, 'https:') : RAW + u; });
+  var img = list.length ? '<img alt="" referrerpolicy="no-referrer" src="' + esc(list[0]) + '" data-more="' + esc(list.slice(1).join(' ')) + '" onerror="nextLogo(this)">' : initials(name);
+  return '<div class="logo"' + (sid != null ? ' data-logo="' + esc(sid) + '"' : '') + '>' + img + '</div>';
+}
+window.nextLogo = function (img) {
+  var more = (img.getAttribute('data-more') || '').split(' ').filter(Boolean);
+  if (!more.length) { var box = img.parentNode, row = box.closest('.row'); box.innerHTML = initials(row ? row.querySelector('.nm').textContent : ''); return; }
+  img.setAttribute('data-more', more.slice(1).join(' ')); img.src = more[0];
+};
+function tabs() {
+  var t = [['fav', 'Favourites'], ['recent', 'Recent'], ['groups', 'Groups'], ['all', 'All']];
+  $('#tabs').innerHTML = t.map(function (x) { return '<button data-t="' + x[0] + '" class="' + (view.tab === x[0] && !view.q ? 'on' : '') + '">' + x[1] + '</button>'; }).join('');
+  $('#tabs').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; view.tab = b.getAttribute('data-t'); view.group = -1; $('#q').value = view.q = ''; $('#qx').hidden = true; window.scrollTo(0, 0); render(); };
+}
+function fold(s) { return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+function render() {
+  if (!$('#list')) return;
+  tabs();
+  if (!cat) { $('#head').innerHTML = ''; $('#list').innerHTML = '<div class="empty">' + (tvId ? 'Loading channels from the TV…' : 'No TV online.<br>Start LiveFlow on the TV and it will appear here.') + '</div>'; return; }
+  var ids, head = '';
+  if (view.q) {
+    var q = fold(view.q.trim()); ids = [];
+    for (var i = 0; i < cat.ch.length && ids.length < 300; i++) if (fold(cat.ch[i][1]).indexOf(q) >= 0) ids.push(i);
+    head = 'Search · ' + ids.length + (ids.length === 300 ? '+' : '');
+  } else if (view.tab === 'groups' && view.group < 0) {
+    $('#head').innerHTML = 'Groups · ' + cat.groups.length;
+    $('#list').innerHTML = cat.groups.map(function (g, i) { return '<button class="row" data-g="' + i + '"><div class="txt"><div class="nm">' + esc(g[0]) + '</div></div><span class="cnt">' + g[1].length + ' ›</span></button>'; }).join('') || '<div class="empty">No groups</div>';
+    return;
+  } else if (view.tab === 'groups') { ids = cat.groups[view.group][1]; head = '<button id="back">‹ Groups</button><span>' + esc(cat.groups[view.group][0]) + ' · ' + ids.length + '</span>'; }
+  else if (view.tab === 'fav') { ids = cat.fav; head = 'Favourites · ' + ids.length; }
+  else if (view.tab === 'recent') { ids = cat.recent; head = 'Recent · ' + ids.length; }
+  else { ids = cat.ch.map(function (x, i) { return i; }); head = 'All channels · ' + ids.length; }
+  $('#head').innerHTML = head;
+  var shown = ids.slice(0, 400), cur = lastState && lastState.sid;
+  $('#list').innerHTML = shown.map(function (i) {
+    var c = cat.ch[i], sid = c[0], t = nowMap[sid];
+    return '<button class="row' + (sid === cur ? ' cur' : '') + '" data-i="' + i + '">' + logoBox(logoMap[sid], c[1], sid) + '<div class="txt"><div class="nm">' + esc(c[1]) + '</div><div class="pg' + (t ? ' on' : '') + '" data-now="' + esc(sid) + '">' + esc(t || '') + '</div></div></button>';
+  }).join('') + (ids.length > shown.length ? '<div class="empty">Showing 400 of ' + ids.length + ' · search to narrow down</div>' : '') || '<div class="empty">' + (view.tab === 'fav' ? 'No favourites yet. Add them on the TV with the red button.' : 'Nothing here') + '</div>';
+  watchRows();
+}
+var seen = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+  es.forEach(function (e) { if (!e.isIntersecting) return; var r = e.target, sid = cat && cat.ch[+r.getAttribute('data-i')] && cat.ch[+r.getAttribute('data-i')][0]; if (sid == null) return; if (!(sid in nowMap)) wantNow.add(sid); if (!(sid in logoMap)) wantLogo.add(sid); });
+  clearTimeout(askTimer); askTimer = setTimeout(ask, 250);
+}, { rootMargin: '200px 0px' }) : null;
+function watchRows() { if (!seen) return; seen.disconnect(); Array.prototype.forEach.call(document.querySelectorAll('.row[data-i]'), function (r) { seen.observe(r); }); }
+function ask() {
+  if (wantLogo.size) { var l = Array.from(wantLogo).slice(0, 80); l.forEach(function (s) { wantLogo.delete(s); logoMap[s] = logoMap[s] || null; }); send({ c: 'logos', sids: l }); }
+  if (wantNow.size) { var n = Array.from(wantNow).slice(0, 60); n.forEach(function (s) { wantNow.delete(s); }); send({ c: 'now', sids: n }); }
+}
+function paintNow() {
+  Array.prototype.forEach.call(document.querySelectorAll('.pg[data-now]'), function (p) { var t = nowMap[p.getAttribute('data-now')]; if (t && p.textContent !== t) { p.textContent = t; p.classList.add('on'); } });
+}
+function paintLogos() {
+  Array.prototype.forEach.call(document.querySelectorAll('.logo[data-logo]'), function (b) {
+    var sid = b.getAttribute('data-logo'), l = logoMap[sid];
+    if (l && l.length && !b.querySelector('img')) { var row = b.closest('.row'); b.outerHTML = logoBox(l, row ? row.querySelector('.nm').textContent : '', sid); }
+  });
+}
+// Refresh what's on every few minutes while the page is open.
+setInterval(function () { if (!cat || document.hidden) return; nowMap = {}; Array.prototype.forEach.call(document.querySelectorAll('.row[data-i]'), function (r) { var c = cat.ch[+r.getAttribute('data-i')]; if (c) wantNow.add(c[0]); }); ask(); }, 180000);
+start();
+</script>
+</body>
+</html>
