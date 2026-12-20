@@ -18,6 +18,8 @@ function brandLogo(name,group){
   let club=' '+m[1].toLowerCase().replace(/[^a-z ]+/g,' ').replace(/\s+/g,' ')+' ';
   for(let i=0;i<NHL_CLUBS.length;i++)if(club.indexOf(' '+NHL_CLUBS[i][0]+' ')>=0)return 'brand-nhl-'+NHL_CLUBS[i][1]+'.png';
  }
+ // Other channels of the NHL group (Ice Center Pass 1-20 …) show NHL Center Ice.
+ if(/\bNHL\b/i.test(g)&&/^US\s*:/i.test(n))return 'brand-nhl-center-ice.png';
  if((m=/^UK\s*:\s*Premier\s+Sports?\s*([12])\b/i.exec(n)))return 'brand-premier-sports-'+m[1]+'-uk.png';
  if(/^CZ\s*:\s*One\s*Play\s+Sport\s+MD\s*\d/i.test(n))return 'brand-oneplay-sport.png';
  if((m=/^(?:CZ|SK)\s*:\s*Canal\s*\+\s*Sport(?:\s+([1-8]))?(?=\s|$)(?!\s*360)/i.exec(n)))return 'brand-canal-plus-sport-'+(m[1]||'1')+'.png';

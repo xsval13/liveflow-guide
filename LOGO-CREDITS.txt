@@ -224,4 +224,4 @@ station-travel-channel-uk.png  https://github.com/tv-logo/tv-logos/blob/d32e347b
 
 0.5.18 brand logos (brand-*.png): Canal+ Sport 1-8, OnePlay Sport (number removed), FanDuel Sports Network,
 TSN+ from Logopedia (logos.fandom.com); Eurosport 4K, Premier Sports 1-2 (UK), Paramount+ from tv-logo/tv-logos;
-NHL club logos from assets.nhle.com; Sportsnet+ supplied by the user. Trademarks belong to their owners.
+NHL club logos from assets.nhle.com; Sportsnet+ and NHL Center Ice supplied by the user. Trademarks belong to their owners.
