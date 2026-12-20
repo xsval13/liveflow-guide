@@ -206,6 +206,7 @@ const LF=(()=>{
   $('lfBar').hidden=!live;
   $('lfStop').textContent=video?'Stop':'Play';
   $('lfStop').classList.toggle('paused',!video);
+  $('lfLive').disabled=!video;
   const retry=document.querySelector('#info .compactActions button[onclick="playLive()"]');
   if(retry)retry.textContent=video?'Retry':'Play'
  }
@@ -219,6 +220,14 @@ const LF=(()=>{
   if(!live)return;if(full)leave();end();ready();focusCurrent()
  }
  function stopPlay(){if(video)stop();else restoreRoute()}
+ function goLive(){
+  const c=player;if(!video||!c||!active(c))return;
+  const b=video.buffered;if(!b.length){toast('Live: nothing buffered yet',1800);return}
+  const end=b.end(b.length-1),edge=c.hls&&isFinite(c.hls.liveSyncPosition)?Math.min(c.hls.liveSyncPosition,end-1):end-3,skip=edge-video.currentTime;
+  if(skip<1.5){toast('Already at the live edge',1800);return}
+  video.currentTime=edge;if(video.paused)play(c);
+  toast('Live · skipped '+Math.round(skip)+' s',1800)
+ }
  function paint(slider,out){
   slider.style.setProperty('--at',100*(slider.value-slider.min)/(slider.max-slider.min)+'%');
   $(out).textContent=slider.value+'%';
@@ -294,6 +303,7 @@ const LF=(()=>{
   }
   if(m.open||!live)return;
   const k=e.key.toLowerCase();
+  if(k==='l'){e.preventDefault();e.stopPropagation();if(!e.repeat)goLive();return}
   if(k==='m'||k===' '){
    e.preventDefault();e.stopPropagation();if(e.repeat)return;
    if(k==='m')mute();else stopPlay()
@@ -318,7 +328,7 @@ const LF=(()=>{
  $('lfReset').onclick=()=>{$('lfBrightness').value=100;$('lfBrightness').oninput()};
  $('lfBar').addEventListener('click',e=>{if(full&&e.detail>0)$('screen').focus({preventScroll:true})});
  brightness();volume();new ResizeObserver(rect).observe($('screen'));
- return {begin,ask,manual,menu,api,forget,first,ready,stopPlay,mute,showBar,attach,destroy,metrics,reportVideo,audio,choose,sound,options,autoplay,route,controls,gesture:()=>!!player?.gesture};
+ return {begin,ask,manual,menu,api,forget,first,ready,stopPlay,goLive,mute,showBar,attach,destroy,metrics,reportVideo,audio,choose,sound,options,autoplay,route,controls,gesture:()=>!!player?.gesture};
 })();
 api=LF.api;audioMenu=LF.audio;
 settings=(()=>{const original=settings;return ()=>{original();LF.options()}})();
