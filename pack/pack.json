@@ -1,8 +1,68 @@
 {
  "v": 1,
- "rev": "202612202032",
+ "rev": "202612202056",
  "events": true,
  "logos": [
+  {
+   "g": "^Czech - OnePlay$",
+   "logo": "brand-cz-oneplay-sport.png"
+  },
+  {
+   "n": "^SK: CSR TV$",
+   "logo": "brand-cz-csr-tv.png"
+  },
+  {
+   "n": "^(CZ: F&H|SK: Fishing & hunting)$",
+   "logo": "brand-cz-fishing-and-hunting.png"
+  },
+  {
+   "n": "^SK: Ma?e?stska Televizia Trnava$",
+   "logo": "brand-cz-mestska-tv-trnava.png"
+  },
+  {
+   "n": "^SK: Mestska TV Kosice$",
+   "logo": "brand-cz-tv-kosice.png"
+  },
+  {
+   "n": "^SK: Nova iterational$",
+   "logo": "brand-cz-nova-international.png"
+  },
+  {
+   "n": "^SK: Rabel$",
+   "logo": "brand-cz-rebel.png"
+  },
+  {
+   "n": "^SK: Skvele TV$",
+   "logo": "brand-cz-skvele-tv.png"
+  },
+  {
+   "n": "^SK: TV oprad$",
+   "logo": "brand-cz-tv-poprad.png"
+  },
+  {
+   "n": "^SK: TV ovazie$",
+   "logo": "brand-cz-tv-povazie.png"
+  },
+  {
+   "n": "^SK: TV Zemplin$",
+   "logo": "brand-cz-tv-zemplin.png"
+  },
+  {
+   "n": "^SK: Strike TV",
+   "logo": "brand-cz-strike-tv.png"
+  },
+  {
+   "n": "^SK: WAU$",
+   "logo": "brand-cz-joj-wau.png"
+  },
+  {
+   "n": "^CZ: Jiho[čc]esk[áa] TV$",
+   "logo": "brand-cz-jihoceska-tv.png"
+  },
+  {
+   "n": "^CZ: Slagr2$",
+   "logo": "brand-cz-slagr-muzika.png"
+  },
   {
    "n": "^(SE|UK): Formula 1 TV",
    "logo": "brand-pkg-f1-tv.png"
@@ -262,6 +322,18 @@
   "us/cinemaxactionmax": "us:cinemaxaction",
   "us/beinsportsxtra": "",
   "us/beinsports7": "",
-  "us/nba1": ""
+  "us/nba1": "",
+  "sk/mastskateleviziatrnava": "cz:mestskatelevizetrnava",
+  "sk/zapadoslovenska": "cz:zapadoslovenskatelevizia",
+  "sk/ovazie": "cz:povazie",
+  "sk/rabel": "sk:rebel",
+  "sk/novaiterational": "sk:novaintl",
+  "cz/canalplussport7": "sk:canalplussport7",
+  "cz/canalplussport8": "sk:canalplussport8",
+  "cz/arenasport1": "sk:arenasport1",
+  "cz/arenasport2": "sk:arenasport2",
+  "cz/slagr2": "cz:slagrmuzika",
+  "cz/jihoceska": "cz:jihoceskatelevize",
+  "sk/automotorundsport": "sk:automotorsport"
  }
 }
