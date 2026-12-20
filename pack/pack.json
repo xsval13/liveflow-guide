@@ -1,8 +1,129 @@
 {
  "v": 1,
- "rev": "202612202130",
+ "rev": "202612202144",
  "events": true,
  "logos": [
+  {
+   "n": "^CAN: BOOK TV$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/canada/book-television-ca.png"
+  },
+  {
+   "n": "^CAN: (C&I|Crime +Investigation)",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/canada/crime-and-investigation-ca.png"
+  },
+  {
+   "n": "^CAN: CBCLGARY$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/canada/local/cbc-calgary-cbrt-ca.png"
+  },
+  {
+   "n": "^CAN: (CTV (HALIFAX|KITCHENER|MONTREAL|OTTAWA|TORONTO|VANCOUVER|WINNIPEG)|CTVLGARY)",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/canada/ctv-ca.png"
+  },
+  {
+   "n": "^CAN: CTV Two",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/canada/ctv-2-ca.png"
+  },
+  {
+   "n": "^CAN: GLOBAL VANCOUVER$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/canada/global-bc-ca.png"
+  },
+  {
+   "n": "^CAN: Headline News$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/canada/hln-ca.png"
+  },
+  {
+   "n": "^CAN: ICI (MONTREAL|TELEVISION|VANCOUVER)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/canada/ici-tele-ca.png"
+  },
+  {
+   "n": "^CAN: METEO",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/canada/meteo-media-ca.png"
+  },
+  {
+   "n": "^CAN: MOI CIE$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/canada/moi-et-cie-ca.png"
+  },
+  {
+   "n": "^CAN: PRISE$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/canada/prise-2-ca.png"
+  },
+  {
+   "n": "^CAN: RDI$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/canada/ici-rdi-ca.png"
+  },
+  {
+   "n": "^CAN: SMITHSONIAN$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/canada/smithsonian-channel-ca.png"
+  },
+  {
+   "n": "^CAN: Travel ESCAPE$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/canada/travel-and-escape-ca.png"
+  },
+  {
+   "n": "^CAN: TSN Sport 1$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/canada/tsn-1-ca.png"
+  },
+  {
+   "n": "^CAN: TSN Sport 2$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/canada/tsn-2-ca.png"
+  },
+  {
+   "n": "^CAN: TSN Sport 3$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/canada/tsn-3-ca.png"
+  },
+  {
+   "n": "^CAN: TSN Sport 4$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/canada/tsn-4-ca.png"
+  },
+  {
+   "n": "^CAN: TSN Sport 5$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/canada/tsn-5-ca.png"
+  },
+  {
+   "n": "^CAN: TV Ontario$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/canada/tvo-ca.png"
+  },
+  {
+   "n": "^CAN: V (MONTREAL|QUEBEC)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/canada/v-ca.png"
+  },
+  {
+   "n": "^CAN: SYFY",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/syfy-us.png"
+  },
+  {
+   "n": "^CAN: E! CANADA$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/e-entertainment-uk.png"
+  },
+  {
+   "n": "^CAN: PBS-W$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/pbs-us.png"
+  },
+  {
+   "n": "^CAN: Fubo Sport",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/fubo-sports-network-us.png"
+  },
+  {
+   "n": "^CAN: MUSIC PLUS",
+   "logo": "none"
+  },
+  {
+   "g": "^Canada - QMJHL TV$",
+   "logo": "brand-pkg-qmjhl.png"
+  },
+  {
+   "g": "^Canada - WHL TV$",
+   "logo": "brand-pkg-whl.png"
+  },
+  {
+   "g": "^(Canada - AHL TV|USA - Other Sports)$",
+   "n": "AHL",
+   "logo": "brand-pkg-ahl.png"
+  },
+  {
+   "g": "^Slovakia - VOYO$",
+   "logo": "brand-cz-voyo.png"
+  },
   {
    "g": "^USA - Bleachers$",
    "logo": "brand-pkg-bleacher-report.png"
@@ -496,9 +617,9 @@
   "sk/canalplussport3": "cz:canalplussport3",
   "sk/discovery": "sk:discoverychannel",
   "sk/kanal1sport": "cz:kanal1sport",
-  "sk/sport1": "cz:sport1",
-  "cz/discovery": "cz:discoverychannel",
-  "cz/disney": "cz:disneychannel",
+  "sk/sport1": "",
+  "cz/discovery": "sk:discoverychannel",
+  "cz/disney": "sk:disneychannel",
   "cz/disneyjr": "cz:disneyjunior",
   "cz/golf": "cz:golfchannel",
   "cz/seznam": "cz:seznamcz",
@@ -675,6 +796,81 @@
   "us/nbcportlandoregonkgw": "us:kgw",
   "us/nbcseattlewashingtonking": "us:king",
   "us/nbcspokanewashingtonkhq": "us:khq",
-  "us/nbcwashingtondistrictofcolumbiawrc": "us:wrc"
+  "us/nbcwashingtondistrictofcolumbiawrc": "us:wrc",
+  "cz/bbcfirst": "sk:bbcfirst",
+  "cz/eurosport1": "sk:eurosport1",
+  "cz/eurosport2": "sk:eurosport2",
+  "cz/hbo": "sk:hbo",
+  "cz/hbo2": "sk:hbo2",
+  "cz/hbo3": "sk:hbo3",
+  "cz/viasathistory": "sk:viasathistory",
+  "cz/viasatnature": "sk:viasatnature",
+  "cz/viasatexplore": "sk:viasatexplore",
+  "cz/cartoonito": "",
+  "cz/filmplus": "",
+  "sk/filmplus": "",
+  "cz/filmboxpluscomedy": "",
+  "cz/filmboxplusemotion": "",
+  "cz/filmboxplusone": "",
+  "cz/amc": "",
+  "sk/amc": "",
+  "cz/natgeo": "",
+  "sk/natgeo": "",
+  "cz/nickjr": "",
+  "sk/nickjr": "",
+  "cz/nickelodeon": "",
+  "sk/nickelodeon": "",
+  "cz/nicktoons": "",
+  "sk/nicktoons": "",
+  "cz/sport1": "",
+  "ca/aptn": "ca:aboriginalpeoplestelevisionnetwork",
+  "ca/bnn": "ca:bnnbloomberg",
+  "ca/boomerang": "ca:boomerangnetwork",
+  "ca/cbcnews": "ca:cbcnewsnetwork",
+  "ca/cbcwindsor": "ca:cbctelevisionwindsor9",
+  "ca/citytoronto": "ca:citytvtoronto",
+  "ca/citycalgary": "ca:citytvcalgary",
+  "ca/cityvancouver": "ca:citytvvancouver",
+  "ca/citywinnipeg": "ca:citytvwinnipeg",
+  "ca/cmt": "ca:countrymusictelevision",
+  "ca/crimeinvestigation": "ca:crimeplusinvestigation",
+  "ca/ctvnewsnetwork": "ca:ctvnewschannel",
+  "ca/ctvspeedchannel": "ca:ctvspeed",
+  "ca/fightnetwork": "ca:thefightnetwork",
+  "ca/gameshow": "ca:gameshownetwork",
+  "ca/gsn": "ca:gameshownetwork",
+  "ca/globalvancouver": "ca:globalbc",
+  "ca/globalwinnipeg": "ca:globalmanitoba",
+  "ca/hgtv": "ca:homeandgardentelevision",
+  "ca/hbo1": "ca:hbocanada1",
+  "ca/hbo2": "ca:hbocanada",
+  "ca/icitelevision": "ca:icitele",
+  "ca/icimontreal": "ca:icitele",
+  "ca/rdi": "ca:icirdi",
+  "ca/id": "ca:investigationdiscovery",
+  "ca/meteo": "ca:meteomedia",
+  "ca/metromedia": "ca:meteomedia",
+  "ca/much": "ca:muchmusic",
+  "ca/prise": "ca:prise2",
+  "ca/seriesplus": "ca:canalseriesplus",
+  "ca/teletoonfrench": "ca:teletoonfrancais",
+  "ca/ecanada": "ca:eentertainmenttelevision",
+  "ca/vie": "ca:lecanalvie",
+  "ca/tvamontreal": "ca:tva",
+  "ca/tvagatineau": "ca:tva",
+  "ca/cbsbostonmawbz": "ca:wbz",
+  "ca/cbsseattlewakiro": "ca:kiro7",
+  "ca/ctvottawa": "ca:ctvtoronto",
+  "ca/ctv2ottawa": "ca:ctvtwoottawa",
+  "ca/ctv2": "ca:ctvtwo",
+  "ca/ctvmontreal": "ca:ctvtoronto",
+  "ca/ctvkitchener": "ca:ctvtoronto",
+  "ca/tsnsport1": "ca:tsn1",
+  "ca/tsnsport2": "ca:tsn2",
+  "ca/tsnsport3": "ca:tsn3",
+  "ca/tsnsport4": "ca:tsn4",
+  "ca/tsnsport5": "ca:tsn5",
+  "ca/cnbc": "ca:cnbccanadianfeed",
+  "ca/ontario": "ca:tvo"
  }
 }
