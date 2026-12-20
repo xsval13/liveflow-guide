@@ -69,7 +69,20 @@
     var why = this.status >= 400 && this.getResponseHeader('X-LiveFlow-Upstream');
     if (!why) return;
     window.lfRelayRefusal = why;
-    try { if (typeof toast === 'function') toast('Provider refused the web relay · ' + why); } catch (e) {}
+    var bar = document.getElementById('lfRelayNote');
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.id = 'lfRelayNote';
+      bar.setAttribute('role', 'alert');
+      bar.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;z-index:2147483647;padding:14px 18px;border-radius:12px;background:#fff4e5;color:#5c3b00;font:600 16px/1.4 system-ui,sans-serif;box-shadow:0 6px 24px #0006';
+      document.body.appendChild(bar);
+      bar.onclick = function () { bar.remove(); };
+    }
+    bar.textContent = 'Provider refused the web relay · ' + why + ' · (click to close)';
+    // Dialogs sit in the top layer: show the note in the open one as well.
+    var open = document.querySelector('dialog[open]');
+    if (open && !open.querySelector('.lfRelayCopy')) { var p = document.createElement('p'); p.className = 'lfRelayCopy'; p.style.cssText = 'color:#ffb74d;font-weight:600'; open.appendChild(p); }
+    if (open) open.querySelector('.lfRelayCopy').textContent = 'Relay: ' + why;
   }
   var nativeFetch = window.fetch;
   window.fetch = function (input, init) {
