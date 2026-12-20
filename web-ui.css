@@ -1,0 +1,37 @@
+/* LiveFlow web: desktop layout on top of the TV layout.
+   The TV sizes everything in --u (1/100 of a 16:9 screen). On a desktop that grows too fast with the screen,
+   so here --u grows at half the rate, times --k (Text size in Settings);
+   the page uses the whole window width, the columns can be resized and the preview keeps 16:9. */
+:root{--k:1;--u:calc((min(1vw,calc(16vh / 9)) * .48 + 4.3px) * var(--k));--c1:20%;--c2:30%}
+body{width:100%!important;margin:0!important}
+header{padding-left:calc(1.6 * var(--u))!important;padding-right:calc(1.6 * var(--u))!important}
+main{position:relative}
+main>section:first-child{width:var(--c1)!important}
+main>#channelPane{width:var(--c2)!important}
+main>article{flex:1 1 0%!important;width:auto!important;min-width:0;display:flex!important;flex-direction:column}
+body:not(.full) #screen{height:auto!important;aspect-ratio:16/9;max-height:64vh;width:100%!important;flex:none}
+body:not(.full) #info{height:auto!important;flex:1 1 0%;min-height:0}
+body.full #screen{width:100vw!important;height:100vh!important;max-height:none}
+#list b{font-size:calc(1.12 * var(--u))}
+#list small{font-size:calc(.95 * var(--u))}
+
+/* Column grips */
+.lfGrip{flex:none;width:7px;margin:0 -3px;position:relative;z-index:5;cursor:col-resize;touch-action:none}
+.lfGrip::after{content:"";position:absolute;top:0;bottom:0;left:3px;width:1px;background:transparent;transition:background .15s}
+.lfGrip:hover::after,.lfGrip.on::after{background:#4fb3ff;width:2px;left:2px}
+body.full .lfGrip{display:none}
+body.lfDragging,body.lfDragging *{cursor:col-resize!important;user-select:none!important}
+
+/* Keyboard hints in the footer */
+#keys kbd{display:inline-block;min-width:1.6em;padding:0 .4em;margin-right:.35em;border:1px solid #3a4d6d;border-bottom-width:2px;border-radius:.35em;background:#101b2e;color:#e6eefb;font:600 .9em "Segoe UI",sans-serif;line-height:1.5;text-align:center}
+#keys .gap{display:inline-block;width:1.3em}
+
+/* Picture in a separate window */
+#lfPipNote{display:none;position:absolute;inset:0;z-index:3;align-items:center;justify-content:center;flex-direction:column;gap:.6em;color:#b9cbe4;font-size:calc(1.15 * var(--u));text-align:center;background:#000}
+body.lfPip:not(.full) #lfPipNote{display:flex}
+#lfPipNote button{width:auto;background:#1b2a41;padding:.4em 1em;font-size:calc(1 * var(--u))}
+
+/* Text size control in Settings */
+.lfSize{display:flex;align-items:center;gap:calc(.6 * var(--u));margin-top:calc(.4 * var(--u))}
+body dialog .lfSize button{width:auto;flex:1;margin:0}
+.lfSize span{min-width:5em;text-align:center;color:#cfe0f7}

@@ -1,4 +1,4 @@
-<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><link rel=icon type=image/png href="largeIcon.png"><title>LiveFlow TV • Web 0.5.18</title>
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><link rel=icon type=image/png href="largeIcon.png"><title>LiveFlow TV • Web 0.5.19</title>
 <meta name="viewport" content="width=1920"><style>:root{--u:min(1vw,calc(16vh / 9))}body{width:calc(100 * var(--u));margin:0 auto}
 *{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:#293a52 transparent}body{margin:0;background:#080e19;color:#f5f8ff;font:calc(1.21 * var(--u)) "Segoe UI",sans-serif}header,footer,button,.row{display:flex;align-items:center;gap:calc(1 * var(--u))}header,footer{padding:0 calc(2 * var(--u));height:10vh;border-bottom:1px solid #253145}footer{height:7vh;border-top:1px solid #253145;justify-content:center;gap:calc(2 * var(--u));color:#aabbd2;font-size:calc(1 * var(--u))}strong{font-size:calc(1.8 * var(--u));letter-spacing:calc(-.08 * var(--u))}em{color:#51bfff;font-style:normal}small,label{display:block;color:#9daec6;font-size:calc(1 * var(--u))}label{letter-spacing:calc(.13 * var(--u));text-transform:uppercase;font-size:calc(.83 * var(--u));font-weight:bold;margin:calc(1.3 * var(--u)) 0 calc(.7 * var(--u))}main{display:grid;grid-template-columns:25% 31% 44%;height:83vh}section{overflow:auto;padding:0 calc(1.3 * var(--u)) calc(1 * var(--u));border-right:1px solid #233047}section:nth-child(2){background:#0d1625}button,input{cursor:pointer;border:none;background:transparent;color:inherit;font:inherit;text-align:left;padding:calc(.8 * var(--u));border-radius:calc(.65 * var(--u));width:100%;margin:calc(.22 * var(--u)) 0}button:hover,input,.chip{background:#1b2a41}button:focus,input:focus{outline:2px solid #63caff;outline-offset:-2px}.on{background:#124282;color:white}.on small{color:#cee6ff}i{font-style:normal;margin-left:auto;color:#99aac2;font-size:calc(1 * var(--u))}.logo{width:calc(3.5 * var(--u));height:calc(3.1 * var(--u));border-radius:calc(.48 * var(--u));display:grid;place-items:center;font:bold calc(1 * var(--u)) Arial;background:linear-gradient(130deg,var(--c),#112044)}.star{color:#ffd065}article{padding:calc(1.5 * var(--u));overflow:auto}#screen{position:relative;overflow:hidden;padding:0;aspect-ratio:16/9;border-radius:calc(.9 * var(--u));background:#142742}svg{display:block;width:100%}.tag,.chip{font-size:calc(.92 * var(--u));font-weight:600;padding:calc(.33 * var(--u)) calc(.55 * var(--u));border-radius:calc(.35 * var(--u));white-space:nowrap}.tag{position:absolute;top:6%;right:4%;background:#df3654}.row button,header button{width:auto}h2{font-size:calc(2 * var(--u));margin:calc(.65 * var(--u)) 0}progress{width:100%;height:calc(.42 * var(--u));appearance:none;margin:calc(.9 * var(--u)) 0}progress::-webkit-progress-bar{background:#233450}progress::-webkit-progress-value{background:#27acff}dialog{background:#101b2e;color:white;border:1px solid #354969;border-radius:calc(1 * var(--u));padding:calc(1.6 * var(--u));width:calc(44 * var(--u));max-height:85vh}dialog::backdrop{background:#010710ab}.full #screen{position:fixed;top:0;left:0;width:100%;height:100%;z-index:3;margin:0;border-radius:0}.full #screen:focus{outline:none}.full footer{position:fixed;bottom:0;background:#060c18dc;width:100%;z-index:4;animation:fade 5s forwards}@keyframes fade{80%{opacity:1}100%{opacity:0}}.wide{width:calc(92 * var(--u));top:auto;bottom:3vh}.strip{display:flex;overflow:auto}.strip button{min-width:calc(17 * var(--u));display:block}.guide{width:calc(87 * var(--u))}.guide button span{width:23%}hr{border:0;border-top:1px solid #25344d}b{font-weight:600}
 #info .row{flex-wrap:wrap}.metrics{display:flex;flex-wrap:wrap;gap:calc(.35 * var(--u))}
@@ -40,15 +40,15 @@ body.full #screen{position:fixed;left:0;top:0;right:auto;bottom:auto;width:calc(
 body.full header,body.full main section,body.full #info{visibility:hidden}
 body.full footer{pointer-events:none}
 header button{font-size:calc(1.04 * var(--u))}#badge{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#findChannels{background:#1b2a41;margin-bottom:calc(.6 * var(--u))}
-#findChannels:focus,#findChannels:hover{background:#154689}
-#findGroups,#findChannels{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;display:block}
-#findGroups{max-width:calc(17 * var(--u))}#groups,#query{display:none!important}
+#query{background:#1b2a41;margin-bottom:calc(.6 * var(--u))}
+#query:focus,#query:hover{background:#154689}
+#groups,#query{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;display:block}
+#groups{max-width:calc(17 * var(--u))}
 #info .now{margin:calc(.5 * var(--u)) 0}
 #info .row button{padding:calc(.52 * var(--u)) calc(.7 * var(--u))}
 
-#findGroups{width:100%;max-width:none;padding:calc(.8 * var(--u));background:#1b2a41;margin-bottom:calc(.6 * var(--u))}
-#findGroups:focus,#findGroups:hover{background:#154689}
+#groups{width:100%;max-width:none;padding:calc(.8 * var(--u));background:#1b2a41;margin-bottom:calc(.6 * var(--u))}
+#groups:focus,#groups:hover{background:#154689}
 #info{height:calc(83vh - calc(24.75 * var(--u)));padding:calc(.25 * var(--u)) calc(1.4 * var(--u)) calc(.45 * var(--u))}
 #info .now{margin:calc(.25 * var(--u)) 0 calc(.45 * var(--u))}#info .now h2{font-size:calc(1.55 * var(--u));line-height:1.18}
 #info .now .logo{height:calc(3.1 * var(--u));width:calc(4.5 * var(--u))}
@@ -127,11 +127,11 @@ dialog.wide{top:auto;bottom:3vh;width:calc(94 * var(--u));height:auto;margin:0 a
 .streamPanel #streamstats span{font-size:calc(1.14 * var(--u))}
 
 #channelPane{display:flex;flex-direction:column;overflow:hidden;padding-bottom:0;min-height:0}
-#channelPane #heading,#channelPane #findChannels{flex:none}
+#channelPane #heading,#channelPane #query{flex:none}
 #channelPane #heading{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #channelPane #list{flex:1 1 0%;min-height:0;overflow-y:auto;overflow-x:hidden;padding:0 calc(.22 * var(--u)) calc(1 * var(--u));margin:0 calc(-.22 * var(--u))}
-#channelPane #findChannels{background:#1b2a41;margin-bottom:calc(.6 * var(--u))}
-#channelPane #findChannels:focus,#channelPane #findChannels:hover{background:#154689}
+#channelPane #query{background:#1b2a41;margin-bottom:calc(.6 * var(--u))}
+#channelPane #query:focus,#channelPane #query:hover{background:#154689}
 
 #info .compactActions{display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:0}
 #info .compactActions button.chip{display:inline-block;width:auto;min-height:0;font-size:calc(1.06 * var(--u));padding:calc(.48 * var(--u)) calc(.78 * var(--u));line-height:1.35;margin:calc(.3 * var(--u)) calc(.63 * var(--u)) calc(.3 * var(--u)) 0}
@@ -198,7 +198,7 @@ body.playing:not(.full) #info {
 #guideEvents b{color:#8edbff;margin-right:calc(.5 * var(--u))}
 
 
-#picture{background:#000!important}html{background:#000!important}</style>
+#picture{background:#000!important}html{background:#000!important}#groups,#query{cursor:text;display:block;box-sizing:border-box}#groups::placeholder,#query::placeholder{color:#9fb0c8;opacity:1}#groups::-webkit-search-cancel-button,#query::-webkit-search-cancel-button{filter:invert(1)}</style>
 <video id="picture" autoplay playsinline preload="auto" tabindex="-1"></video><header><svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 820 200" style="width:calc(16.9 * var(--u));height:calc(4.122 * var(--u));flex:none" role="img" aria-label="LiveFlow TV">
 <path fill="#00F3E2" d="M0 111V36C0 8 27-9 52 5L158 65C168 71 174 78 176 88C163 67 124 59 92 72C62 84 44 117 0 111Z"/>
 <path fill="#007AFF" d="M0 132C41 141 66 114 92 95C113 80 133 74 152 77C170 80 179 89 176 103C174 113 167 120 157 126L52 186C27 201 0 183 0 156Z"/>
@@ -214,8 +214,45 @@ body.playing:not(.full) #info {
 <path d="M571 74H590L598 104L607 74H623L632 104L640 74H659L641 127H624L615 100L606 127H589Z"/>
 </g>
 <path fill="#00F3E2" d="M674 54H734V71H714V127H694V71H674ZM735 54H757L774 101L791 54H812L783 127H764Z"/>
-</svg><button onclick="guide()">TV Guide</button><button onclick="help()">Remote</button><button onclick="settings()">Settings</button><button class="chip" id="account" onclick="disconnect()">Connect IPTV</button><i id="badge">DEMO Web 0.5.18</i><b id="clock"></b></header>
-<main><section><label>Library</label><div id="nav"></div><label>Channel groups</label><input id="groups" type="hidden"><button id="findGroups" onclick="openFind(0)">Search groups</button><div id="cats"></div></section><section id="channelPane"><label id="heading"></label><input id="query" type="hidden"><button id="findChannels" onclick="openFind(1)">Search channels</button><div id="list"></div></section><article><button aria-label="Toggle full screen" id="screen" onclick="toggle()"></button><div id="info"></div></article></main><footer id="keys"></footer><dialog id="modal"></dialog>
-<div id="shade" aria-hidden="true"><div></div></div><aside id="nearby" hidden></aside><div id="toast" hidden></div><style>#lfKey{border:0;padding:0;background:transparent;font:16px/1.5 system-ui,sans-serif;color:#e8eefc}#lfKey::backdrop{background:#070b14f2}#lfKey form{width:min(560px,calc(90 * var(--u)));background:#101a2e;border:1px solid #24324f;border-radius:18px;padding:32px;display:flex;flex-direction:column;gap:12px}#lfKey h1{margin:0;font-size:28px}#lfKey p{margin:0;color:#b5c2dc}#lfKey input{font:18px/1.4 ui-monospace,monospace;padding:12px 14px;border-radius:10px;border:1px solid #33456a;background:#0a1222;color:#fff}#lfKey #lfKeyErr{color:#ff8a80;min-height:1.5em}#lfKey div{display:flex;gap:12px;flex-wrap:wrap}#lfKey button{font:600 16px system-ui,sans-serif;padding:12px 18px;border-radius:10px;border:0;background:#2f7bff;color:#fff;cursor:pointer}#lfKey button[type=button]{background:#24324f}</style><script src="web-shim.js"></script><script src="vendor/hls.min.js"></script><script src="vendor/mpegts.js"></script><script src="device.js"></script><script src="timing.js"></script><script src="station-index.js"></script><script src="station-urls.js"></script><script src="logos.js"></script><script src="logo-rules.js"></script><script src="listings.js"></script><script src="frame-info.js"></script>
+</svg><button onclick="guide()">Guide</button><button onclick="help()">Shortcuts</button><button onclick="settings()">Settings</button><button class="chip" id="account" onclick="disconnect()">Connect IPTV</button><i id="badge">DEMO Web 0.5.19</i><b id="clock"></b></header>
+<main><section><label>Library</label><div id="nav"></div><label>Channel groups</label><input id="groups" type="search" autocomplete="off" spellcheck="false" placeholder="Search groups"><div id="cats"></div></section><section id="channelPane"><label id="heading"></label><input id="query" type="search" autocomplete="off" spellcheck="false" placeholder="Search all channels"><div id="list"></div></section><article><button aria-label="Toggle full screen" id="screen" onclick="toggle()"></button><div id="info"></div></article></main><footer id="keys"></footer><dialog id="modal"></dialog>
+<div id="shade" aria-hidden="true"><div></div></div><aside id="nearby" hidden></aside><div id="toast" hidden></div><style>#lfKey{border:0;padding:0;background:transparent;font:16px/1.5 system-ui,sans-serif;color:#e8eefc}#lfKey::backdrop{background:#070b14f2}#lfKey form{width:min(560px,calc(90 * var(--u)));background:#101a2e;border:1px solid #24324f;border-radius:18px;padding:32px;display:flex;flex-direction:column;gap:12px}#lfKey h1{margin:0;font-size:28px}#lfKey p{margin:0;color:#b5c2dc}#lfKey input{font:18px/1.4 ui-monospace,monospace;padding:12px 14px;border-radius:10px;border:1px solid #33456a;background:#0a1222;color:#fff}#lfKey #lfKeyErr{color:#ff8a80;min-height:1.5em}#lfKey div{display:flex;gap:12px;flex-wrap:wrap}#lfKey button{font:600 16px system-ui,sans-serif;padding:12px 18px;border-radius:10px;border:0;background:#2f7bff;color:#fff;cursor:pointer}#lfKey button[type=button]{background:#24324f}</style><style id="lfWebUi">/* LiveFlow web: desktop layout on top of the TV layout.
+   The TV sizes everything in --u (1/100 of a 16:9 screen). On a desktop that grows too fast with the screen,
+   so here --u grows at half the rate, times --k (Text size in Settings);
+   the page uses the whole window width, the columns can be resized and the preview keeps 16:9. */
+:root{--k:1;--u:calc((min(1vw,calc(16vh / 9)) * .48 + 4.3px) * var(--k));--c1:20%;--c2:30%}
+body{width:100%!important;margin:0!important}
+header{padding-left:calc(1.6 * var(--u))!important;padding-right:calc(1.6 * var(--u))!important}
+main{position:relative}
+main>section:first-child{width:var(--c1)!important}
+main>#channelPane{width:var(--c2)!important}
+main>article{flex:1 1 0%!important;width:auto!important;min-width:0;display:flex!important;flex-direction:column}
+body:not(.full) #screen{height:auto!important;aspect-ratio:16/9;max-height:64vh;width:100%!important;flex:none}
+body:not(.full) #info{height:auto!important;flex:1 1 0%;min-height:0}
+body.full #screen{width:100vw!important;height:100vh!important;max-height:none}
+#list b{font-size:calc(1.12 * var(--u))}
+#list small{font-size:calc(.95 * var(--u))}
+
+/* Column grips */
+.lfGrip{flex:none;width:7px;margin:0 -3px;position:relative;z-index:5;cursor:col-resize;touch-action:none}
+.lfGrip::after{content:"";position:absolute;top:0;bottom:0;left:3px;width:1px;background:transparent;transition:background .15s}
+.lfGrip:hover::after,.lfGrip.on::after{background:#4fb3ff;width:2px;left:2px}
+body.full .lfGrip{display:none}
+body.lfDragging,body.lfDragging *{cursor:col-resize!important;user-select:none!important}
+
+/* Keyboard hints in the footer */
+#keys kbd{display:inline-block;min-width:1.6em;padding:0 .4em;margin-right:.35em;border:1px solid #3a4d6d;border-bottom-width:2px;border-radius:.35em;background:#101b2e;color:#e6eefb;font:600 .9em "Segoe UI",sans-serif;line-height:1.5;text-align:center}
+#keys .gap{display:inline-block;width:1.3em}
+
+/* Picture in a separate window */
+#lfPipNote{display:none;position:absolute;inset:0;z-index:3;align-items:center;justify-content:center;flex-direction:column;gap:.6em;color:#b9cbe4;font-size:calc(1.15 * var(--u));text-align:center;background:#000}
+body.lfPip:not(.full) #lfPipNote{display:flex}
+#lfPipNote button{width:auto;background:#1b2a41;padding:.4em 1em;font-size:calc(1 * var(--u))}
+
+/* Text size control in Settings */
+.lfSize{display:flex;align-items:center;gap:calc(.6 * var(--u));margin-top:calc(.4 * var(--u))}
+body dialog .lfSize button{width:auto;flex:1;margin:0}
+.lfSize span{min-width:5em;text-align:center;color:#cfe0f7}
+</style><script src="web-shim.js"></script><script src="vendor/hls.min.js"></script><script src="vendor/mpegts.js"></script><script src="device.js"></script><script src="timing.js"></script><script src="station-index.js"></script><script src="station-urls.js"></script><script src="logos.js"></script><script src="logo-rules.js"></script><script src="listings.js"></script><script src="frame-info.js"></script>
 <script src="logo-names.js"></script><script src="guide-lookup.js"></script>
-<script src="media-info.js"></script><script src="now-playing.js"></script><script src="liveflow.js"></script><script src="sync.js"></script><script src="recent-sync.js"></script><script src="remote.js"></script>
+<script src="media-info.js"></script><script src="now-playing.js"></script><script src="liveflow.js"></script><script src="sync.js"></script><script src="recent-sync.js"></script><script src="remote.js"></script><script src="web-ui.js"></script>
