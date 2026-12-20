@@ -1,6 +1,6 @@
 {
  "v": 1,
- "rev": "202612202222",
+ "rev": "202612202312",
  "events": true,
  "logos": [
   {
@@ -1135,5 +1135,8 @@
   "pl/canalplus": "pl:canal",
   "pl/canalplus1": "pl:canal",
   "pl/nationalgeo": "pl:natgeo"
- }
+ },
+ "prefer": [
+  "^UK: TNT Sports? Ultimate"
+ ]
 }

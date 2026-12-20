@@ -11,3 +11,5 @@ kept on the device. Changes here reach the apps without a new version.
   wrong one. `key` is the channel key LiveFlow derives from the name (lower case, no spaces).
 - `events`: `true` shows the event written in a channel name as what is on.
 - Bump `rev` with every change.
+
+- `prefer`: list of channel-name patterns whose provider listing is wrong. The app skips the provider's own programme for them and shows the LiveFlow guide instead (LG 0.5.28 / web 0.6.9 and later).
