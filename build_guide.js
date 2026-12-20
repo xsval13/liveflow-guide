@@ -20,7 +20,7 @@ const {createHash} = require('node:crypto');
 const {execFileSync} = require('node:child_process');
 const {Readable} = require('node:stream');
 
-const FULL = ['cz', 'sk', 'uk', 'ie', 'us', 'ca', 'de', 'at', 'pl', 'hu', 'se', 'no', 'dk', 'fi'];
+const FULL = ['cz', 'sk', 'uk', 'ie', 'us', 'ca', 'de', 'at', 'pl', 'hu', 'se', 'no', 'dk', 'fi', 'nl', 'au', 'nz', 'my', 'sg'];
 const LEGACY = ['cz', 'sk', 'uk', 'ca', 'us'];
 // Files that are not a country's TV: catalogues of streaming services, radio, music, religion.
 const SKIP = /^(ALL_SOURCES|PLEX|RAKUTEN|DISTROTV|AMCCHANNELS|PEACOCK|MUSICBOX|DUMMY|TBNPLUS|WHALETVPLUS|DELUXEMUSIC|AUDACY|ALJAZEERA|ASIANTELEVISION|DRAFTKINGS|viva-russia)/i;
