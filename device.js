@@ -1,1 +1,1 @@
-var deviceKey=window.lfWebKey||"";
+var deviceKey="";

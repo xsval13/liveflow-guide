@@ -89,14 +89,14 @@
   hints = function () {
     $('keys').innerHTML = full
       ? k('↑ ↓', 'Browse') + k('Enter', 'Watch') + k('←', 'Recent') + k('→', 'Info') + k('A', 'Audio') + k('P', 'Separate window') + k('Esc', 'Back to list')
-      : k('Enter', 'Preview / full screen') + k('F', 'Favourite') + k('R', 'Recent') + k('G', 'Guide') + k('A', 'Audio') + k('I', 'Info') + k('P', 'Separate window') + k('Q', 'Previous') + k('/', 'Search') + k('Esc', 'Back');
+      : k('Enter', 'Preview / full screen') + k('F', 'Favourite') + k('R', 'Recent') + k('G', 'Guide') + k('A', 'Audio') + k('I', 'Info') + k('P', 'PiP') + k('/', 'Search');
   };
   help = function () {
     popup('Keyboard &amp; mouse',
       '<p><b>Mouse</b> · Click a channel to preview it, click it again (or the picture) for full screen. Drag the lines between the columns to resize them; double-click a line to reset.</p>' +
       '<p><b>Keys</b> · ↑ ↓ ← → move, Enter selects, Esc goes back. PgUp / PgDn change channel. Type a channel number and press Enter; 0 or Q switches back to the previous channel.</p>' +
       '<p>F favourite · R recent · G guide · A audio · I stream info · P picture in a separate window · / search all channels.</p>' +
-      '<p>Text size is in Settings.</p>' + btn('Close', 'm.close()', 'on'));
+      '<p>M mute · Space stop / play · V open in VLC. Text size and autoplay are in Settings.</p>' + btn('Close', 'm.close()', 'on'));
   };
   var showDetails = details;
   details = function () {
