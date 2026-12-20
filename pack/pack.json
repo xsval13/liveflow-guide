@@ -1,8 +1,164 @@
 {
  "v": 1,
- "rev": "202612202056",
+ "rev": "202612202108",
  "events": true,
  "logos": [
+  {
+   "n": "^UK: Sky Documentary",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/sky-documentaries-uk.png"
+  },
+  {
+   "n": "^UK: Sky Box Office",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/sky-sports-box-office-uk.png"
+  },
+  {
+   "n": "^UK: Sky Movies Action",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/sky-cinema-action-uk.png"
+  },
+  {
+   "n": "^UK: Sky Movies Drama",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/sky-cinema-drama-uk.png"
+  },
+  {
+   "n": "^UK: Sky Movies Modern-Geant",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/sky-cinema-greats-uk.png"
+  },
+  {
+   "n": "^UK: Sky Movies Sci-Fi",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/sky-cinema-sci-fi-and-horror-uk.png"
+  },
+  {
+   "n": "^UK: Sky Movies Select",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/sky-cinema-select-uk.png"
+  },
+  {
+   "n": "^UK: Sky Movies Thriller",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/sky-cinema-thriller-uk.png"
+  },
+  {
+   "n": "^UK: Sky Movies Comedy",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/sky-cinema-comedy-uk.png"
+  },
+  {
+   "n": "^UK: Sky Movies Family",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/sky-cinema-family-uk.png"
+  },
+  {
+   "n": "^UK: Sky Movies Premiere",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/sky-cinema-premiere-uk.png"
+  },
+  {
+   "n": "^UK: TNT Sports? 1\\b",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/tnt-sports-1-uk.png"
+  },
+  {
+   "n": "^UK: TNT Sports? 2\\b",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/tnt-sports-2-uk.png"
+  },
+  {
+   "n": "^UK: TNT Sports? 3\\b",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/tnt-sports-3-uk.png"
+  },
+  {
+   "n": "^UK: TNT Sports? (4|ESPN)\\b",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/tnt-sports-4-uk.png"
+  },
+  {
+   "n": "^UK: TNT Sports? Ultimate",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/tnt-sports-ultimate-uk.png"
+  },
+  {
+   "n": "^UK: E!$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/e-entertainment-uk.png"
+  },
+  {
+   "n": "^UK: Five$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/channel-5-uk.png"
+  },
+  {
+   "n": "^UK: W HD$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/w-network-uk.png"
+  },
+  {
+   "n": "^UK: (Home Health|H&H\\+1)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/discovery-home-and-health-uk.png"
+  },
+  {
+   "n": "^UK: Fine Living Network$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/international/fine-living-int.png"
+  },
+  {
+   "n": "^UK: Rishtey$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/colors-rishtey-uk.png"
+  },
+  {
+   "n": "^UK: ITVX ITV 1$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/itv-1-uk.png"
+  },
+  {
+   "n": "^UK: ITVX ITV 2$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/itv-2-uk.png"
+  },
+  {
+   "n": "^UK: ITVX ITV 3$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/itv-3-uk.png"
+  },
+  {
+   "n": "^UK: ITVX ITV 4$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/itv-4-uk.png"
+  },
+  {
+   "n": "^UK: ITVX CITV$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/c-itv-uk.png"
+  },
+  {
+   "n": "^UK: ITVX ITV Quiz$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/itv-quiz-uk.png"
+  },
+  {
+   "n": "^UK: ITVX ITVX Kids$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/itvx-kids-uk.png"
+  },
+  {
+   "n": "^UK: UFC (fight night Pass|Fight PASS)",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/ufc-fight-pass-us.png"
+  },
+  {
+   "g": "^United Kingdom - Sky Sports \\+$",
+   "logo": "brand-pkg-sky-sports-plus.png"
+  },
+  {
+   "g": "^United Kingdom - GAAGO$",
+   "logo": "brand-pkg-gaago.png"
+  },
+  {
+   "g": "^United Kingdom - PDC Board$",
+   "logo": "brand-pkg-pdc.png"
+  },
+  {
+   "g": "^United Kingdom - EuroLeague.tv Pass$",
+   "logo": "brand-pkg-euroleague.png"
+  },
+  {
+   "g": "^United Kingdom - ECB$",
+   "logo": "brand-pkg-ecb.png"
+  },
+  {
+   "g": "^United Kingdom - SPFL$",
+   "logo": "brand-pkg-spfl.png"
+  },
+  {
+   "n": "^UK: And TV$",
+   "logo": "none"
+  },
+  {
+   "n": "^UK: True TV$",
+   "logo": "none"
+  },
+  {
+   "n": "^UK: VIVA$",
+   "logo": "none"
+  },
   {
    "g": "^Czech - OnePlay$",
    "logo": "brand-cz-oneplay-sport.png"
@@ -334,6 +490,20 @@
   "cz/arenasport2": "sk:arenasport2",
   "cz/slagr2": "cz:slagrmuzika",
   "cz/jihoceska": "cz:jihoceskatelevize",
-  "sk/automotorundsport": "sk:automotorsport"
+  "sk/automotorundsport": "sk:automotorsport",
+  "uk/dave": "uk:uanddave",
+  "uk/drama": "uk:uanddrama",
+  "uk/eden": "uk:uandeden",
+  "uk/god": "uk:godchannel",
+  "uk/history": "uk:skyhistory",
+  "uk/w": "uk:uandw",
+  "uk/yesterday": "uk:uandyesterday",
+  "uk/five": "uk:channel5",
+  "uk/itvanglia": "uk:itv1",
+  "uk/itvgranada": "uk:itv1",
+  "uk/itvlondon": "uk:itv1",
+  "uk/itvyorkshire": "uk:itv1",
+  "uk/bbconenorthern": "uk:bbconeni",
+  "uk/bbctwonorthern": "uk:bbctwoni"
  }
 }

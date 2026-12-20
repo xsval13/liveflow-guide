@@ -4,7 +4,8 @@ on:
     - cron: '17 3,15 * * *'   # twice a day
   workflow_dispatch:
   push:
-    branches: [main]   # also rebuild whenever the builder changes
+    branches: [main]   # also rebuild whenever the builder changes (not for pack or tools edits)
+    paths: [build_guide.js, logo-names.js, '.github/workflows/**']
 permissions:
   contents: write
 jobs:
