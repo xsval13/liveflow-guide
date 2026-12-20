@@ -1,8 +1,56 @@
 {
  "v": 1,
- "rev": "202612202200",
+ "rev": "202612202207",
  "events": true,
  "logos": [
+  {
+   "n": "^UK: Sky Sports? Main Events?\\b",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/sky-sports-main-event-uk.png"
+  },
+  {
+   "n": "^UK: Sky Sports? (PL|Premier League)\\b",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/sky-sports-premier-league-uk.png"
+  },
+  {
+   "n": "^UK: Sky Sports? Football\\b",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/sky-sports-football-uk.png"
+  },
+  {
+   "n": "^UK: Sky Sports? Action\\b",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/sky-sports-action-uk.png"
+  },
+  {
+   "n": "^UK: Sky Sports? Cricket\\b",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/sky-sports-cricket-uk.png"
+  },
+  {
+   "n": "^UK: Sky Sports? F1\\b",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/sky-sports-f1-uk.png"
+  },
+  {
+   "n": "^UK: Sky Sports? Golf\\b",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/sky-sports-golf-uk.png"
+  },
+  {
+   "n": "^UK: Sky Sports? News\\b",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/sky-sports-news-uk.png"
+  },
+  {
+   "n": "^UK: Sky Sports? Tennis\\b",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/sky-sports-tennis-uk.png"
+  },
+  {
+   "n": "^UK: Sky Sports? Mix\\b",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/sky-sports-mix-uk.png"
+  },
+  {
+   "n": "^UK: Sky Sports? Plus\\b",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/sky-sports-plus-hz-uk.png"
+  },
+  {
+   "n": "^UK: Sky Sports? Racing\\b",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/sky-sports-racing-uk.png"
+  },
   {
    "n": "^CAN: BOOK TV$",
    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/canada/book-television-ca.png"
