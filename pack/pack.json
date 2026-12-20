@@ -1,8 +1,73 @@
 {
  "v": 1,
- "rev": "202612202114",
+ "rev": "202612202129",
  "events": true,
  "logos": [
+  {
+   "g": "^USA - Bleachers$",
+   "logo": "brand-pkg-bleacher-report.png"
+  },
+  {
+   "g": "^USA - MotoGP$",
+   "logo": "brand-pkg-motogp.png"
+  },
+  {
+   "g": "^USA - Flo Rugby$",
+   "logo": "brand-pkg-flosports.png"
+  },
+  {
+   "g": "^USA - Flo Racing$",
+   "logo": "brand-pkg-flosports.png",
+   "mode": "fill"
+  },
+  {
+   "g": "^USA - Hulu Network$",
+   "logo": "brand-pkg-hulu.png"
+  },
+  {
+   "g": "^USA - HBO Max Network$",
+   "logo": "brand-pkg-hbo-max.png"
+  },
+  {
+   "g": "^USA - Netflix (Network|PPV)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/international/netflix-int.png"
+  },
+  {
+   "g": "^USA - Disney\\+ Network$",
+   "logo": "brand-pkg-disney-plus.png"
+  },
+  {
+   "g": "^USA - APPLE TV\\+ Network$",
+   "logo": "brand-pkg-apple-tv-plus.png"
+  },
+  {
+   "g": "^USA - Apple TV F1$",
+   "logo": "brand-pkg-apple-tv.png"
+  },
+  {
+   "g": "^USA - WNBA$",
+   "logo": "brand-pkg-wnba.png"
+  },
+  {
+   "g": "^USA - Peacock Network$",
+   "logo": "brand-pkg-peacock.png"
+  },
+  {
+   "g": "^USA - Fox One$",
+   "logo": "brand-pkg-fox-one.png"
+  },
+  {
+   "g": "^USA - ABC Network$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/abc-us.png"
+  },
+  {
+   "n": "^US: Bounce",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/bounce-us.png"
+  },
+  {
+   "n": "^US: FOX Sport 1( HD)?$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/fox-sports-1-us.png"
+  },
   {
    "n": "^UK: Sky Cinema Animation",
    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/sky-cinema-animation-uk.png"
@@ -530,6 +595,68 @@
   "uk/skymoviespremiere": "uk:skycinemapremiere",
   "uk/skymoviesscifi": "uk:skycinemascifiandhorror",
   "uk/skymoviesselect": "uk:skycinemaselect",
-  "uk/skymoviesthriller": "uk:skycinemathriller"
+  "uk/skymoviesthriller": "uk:skycinemathriller",
+  "us/foxsport1": "us:fs1",
+  "us/foxsport2": "us:fs2",
+  "us/espnnews": "us:espnews",
+  "us/hgtv": "us:homeandgardentelevision",
+  "us/tcm": "us:turnerclassicmovies",
+  "us/own": "us:oprahwinfreynetwork",
+  "us/nbcsnboston": "us:nbcsportsboston",
+  "us/nbcsnphiladelphia": "us:nbcsportsphiladelphia",
+  "us/nbcsncalifornia": "us:nbcsportscalifornia",
+  "us/nbcsnbayarea": "us:nbcsportsbayarea",
+  "us/nbcgolf": "us:golfchannel",
+  "us/fanduelsportsdetroit": "us:fanduelsportsnetworkdetroit",
+  "us/fanduelsportsflorida": "us:fanduelsportsnetworkflorida",
+  "us/fanduelsportsoklahoma": "us:fanduelsportsnetworkoklahoma",
+  "us/fanduelsportssandiego": "us:fanduelsportsnetworksandiego",
+  "us/fanduelsportssouth": "us:fanduelsportsnetworksoutheast",
+  "us/fanduelsportswisconsin": "us:fanduelsportsnetworkwisconsin",
+  "us/fanduelsportsohio": "us:fanduelsportsnetworkohiocleveland",
+  "us/fanduelsportscarolina": "us:fanduelsportsnetworksouthcarolinas",
+  "us/fanduelsportskannascity": "us:fanduelsportsmidwestkansascity",
+  "us/nesnplus": "us:nesnplusnewenglandsportsnetworkplus",
+  "us/tennis": "us:tennischannel",
+  "us/moviechannel": "us:themoviechannel",
+  "us/discoveryid": "us:investigationdiscovery",
+  "us/discoveryscience": "us:sciencechannel",
+  "us/crimeandinvestigation": "us:crimeandinvestigationnetwork",
+  "us/nickeloden": "us:nickelodeon",
+  "us/nickelodeonkids": "us:nickelodeon",
+  "us/cinemax5starmax": "us:5starmax",
+  "us/hallmarkmoviesandmysteries": "us:hallmarkmystery",
+  "us/hallmarkdrama": "us:hallmarkfamily",
+  "us/reelz": "us:reelzchannel",
+  "us/smithsonianchannel": "us:smithsoniannetwork",
+  "us/heroesandicons": "us:heroesandiconsnetwork",
+  "us/ahc": "us:americanheroeschannel",
+  "us/diy": "us:magnolianetwork",
+  "us/gsn": "us:gameshownetwork",
+  "us/ion": "us:iontelevision",
+  "us/masn": "us:masnmidatlanticsportsnetwork",
+  "us/fightnetworkmmanetwork": "us:fightnetwork",
+  "us/foxbussinesnetwork": "us:foxbusiness",
+  "us/independentfilmchannel": "us:ifc",
+  "us/oneamericanetwork": "us:oneamericanewsnetwork",
+  "us/oxygen": "us:oxygentruecrime",
+  "us/univision": "us:univisionnetwork",
+  "us/abc": "us:abcnationalfeed",
+  "us/cbsnews": "us:cbsnewsnationalstream",
+  "us/enetwork": "us:eentertainmenttelevision",
+  "us/willowcricketxtra": "us:willow2xtra",
+  "us/thesportsmanchannel": "us:sportsmanchannel",
+  "us/theblaze": "us:blaze",
+  "us/daystar": "us:daystartelevisionnetwork",
+  "us/buzzr": "us:buzzrstream",
+  "us/buzzer": "us:buzzrstream",
+  "us/mtv": "us:mtvmusictelevision",
+  "us/outdoor": "us:outdoorchannel",
+  "us/epix": "us:mgmplus",
+  "us/epixdrive": "us:mgmplusdrivein",
+  "us/epixhits": "us:mgmplushits",
+  "us/acc": "us:accnetwork",
+  "us/me": "us:menetwork",
+  "us/nasa": "us:nasaplus"
  }
 }
