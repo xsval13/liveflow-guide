@@ -61,8 +61,16 @@
   XMLHttpRequest.prototype.open = function (method, url) {
     var args = Array.prototype.slice.call(arguments);
     args[1] = route(String(url));
+    if (args[1] !== String(url)) this.addEventListener('load', relayRefusal);
     return xhrOpen.apply(this, args);
   };
+  // When the provider refuses the relay, say who refused (the relay adds a short note, without the address).
+  function relayRefusal() {
+    var why = this.status >= 400 && this.getResponseHeader('X-LiveFlow-Upstream');
+    if (!why) return;
+    window.lfRelayRefusal = why;
+    try { if (typeof toast === 'function') toast('Provider refused the web relay · ' + why); } catch (e) {}
+  }
   var nativeFetch = window.fetch;
   window.fetch = function (input, init) {
     if (typeof input === 'string') input = route(input);
