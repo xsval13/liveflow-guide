@@ -5,11 +5,12 @@
 //            mode: "force" (always) | "fill" (only when there is no built-in station logo)}]
 //            logo "none" keeps a channel on its letters instead of a wrong logo from the directory.
 //  - guide: {"land/key": "land:key"} sends a channel to another guide entry, "" turns the guide off for it
+//  - lands: [[group regex, land]] the country of groups the app does not recognise ("Malaysia" → my)
 //  - prefer: [name regex] channels whose provider listing is wrong: the LiveFlow guide is used instead
 //  - events: shows the event written in a channel's name ("[DS] (20/12) 11:40 Aalborg - Vojens",
 //            "PEACOCK 01| NFL … (2026-12-21 03:30:00)") as what is on, when there is no guide.
 var PACK_BASE = 'https://raw.githubusercontent.com/xsval13/liveflow-guide/main/pack/';
-var lfPack = { v: 0, rules: [], guide: {}, prefer: [], events: true };
+var lfPack = { v: 0, rules: [], guide: {}, prefer: [], lands: [], events: true };
 (function () {
   var STORE = 'lfPack1';
   function re(s) { if (!s || typeof s !== 'string' || s.length > 300) return null; try { return new RegExp(s, 'i'); } catch (e) { return null; } }
@@ -26,7 +27,8 @@ var lfPack = { v: 0, rules: [], guide: {}, prefer: [], events: true };
       var v = p.guide[k]; if (/^[a-z]{2,3}\/[a-z0-9]+$/.test(k) && typeof v === 'string' && (v === '' || /^[a-z]{2,3}:[a-z0-9]+$/.test(v))) guide[k] = v;
     });
     var prefer = (Array.isArray(p.prefer) ? p.prefer : []).slice(0, 200).map(re).filter(Boolean);
-    lfPack = { v: p.v, rev: p.rev || '', rules: rules, guide: guide, prefer: prefer, events: p.events !== false };
+    var lands = (Array.isArray(p.lands) ? p.lands : []).slice(0, 100).map(function (x) { return Array.isArray(x) && /^[a-z]{2,3}$/.test(x[1]) ? { g: re(x[0]), land: x[1] } : null; }).filter(function (x) { return x && x.g; });
+    lfPack = { v: p.v, rev: p.rev || '', rules: rules, guide: guide, prefer: prefer, lands: lands, events: p.events !== false };
     return true;
   }
   try { use(JSON.parse(localStorage.getItem(STORE) || 'null')); } catch (e) {}
@@ -66,6 +68,17 @@ var lfPack = { v: 0, rules: [], guide: {}, prefer: [], events: true };
     return '';
   };
   window.packBlocked = function (name, group) { return packLogo(name, group, 'none') === 'none'; };
+  // Country of a group the built-in rules do not know, for logos and the guide.
+  if (typeof logoGroupLand === 'function') {
+    var groupLand = logoGroupLand;
+    logoGroupLand = function (group) {
+      var l = groupLand(group); if (l) return l;
+      var g = plain(group);
+      for (var i = 0; i < lfPack.lands.length; i++) if (lfPack.lands[i].g.test(g)) return lfPack.lands[i].land;
+      return '';
+    };
+  }
+
   // Guide: for channels in "prefer" the provider's own listing is skipped, so the LiveFlow guide shows.
   window.packPrefers = function (name) {
     name = plain(name);
