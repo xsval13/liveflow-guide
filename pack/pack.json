@@ -1,8 +1,80 @@
 {
  "v": 1,
- "rev": "202612202212",
+ "rev": "202612202222",
  "events": true,
  "logos": [
+  {
+   "n": "^PL: AMC\\b",
+   "logo": "none"
+  },
+  {
+   "n": "^PL: Canal\\+ Live 2\\b",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/poland/canal-plus-1-pl.png"
+  },
+  {
+   "n": "^PL: TVP Sport",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/poland/tvp-sport-pl.png"
+  },
+  {
+   "n": "^PL: TVN SZKOLA ZYCIA",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/poland/tvn-pl.png"
+  },
+  {
+   "n": "^PL: Eleven Sports 4K",
+   "logo": "none"
+  },
+  {
+   "n": "^PL: TV MN$",
+   "logo": "none"
+  },
+  {
+   "n": "^PL: ALE KINO",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/poland/ale-kino-plus-pl.png"
+  },
+  {
+   "n": "^PL: Canal\\+ Documentary",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/poland/canal-plus-dokument-pl.png"
+  },
+  {
+   "n": "^PL: (CI Polsat|Polsat Crime\\+ Investigation)",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/poland/polsat-crime-and-investigation-pl.png"
+  },
+  {
+   "n": "^PL: DOMO\\+",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/poland/canal-plus-domo-pl.png"
+  },
+  {
+   "n": "^PL: Kuchnia",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/poland/canal-plus-kuchnia-pl.png"
+  },
+  {
+   "n": "^PL: MINIMINI",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/poland/minimini-plus-pl.png"
+  },
+  {
+   "n": "^PL: NATIONAL GEO$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/poland/national-geographic-pl.png"
+  },
+  {
+   "n": "^PL: Nat Geo FHD$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/poland/national-geographic-pl.png"
+  },
+  {
+   "n": "^PL: Planete",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/poland/planete-plus-pl.png"
+  },
+  {
+   "n": "^PL: Ulica 13",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/poland/13-ulica-pl.png"
+  },
+  {
+   "n": "^PL: E!$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/e-entertainment-uk.png"
+  },
+  {
+   "n": "^PL: HG TV",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/hgtv-us.png"
+  },
   {
    "n": "^DE: History",
    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/hd/history-hd-de.png"
@@ -1044,6 +1116,24 @@
   "at/sportdigitalfussbal": "de:sportdigitalfussball",
   "at/sportdigital1plus": "de:sportdigital1plus",
   "at/nickjunior": "at:nickjr",
-  "at/orf": "at:orf1"
+  "at/orf": "at:orf1",
+  "pl/alekino": "pl:alekinoplus",
+  "pl/canalplusdocumentary": "pl:canalplusdokument",
+  "pl/domoplus": "pl:canalplusdomo",
+  "pl/hg": "pl:hgtv",
+  "pl/kuchnia": "pl:canalpluskuchnia",
+  "pl/minimini": "pl:miniminiplus",
+  "pl/planete": "pl:planeteplus",
+  "pl/polsatcrimeplusinvestigation": "pl:cipolsat",
+  "pl/scifiuniversal": "pl:scifi",
+  "pl/teletoon": "pl:teletoonplus",
+  "pl/tvnfabula": "pl:tvnfabua",
+  "pl/ulica13": "pl:13ulica",
+  "pl/davincilearning": "pl:davinci",
+  "pl/paramountchannel": "pl:paramountnetwork",
+  "pl/extremesports": "pl:extremechannel",
+  "pl/canalplus": "pl:canal",
+  "pl/canalplus1": "pl:canal",
+  "pl/nationalgeo": "pl:natgeo"
  }
 }
