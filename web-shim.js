@@ -61,14 +61,14 @@
   }
   // The LiveFlow helper on this PC (LiveFlowHelper.exe) reaches the provider from your own connection,
   // like the LG app does. When it runs, every provider request goes through it.
-  var HELPER = 'http://127.0.0.1:47800', helperOn = false;
+  var HELPER = 'http://127.0.0.1:47800', helperOn = false, helperSound = false;
   function findHelper() {
     if (!token) return;
     var ctrl = window.AbortController ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 2500);
     nativeFetch(HELPER + '/ping', { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined }).then(function (r) { return r.json(); })
-      .then(function (j) { helperOn = !!(j && j.liveflow === 'helper'); })
-      .catch(function () { helperOn = false; })
+      .then(function (j) { helperOn = !!(j && j.liveflow === 'helper'); helperSound = helperOn && !!j.sound; })
+      .catch(function () { helperOn = helperSound = false; })
       .then(function () { clearTimeout(timer); window.lfHelper = helperOn; });
   }
   window.lfFindHelper = findHelper;
@@ -125,7 +125,13 @@
   window.fetch = function (input, init) {
     if (typeof input === 'string') input = route(input);
     else if (input && input.url) { var to = route(input.url); if (to !== input.url) input = new Request(to, input); }
-    return nativeFetch.call(this, input, init);
+    var asked = typeof input === 'string' ? input : input && input.url || '';
+    var answer = nativeFetch.call(this, input, init);
+    if (asked.indexOf(HELPER + '/t/') === 0) answer.then(function (r) {
+      var t = r.headers.get('X-LiveFlow-Audio');
+      if (t && current && current.sound) try { lgMedia.audio = t.split('|').filter(Boolean); } catch (e) {}
+    }, function () {});
+    return answer;
   };
 
   // ---- player ------------------------------------------------------------------------------
@@ -147,11 +153,27 @@
     destroy();
     try { mediaSrc.set.call(el, 'data:video/mp4;base64,'); } catch (e) {}
   }
-  function attach(el, url) {
+  function savedTrack() {
+    try { var a = saved.audio[streamIds[id]]; return a >= 0 ? a : 0; } catch (e) { return 0; }
+  }
+  function attach(el, url, track) {
     destroy();
-    var to = route(url), c = { el: el };
+    var to = route(url), c = { el: el, src: url };
     current = c;
     el._lfSrc = url;
+    // With the helper's sound conversion, every channel plays as MPEG-TS with AAC sound: Chrome cannot
+    // play the MP2 and AC-3 sound most TV channels have.
+    if (helperSound && window.mpegts && mpegts.getFeatureList().mseLivePlayback) {
+      c.sound = true;
+      c.track = track >= 0 ? track : savedTrack();
+      var ts0 = new URL(url, location.href).href.replace(/\.m3u8(\?|#|$)/i, '.ts$1');
+      var conv = HELPER + '/t/' + token + '/' + b64url(ts0) + '?a=' + c.track;
+      var tp = c.ts = mpegts.createPlayer({ type: 'mpegts', isLive: true, url: conv }, { enableWorker: false, lazyLoad: false, liveBufferLatencyChasing: true, liveBufferLatencyMaxLatency: 8, liveBufferLatencyMinRemain: 2, autoCleanupSourceBuffer: true });
+      tp.on(mpegts.Events.ERROR, function () { fail(el, c); });
+      tp.attachMediaElement(el);
+      tp.load();
+      return;
+    }
     if (/\.m3u8(\?|#|$)/i.test(url) && window.Hls && Hls.isSupported()) {
       var hls = c.hls = new Hls({ backBufferLength: 30, maxBufferLength: 30, liveSyncDurationCount: 3, manifestLoadingMaxRetry: 2, levelLoadingMaxRetry: 3, fragLoadingMaxRetry: 3 });
       var recovered = 0;
@@ -186,15 +208,17 @@
       v = String(v);
       if (STREAM.test(v)) return attach(this, v);
       // hls.js and mpegts.js hand the element their own blob: address: keep the player.
-      if (v.indexOf('blob:') !== 0) { if (current && current.el === this) destroy(); this._lfSrc = ''; }
+      if (v.indexOf('blob:') !== 0 && !fromPlayer()) { if (current && current.el === this) destroy(); this._lfSrc = ''; }
       mediaSrc.set.call(this, v);
     }
   });
+  // hls.js and mpegts.js set and clear src themselves while they work: that must not end the stream.
+  function fromPlayer() { return /vendor\/(hls\.min|mpegts)\.js/.test(String(new Error().stack)); }
   var removeAttr = Element.prototype.removeAttribute;
   Element.prototype.removeAttribute = function (name) {
     // Only the app's own "stop" (removeAttribute then load) ends the stream; hls.js and mpegts.js
     // also clear src while they work, which must not.
-    if (this instanceof HTMLMediaElement && String(name).toLowerCase() === 'src' && !/vendor\/(hls\.min|mpegts)\.js/.test(String(new Error().stack))) {
+    if (this instanceof HTMLMediaElement && String(name).toLowerCase() === 'src' && !fromPlayer()) {
       if (current && current.el === this) destroy();
       this._lfSrc = '';
     }
@@ -206,6 +230,13 @@
     // The Audio menu's track list (filled above) switches tracks here instead of the TV's media service.
     window.selectLGTrack = function (i) {
       if (current && current.hls && current.hls.audioTracks.length > i) { current.hls.audioTrack = i; return true; }
+      // Converted sound: start the stream again with the other track.
+      if (current && current.sound && i >= 0) {
+        var el = current.el, src = current.src;
+        attach(el, src, i);
+        try { var p = el.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+        return true;
+      }
       return false;
     };
     if (!KEY_RE.test(window.lfWebKey)) askKey();
