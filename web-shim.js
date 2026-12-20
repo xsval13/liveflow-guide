@@ -185,7 +185,7 @@ const LF=(()=>{
    if(mode==='HLS'&&c.route==='direct'&&el.canPlayType('application/vnd.apple.mpegurl')){el.src=c.url;return play(c)}
    if(mode!=='MPEG-TS'||!window.mpegts?.isSupported())throw Error('Unsupported format');
    c.tsUrl=location.origin+'/__player/'+crypto.randomUUID()+'.ts';
-   const p=c.ts=mpegts.createPlayer({type:'mpegts',isLive:true,url:c.tsUrl},{enableWorker:false,lazyLoad:false,liveBufferLatencyChasing:true,liveBufferLatencyMaxLatency:16,liveBufferLatencyMinRemain:4,autoCleanupSourceBuffer:true});
+   const p=c.ts=mpegts.createPlayer({type:'mpegts',isLive:true,url:c.tsUrl},{enableWorker:false,lazyLoad:false,liveBufferLatencyChasing:true,liveBufferLatencyMaxLatency:45,liveBufferLatencyMinRemain:8,autoCleanupSourceBuffer:true});
    p.on(mpegts.Events.ERROR,()=>{if(active(c))recover('MPEG-TS playback error',t)});
    p.on(mpegts.Events.MEDIA_INFO,info=>{if(active(c)){c.fpsHint=info.fps||0;c.codec=info.videoCodec||c.codec}});
    p.attachMediaElement(el);p.load();play(c)
