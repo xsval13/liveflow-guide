@@ -335,3 +335,10 @@ settings=(()=>{const original=settings;return ()=>{original();LF.options()}})();
 disconnect=()=>!live?LF.ask():cloudOn?LF.menu():LF.forget();
 exitTV=()=>live?LF.forget():LF.ask();
 LF.begin();
+// The mouse focuses what it points at (as on the TV). When it leaves the preview for a place
+// that takes no focus (the details under the video), the preview must not stay outlined.
+document.addEventListener('mousemove',e=>{
+ const s=$('screen');
+ if(full||document.activeElement!==s||(e.target.closest&&e.target.closest('#screen')))return;
+ s.blur()
+},true);
