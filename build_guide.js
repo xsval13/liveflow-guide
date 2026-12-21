@@ -62,7 +62,10 @@ function migrate(previous, rows, available, wanted) {
   const ch = path.join(previous.dir, 'ch');
   // Leave the last positional files of 0.5.9–0.5.10 untouched for TVs holding a six-hour index.
   const old = previous.legacy;
-  if (old.legacyUntil > now) {
+  // Start one grace period only when importing a positional index.
+  const legacyUntil = old.legacyUntil || (!old.stable && previous.rows.some(
+    row => /^[a-z0-9]{1,10}$/.test(row[2])) ? Math.ceil(now) + 6*3600 : 0);
+  if (legacyUntil > now) {
     for (const f of fs.readdirSync(ch, {withFileTypes: true})) {
       if (f.isFile() && /^[a-z0-9]{1,10}\.json$/.test(f.name)) fs.copyFileSync(path.join(ch, f.name), path.join(out, 'ch', f.name));
     }
@@ -83,7 +86,7 @@ function migrate(previous, rows, available, wanted) {
     rows.push(row);
   }
   if (keep.size) console.log('Kept', keep.size, 'schedules of feeds that failed:', [...retained].join(' '));
-  return old.legacyUntil > now ? old.legacyUntil : 0;
+  return legacyUntil > now ? legacyUntil : 0;
 }
 
 function time(s) { // "20261219210000 +0100" -> seconds
@@ -229,7 +232,7 @@ async function fileList() {
   fs.mkdirSync(path.join(out, 'ch'), {recursive: true});
   fs.mkdirSync(path.join(out, 'idx'), {recursive: true});
   const names = (await fileList()).filter(n => !SKIP.test(n)).sort();
-  const rows = [], seen = new Set(), available = new Set(), wanted = new Set(), ids = new Set();
+  const rows = [], seen = new Set(), available = new Set(), wanted = new Set(FULL), ids = new Set();
   let files = 0, events = 0;
   try { files += await seznam(rows, seen, ids, available); events += sznEvents; } catch (e) { console.log('skipped tv.seznam.cz', e.message); }
   for (const name of names) {

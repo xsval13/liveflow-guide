@@ -14,3 +14,6 @@ kept on the device. Changes here reach the apps without a new version.
 
 - `prefer`: list of channel-name patterns whose provider listing is wrong. The app skips the provider's own programme for them and shows the LiveFlow guide instead (LG 0.5.28 / web 0.6.9 and later).
 - `lands`: `[group regex, country]` pairs for groups the app does not recognise (e.g. `Malaysia` → `my`), used for logos and the guide (LG 0.5.29 / web 0.6.9 and later).
+
+- Web 0.6.10 adds optional `guideNames` entries of the form `[country, "^name regex$", "country:key"]`. The app strips country and quality tokens, keeps region and Live, then tests these entries before using the logo directory key. An empty target suppresses the ambiguous match. Older clients ignore this field. Manager overrides keep priority.
+- TNT Sports Ultimate deliberately bypasses the provider even if the supplemental guide is disabled.

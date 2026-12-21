@@ -20,3 +20,7 @@ Scripts:
 - `mism.js 'group regex'` - matches that come from another country or another key.
 
 Fixes go into `pack/pack.json` (see `pack/README.md`), never into the app.
+
+From the main checkout, set APP to the web checkout or LG app, GUIDE to the data checkout, CHANNELS to a private catalogue outside this repository and PACK to pack/pack.json. Defaults for APP and GUIDE are ../web and ../data. Keep generated reports private. The scripts do not contact a TV or IPTV service.
+
+Run `node tools/audit/check-pack.js` to validate all mappings against GUIDE. Use `--images` to fetch remote PNGs as well. The pack checks need no playlist. The tests in the web branch run against simulated guide files without a provider.

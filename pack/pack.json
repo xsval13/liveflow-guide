@@ -1,6 +1,6 @@
 {
  "v": 1,
- "rev": "202612202320",
+ "rev": "202612210810",
  "events": true,
  "logos": [
   {
@@ -100,7 +100,7 @@
    "logo": "none"
   },
   {
-   "n": "^NZ: ESPN FHD$",
+   "n": "^NZ:\\s*ESPN\\s+FHD\\s*$",
    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/australia/espn-au.png"
   },
   {
@@ -272,8 +272,8 @@
    "logo": "none"
   },
   {
-   "n": "^PL: Canal\\+ Live 2\\b",
-   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/poland/canal-plus-1-pl.png"
+   "n": "^PL:\\s*Canal\\+\\s+Live\\s+2\\b",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/canal-plus-fr.png"
   },
   {
    "n": "^PL: TVP Sport",
@@ -1337,11 +1337,11 @@
   "ca/tvagatineau": "ca:tva",
   "ca/cbsbostonmawbz": "ca:wbz",
   "ca/cbsseattlewakiro": "ca:kiro7",
-  "ca/ctvottawa": "ca:ctvtoronto",
+  "ca/ctvottawa": "ca:cjoh",
   "ca/ctv2ottawa": "ca:ctvtwoottawa",
   "ca/ctv2": "ca:ctvtwo",
-  "ca/ctvmontreal": "ca:ctvtoronto",
-  "ca/ctvkitchener": "ca:ctvtoronto",
+  "ca/ctvmontreal": "ca:cfcf",
+  "ca/ctvkitchener": "ca:ckco",
   "ca/tsnsport1": "ca:tsn1",
   "ca/tsnsport2": "ca:tsn2",
   "ca/tsnsport3": "ca:tsn3",
@@ -1555,6 +1555,168 @@
   [
    "^Malaysia\\b",
    "my"
+  ]
+ ],
+ "guideNames": [
+  [
+   "us",
+   "^mtv\\s*live$",
+   "us:mtvlive"
+  ],
+  [
+   "us",
+   "^fan\\s*duel\\s+sports?(?:\\s+network)?\\s+south\\s*west$",
+   "us:fanduelsportsnetworksouthwest"
+  ],
+  [
+   "us",
+   "^fan\\s*duel\\s+sports?(?:\\s+network)?\\s+south\\s*east$",
+   "us:fanduelsportsnetworksoutheast"
+  ],
+  [
+   "us",
+   "^hgtv\\s+(?:west|pacific)$",
+   ""
+  ],
+  [
+   "au",
+   "^(?:channel\\s*)?9\\s*\\s+(?:wa|perth)$",
+   "au:9perth"
+  ],
+  [
+   "au",
+   "^(?:channel\\s*)?9\\s*\\s+(?:sa|adelaide)$",
+   "au:9adelaide"
+  ],
+  [
+   "au",
+   "^(?:channel\\s*)?9\\s*\\s+(?:qld|brisbane|gold coast)$",
+   "au:9brisbane"
+  ],
+  [
+   "au",
+   "^(?:channel\\s*)?9\\s*\\s+(?:vic|melbourne)$",
+   "au:9melbourne"
+  ],
+  [
+   "au",
+   "^(?:channel\\s*)?9\\s*\\s+(?:nsw|sydney|newcastle|lismore|act)$",
+   "au:9sydney"
+  ],
+  [
+   "au",
+   "^(?:channel\\s*)?9\\s*gem\\s+(?:wa|perth)$",
+   "au:9gemperth"
+  ],
+  [
+   "au",
+   "^(?:channel\\s*)?9\\s*gem\\s+(?:sa|adelaide)$",
+   "au:9gemadelaide"
+  ],
+  [
+   "au",
+   "^(?:channel\\s*)?9\\s*gem\\s+(?:qld|brisbane|gold coast)$",
+   "au:9gembrisbane"
+  ],
+  [
+   "au",
+   "^(?:channel\\s*)?9\\s*gem\\s+(?:vic|melbourne)$",
+   "au:9gemmelbourne"
+  ],
+  [
+   "au",
+   "^(?:channel\\s*)?9\\s*gem\\s+(?:nsw|sydney|newcastle|lismore|act)$",
+   "au:9gemsydney"
+  ],
+  [
+   "au",
+   "^(?:channel\\s*)?9\\s*gem\\s+(?:tas|hobart)$",
+   "au:9gemhobart"
+  ],
+  [
+   "au",
+   "^(?:channel\\s*)?9\\s*go\\s+(?:wa|perth)$",
+   "au:9goperth"
+  ],
+  [
+   "au",
+   "^(?:channel\\s*)?9\\s*go\\s+(?:sa|adelaide)$",
+   "au:9goadelaide"
+  ],
+  [
+   "au",
+   "^(?:channel\\s*)?9\\s*go\\s+(?:qld|brisbane|gold coast)$",
+   "au:9gobrisbane"
+  ],
+  [
+   "au",
+   "^(?:channel\\s*)?9\\s*go\\s+(?:vic|melbourne)$",
+   "au:9gomelbourne"
+  ],
+  [
+   "au",
+   "^(?:channel\\s*)?9\\s*go\\s+(?:nsw|sydney|newcastle|lismore|act)$",
+   "au:9gosydney"
+  ],
+  [
+   "au",
+   "^(?:channel\\s*)?9\\s*go\\s+(?:tas|hobart)$",
+   "au:9gohobart"
+  ],
+  [
+   "au",
+   "^(?:channel\\s*)?9\\s*life\\s+(?:wa|perth)$",
+   "au:9lifeperth"
+  ],
+  [
+   "au",
+   "^(?:channel\\s*)?9\\s*life\\s+(?:sa|adelaide)$",
+   "au:9lifeadelaide"
+  ],
+  [
+   "au",
+   "^(?:channel\\s*)?9\\s*life\\s+(?:qld|brisbane|gold coast)$",
+   "au:9lifebrisbane"
+  ],
+  [
+   "au",
+   "^(?:channel\\s*)?9\\s*life\\s+(?:vic|melbourne)$",
+   "au:9lifemelbourne"
+  ],
+  [
+   "au",
+   "^(?:channel\\s*)?9\\s*life\\s+(?:nsw|sydney|newcastle|lismore|act)$",
+   "au:9lifesydney"
+  ],
+  [
+   "au",
+   "^(?:channel\\s*)?9\\s*life\\s+(?:tas|hobart)$",
+   "au:9lifehobart"
+  ],
+  [
+   "au",
+   "^(?:channel\\s*)?9\\s*rush\\s+(?:wa|perth)$",
+   "au:9rushperth"
+  ],
+  [
+   "au",
+   "^(?:channel\\s*)?9\\s*rush\\s+(?:sa|adelaide)$",
+   "au:9rushadelaide"
+  ],
+  [
+   "au",
+   "^(?:channel\\s*)?9\\s*rush\\s+(?:qld|brisbane|gold coast)$",
+   "au:9rushbrisbane"
+  ],
+  [
+   "au",
+   "^(?:channel\\s*)?9\\s*rush\\s+(?:vic|melbourne)$",
+   "au:9rushmelbourne"
+  ],
+  [
+   "au",
+   "^(?:channel\\s*)?9\\s*rush\\s+(?:nsw|sydney|newcastle|lismore|act)$",
+   "au:9rushsydney"
   ]
  ]
 }

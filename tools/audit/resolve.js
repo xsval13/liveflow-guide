@@ -21,6 +21,7 @@ function resolve(name,group){
   const br=c.brandLogo(name,group); if(br) return {logo:br,src:'rule',trust:'high'};
   const s=c.packFile(name); if(s) return {logo:'station-'+s,src:'pack',trust:'high'};
   const a=c.alternativeFile(n); if(a) return {logo:'station-'+a,src:'pack-alt',trust:'mid'};
+  if(c.packBlocked && c.packBlocked(name,group)) return {logo:'',src:'blocked',trust:'none'};
   let nf=''; try{nf=c.networkFile(n)}catch(e){} if(nf) return {logo:nf,src:'tvlogos',trust:'high'};
   const f=find(name,group);
   if(f) return {logo:f.url,src:'dir',key:f.key,land:f.land,from:f.from,trust:f.fuzzy?'low':(f.land&&f.from!==f.land?'other-land':'high')};
@@ -28,7 +29,7 @@ function resolve(name,group){
 }
 module.exports={resolve,c};
 if(require.main===module){
-  const fs=require('fs');const d=JSON.parse(fs.readFileSync('/home/claude/cat/channels.json','utf8'));const g=new Map(d.groups.map(x=>[x[0],x[1]]));
+  const fs=require('fs');const d=JSON.parse(fs.readFileSync(process.env.CHANNELS||'channels.json','utf8'));const g=new Map(d.groups.map(x=>[x[0],x[1]]));
   const out=d.rows.map(r=>{const gn=g.get(r[2])||'';return [r[0],r[1],gn,resolve(r[1],gn)]});
   fs.writeFileSync('logos-now.json',JSON.stringify(out));
   const cnt={};out.forEach(x=>{const k=x[3].src+'/'+x[3].trust;cnt[k]=(cnt[k]||0)+1});console.log(cnt);

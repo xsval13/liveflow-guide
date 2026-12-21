@@ -1,0 +1,40 @@
+name: Check station pack
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['pack/**', 'tools/audit/**', '.github/workflows/check-pack.yml']
+  workflow_run:
+    workflows: ['Build guide']
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: main
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: data
+          path: data
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: web
+          path: web
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test main/test-guide.js web/test-pack.cjs
+        env:
+          PACK: main/pack/pack.json
+      - run: node main/tools/audit/check-pack.js --images
+        if: always()

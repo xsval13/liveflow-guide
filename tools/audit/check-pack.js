@@ -1,0 +1,92 @@
+// No provider connection. Validate the public pack against a local data checkout.
+'use strict';
+const fs = require('node:fs');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+const {promisify} = require('node:util');
+const exec = promisify(require('node:child_process').execFile);
+const root = path.resolve(__dirname, '../..');
+const base = path.join(root, 'pack');
+const data = path.resolve(process.env.GUIDE || path.join(root, '../data'));
+const pack = JSON.parse(fs.readFileSync(path.join(base,'pack.json')));
+const meta = JSON.parse(fs.readFileSync(path.join(data,'guide.json')));
+const read = f => JSON.parse(fs.readFileSync(path.join(data,f+'.json')));
+const targets = new Set(), logos = new Set(), indexes = new Map(), missing = [];
+let gaps = 0, generic = 0;
+function regex(s) {
+  assert(typeof s === 'string' && s.length && s.length <= 300, 'Invalid pattern');
+  return new RegExp(s, 'i');
+}
+function target(v) {
+  if (v === '') return;
+  assert.match(v,/^[a-z]{2,3}:[a-z0-9]+$/);
+  targets.add(v);
+}
+assert.equal(pack.v,1);
+assert(pack.rev && pack.logos.length <= 1200 && Object.keys(pack.guide).length <= 5000);
+assert(pack.prefer.length <= 200 && pack.lands.length <= 100 && (pack.guideNames || []).length <= 500);
+assert(pack.prefer.some(n=>regex(n).test('UK: TNT Sport Ultimate 4K')), 'Keep provider exclusion for Ultimate');
+for (const [g,c] of pack.lands) { regex(g); assert.match(c,/^[a-z]{2,3}$/); }
+for (const [key,v] of Object.entries(pack.guide)) {
+  assert.match(key,/^[a-z]{2,3}\/[a-z0-9]+$/);
+  target(v);
+}
+const names = new Set();
+for (const [land,n,to] of pack.guideNames || []) {
+  assert.match(land,/^[a-z]{2,3}$/);
+  assert(n.startsWith('^') && n.endsWith('$'));
+  regex(n);
+  assert(!names.has(land+n), 'Duplicate variant '+n);
+  names.add(land+n);
+  target(to);
+}
+for (const r of pack.logos) {
+  assert(r.g || r.n);
+  for (const k of ['g','n','skip']) if (k in r) regex(r[k]);
+  if (r.logo !== 'none') logos.add(r.logo);
+}
+for (const ref of targets) {
+  const [cc,key] = ref.split(':');
+  try {
+    if (!indexes.has(cc)) indexes.set(cc,read('idx/'+cc).ch);
+    const hits = indexes.get(cc).filter(x=>x[0]===key);
+    assert.equal(hits.length,1);
+    const id = hits[0][1];
+    assert.match(id,/^[a-z0-9]+$/);
+    const list = read('ch/'+id);
+    assert(list.length && list.every(([s,e,t])=>Number.isFinite(s) && Number.isFinite(e) && s<e && typeof t==='string'));
+    const usable = list.filter(([s,e,t]) => t.trim() && e-s<=86400 && !/^(?:off air|sign off|tba|tbd|no (?:information|data|programme|epg)(?: available)?|programming unavailable)$/i.test(t.trim()));
+    const at = usable.find(([s,e])=>s<=meta.built && e>meta.built);
+    if (!at || !usable.some(([s])=>s>=at[1])) gaps++;
+    if (!usable.length || usable.every(([, ,t])=>/^(?:this is |next game:|no live events?)/i.test(t))) {
+      generic++;
+      console.warn('Generic listing', ref);
+    }
+  } catch { missing.push(ref); }
+}
+console.log(targets.size,'guide targets,', gaps,'without a complete pair at build time,',generic,'generic schedules');
+async function png(file) {
+  let buf;
+  if (file.startsWith('https:')) {
+    assert.match(file,/^https:\/\/raw\.githubusercontent\.com\/tv-logo\/tv-logos\/[\w.-]+\/countries\/[\w.+/-]+\.png$/i);
+    if (!process.argv.includes('--images')) return;
+    buf = (await exec('curl',['--fail','--silent','--show-error','--retry','2','--max-time','20',file],
+      {encoding:'buffer',maxBuffer:5242880,timeout:70000})).stdout;
+  } else {
+    assert.match(file,/^[\w.+-]+\.png$/);
+    buf = fs.readFileSync(path.join(base,'logos',file));
+  }
+  assert(buf.length>44 && buf.subarray(0,8).toString('hex')==='89504e470d0a1a0a' &&
+    buf.readUInt32BE(16)>2 && buf.readUInt32BE(20)>2 && buf.includes(Buffer.from('IEND')));
+}
+const queue=[...logos];
+async function worker() {
+  while (queue.length) {
+    const f=queue.pop();
+    try { await png(f); } catch { missing.push(f); }
+  }
+}
+Promise.all(Array.from({length:6},worker)).then(()=>{
+  console.log(logos.size,'logo references. Remote image checks:',process.argv.includes('--images'));
+  if(missing.length){console.error('Check these references',missing);process.exitCode=1}
+});

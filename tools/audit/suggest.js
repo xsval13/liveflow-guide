@@ -1,5 +1,5 @@
 const fs=require('fs');const {make}=require('./env.js');const c=make();
-const G='/home/claude/gdata/';const idx={};
+const G=require('path').resolve(process.env.GUIDE||'../data')+'/';const idx={};
 function load(l){if(!idx[l]){try{idx[l]=JSON.parse(fs.readFileSync(G+'idx/'+l+'.json','utf8')).ch}catch(e){idx[l]=[]}}return idx[l]}
 const sport=JSON.parse(fs.readFileSync(G+'sport.json','utf8')).ch;
 const TW={cz:['sk'],sk:['cz'],se:['no','dk','fi'],no:['se','dk','fi'],dk:['no','se','fi'],fi:['se','no','dk'],at:['de'],de:['at']};
