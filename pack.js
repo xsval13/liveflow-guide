@@ -5,12 +5,13 @@
 //            mode: "force" (always) | "fill" (only when there is no built-in station logo)}]
 //            logo "none" keeps a channel on its letters instead of a wrong logo from the directory.
 //  - guide: {"land/key": "land:key"} sends a channel to another guide entry, "" turns the guide off for it
+//  - guideNames: [land, anchored name pattern, target] checked before lossy logo keys
 //  - lands: [[group regex, land]] the country of groups the app does not recognise ("Malaysia" → my)
 //  - prefer: [name regex] channels whose provider listing is wrong: the LiveFlow guide is used instead
 //  - events: shows the event written in a channel's name ("[DS] (20/12) 11:40 Aalborg - Vojens",
 //            "PEACOCK 01| NFL … (2026-12-21 03:30:00)") as what is on, when there is no guide.
 var PACK_BASE = 'https://raw.githubusercontent.com/xsval13/liveflow-guide/main/pack/';
-var lfPack = { v: 0, rules: [], guide: {}, prefer: [], lands: [], events: true };
+var lfPack = { v: 0, rules: [], guide: {}, guideNames: [], prefer: [], lands: [], events: true };
 (function () {
   var STORE = 'lfPack1';
   function re(s) { if (!s || typeof s !== 'string' || s.length > 300) return null; try { return new RegExp(s, 'i'); } catch (e) { return null; } }
@@ -26,9 +27,17 @@ var lfPack = { v: 0, rules: [], guide: {}, prefer: [], lands: [], events: true }
     if (p.guide && typeof p.guide === 'object') Object.keys(p.guide).slice(0, 5000).forEach(function (k) {
       var v = p.guide[k]; if (/^[a-z]{2,3}\/[a-z0-9]+$/.test(k) && typeof v === 'string' && (v === '' || /^[a-z]{2,3}:[a-z0-9]+$/.test(v))) guide[k] = v;
     });
+    var guideNames = Object.create(null);
+    (Array.isArray(p.guideNames) ? p.guideNames : []).slice(0, 500).forEach(function (row) {
+      if (!Array.isArray(row) || !/^[a-z]{2,3}$/.test(row[0]) || typeof row[2] !== 'string' ||
+          (row[2] && !/^[a-z]{2,3}:[a-z0-9]+$/.test(row[2]))) return;
+      var pattern = re(row[1]);
+      if (!pattern || row[1].charAt(0) !== '^' || row[1].slice(-1) !== '$') return;
+      (guideNames[row[0]] || (guideNames[row[0]] = [])).push({ pattern: pattern, to: row[2] });
+    });
     var prefer = (Array.isArray(p.prefer) ? p.prefer : []).slice(0, 200).map(re).filter(Boolean);
     var lands = (Array.isArray(p.lands) ? p.lands : []).slice(0, 100).map(function (x) { return Array.isArray(x) && /^[a-z]{2,3}$/.test(x[1]) ? { g: re(x[0]), land: x[1] } : null; }).filter(function (x) { return x && x.g; });
-    lfPack = { v: p.v, rev: p.rev || '', rules: rules, guide: guide, prefer: prefer, lands: lands, events: p.events !== false };
+    lfPack = { v: p.v, rev: p.rev || '', rules: rules, guide: guide, guideNames: guideNames, prefer: prefer, lands: lands, events: p.events !== false };
     return true;
   }
   try { use(JSON.parse(localStorage.getItem(STORE) || 'null')); } catch (e) {}
@@ -56,7 +65,7 @@ var lfPack = { v: 0, rules: [], guide: {}, prefer: [], lands: [], events: true }
 
   function plain(s) { return String(s || '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'"); }
   window.packLogo = function (name, group, mode) {
-    name = plain(name); group = plain(group);
+    name = plain(name).trim(); group = plain(group).trim();
     for (var i = 0; i < lfPack.rules.length; i++) {
       var r = lfPack.rules[i];
       if (r.mode !== mode) continue;
@@ -117,15 +126,34 @@ var lfPack = { v: 0, rules: [], guide: {}, prefer: [], lands: [], events: true }
   };
 
   // Guide: corrections by country and channel key.
+  // Keep Live, directions, numbers and parenthesized regions, even if the
+  // logo directory groups them under one brand. Never modify the display name.
+  function guideVariant(name, land) {
+    var rules = lfPack.guideNames[land];
+    if (!rules) return null;
+    var label = plain(name).trim().replace(/^[a-z]{2,3}\s*:\s*/i, '')
+      .replace(/\b(?:full\s*hd|hd|sd|fhd|uhd|4k|hevc|hdr|p50|p60|50fps|60fps)\b/gi, ' ')
+      .replace(/[()!\[\]_-]/g, ' ').replace(/\s+/g, ' ').trim();
+    for (var i = 0; i < rules.length; i++) {
+      if (rules[i].pattern.test(label)) return rules[i];
+    }
+    return null;
+  }
   var lookup = guideLookup;
   guideLookup = function (name, group) {
     var k, land;
     try { var b = logoKeys(name); land = b.land || logoGroupLand(group); k = land && b.keys[0] ? land + '/' + b.keys[0] : ''; } catch (e) { k = ''; }
-    if (!k || !Object.prototype.hasOwnProperty.call(lfPack.guide, k)) return lookup(name, group);
-    var to = lfPack.guide[k];
+    var exact = guideVariant(name, land);
+    if (!exact && (!k || !Object.prototype.hasOwnProperty.call(lfPack.guide, k))) return lookup(name, group);
+    var to = exact ? exact.to : lfPack.guide[k];
     if (!to) return Promise.resolve('');
     var p = to.split(':');
-    return guideIdx('idx/' + p[0]).then(function (m) { var v = m && m[p[1]]; return v ? v.split('|')[0].split(' ').pop() : lookup(name, group); }).catch(function () { return lookup(name, group); });
+    function fallback() { return exact ? '' : lookup(name, group); }
+    return guideIdx('idx/' + p[0]).then(function (m) {
+      var v = m && m[p[1]];
+      if (!v || (exact && v.indexOf('|') >= 0)) return fallback();
+      return v.split('|')[0].split(' ').pop();
+    }).catch(fallback);
   };
 
   // What is on, from the channel name, for event channels without a guide.
