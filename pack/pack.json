@@ -1,8 +1,103 @@
 {
  "v": 1,
- "rev": "202612210810",
+ "rev": 202612211704,
  "events": true,
  "logos": [
+  {
+   "g": "^Bosna i Hercegovina$",
+   "n": "^BH: ARENA SPORT ESPORT\\b",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/serbia/arena-esport-rs.png"
+  },
+  {
+   "g": "^Bosna i Hercegovina$",
+   "n": "^BH: ARENA SPORT FIGHT\\b",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/serbia/arena-fight-rs.png"
+  },
+  {
+   "g": "^Bosna i Hercegovina$",
+   "n": "^BH: ARENA SPORT PREMIUM (FHD |HD )?1\\b",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/serbia/arena-1-premium-rs.png"
+  },
+  {
+   "g": "^Bosna i Hercegovina$",
+   "n": "^BH: ARENA SPORT PREMIUM (FHD |HD )?2\\b",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/serbia/arena-2-premium-rs.png"
+  },
+  {
+   "g": "^Bosna i Hercegovina$",
+   "n": "^BH: ARENA SPORT PREMIUM (FHD |HD )?3\\b",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/serbia/arena-3-premium-rs.png"
+  },
+  {
+   "g": "^Bosna i Hercegovina$",
+   "n": "^BH: Nova Sport\\b",
+   "logo": "brand-ba-nova-sport.png"
+  },
+  {
+   "g": "^Bosna i Hercegovina$",
+   "n": "^BH: Nova (HD|FHD|BiH|BH)\\b",
+   "logo": "brand-ba-nova-bh.png"
+  },
+  {
+   "g": "^Bosna i Hercegovina$",
+   "n": "^BH: FTV\\b",
+   "logo": "brand-ba-ftv.png"
+  },
+  {
+   "g": "^Bosna i Hercegovina$",
+   "n": "^BH: FACE\\b",
+   "logo": "brand-ba-face-tv.png"
+  },
+  {
+   "g": "^Bosna i Hercegovina$",
+   "n": "^BH: OBN\\b",
+   "logo": "brand-ba-obn.png"
+  },
+  {
+   "g": "^Bosna i Hercegovina$",
+   "n": "^BH: ALTERNATIVA\\b",
+   "logo": "brand-ba-alternativna-tv.png"
+  },
+  {
+   "g": "^Bosna i Hercegovina$",
+   "n": "^BH: BIR TV\\b",
+   "logo": "brand-ba-bir-tv.png"
+  },
+  {
+   "g": "^Bosna i Hercegovina$",
+   "n": "^BH: City TV\\b",
+   "logo": "brand-ba-city-tv.png"
+  },
+  {
+   "g": "^Bosna i Hercegovina$",
+   "n": "^BH: HIT TV\\b",
+   "logo": "brand-ba-hit-tv.png"
+  },
+  {
+   "g": "^Bosna i Hercegovina$",
+   "n": "^BH: K3\\b",
+   "logo": "brand-ba-k3.png"
+  },
+  {
+   "g": "^Bosna i Hercegovina$",
+   "n": "^BH: N1\\b",
+   "logo": "brand-ba-n1.png"
+  },
+  {
+   "g": "^Bosna i Hercegovina$",
+   "n": "^BH: ARENA SPORT (FHD |HD )?1\\b",
+   "logo": "brand-ba-arena-sport-1.png"
+  },
+  {
+   "g": "^Bosna i Hercegovina$",
+   "n": "^BH: ARENA SPORT (FHD |HD )?2\\b",
+   "logo": "brand-ba-arena-sport-2.png"
+  },
+  {
+   "g": "^Bosna i Hercegovina$",
+   "n": "^BH: (BHTV|Kanal ?5|Mir TV)",
+   "logo": "none"
+  },
   {
    "n": "^SE: WILD\\b",
    "logo": "none"
@@ -1555,6 +1650,10 @@
   [
    "^Malaysia\\b",
    "my"
+  ],
+  [
+   "^Bosna i Hercegovina$",
+   "ba"
   ]
  ],
  "guideNames": [
