@@ -69,8 +69,7 @@ function fillLeadingGap(previous, file, list) {
   for (const [s,e,t] of old) {
     if (e <= cursor) continue;
     if (s > cursor || (prefix.length && s !== cursor) || e > list[0][0] ||
-        !Number.isFinite(s) || !Number.isFinite(e) || e-s>86400 ||
-        typeof t !== 'string' || !t.trim()) break;
+        !usableListing(s, e, t)) break;
     prefix.push([s,e,t]);
     cursor=e;
   }
@@ -99,15 +98,22 @@ function migrate(previous, rows, available, wanted) {
     const from = path.join(ch, file + '.json');
     if (!keep.has(file)) {
       if (!fs.existsSync(from)) continue;
-      const list = JSON.parse(fs.readFileSync(from, 'utf8'));
+      const list = JSON.parse(fs.readFileSync(from, 'utf8')).filter(p => usableListing(p[0], p[1], p[2]));
       if (!list.some(p => p[1] > now)) continue;
-      fs.copyFileSync(from, path.join(out, 'ch', file + '.json'));
+      fs.writeFileSync(path.join(out, 'ch', file + '.json'), JSON.stringify(list));
       keep.add(file); retained.add(land);
     }
     rows.push(row);
   }
   if (keep.size) console.log('Kept', keep.size, 'schedules of feeds that failed:', [...retained].join(' '));
   return legacyUntil > now ? legacyUntil : 0;
+}
+
+// A placeholder is not a programme. Ignore it so the next valid source can win.
+// Keep the 24-hour limit in sync with the guide readers on TV and mobile.
+function usableListing(start, stop, title) {
+  return Number.isFinite(start) && Number.isFinite(stop) && stop > start && stop - start <= 86400 &&
+    typeof title === 'string' && title.trim() !== '' && !/^no (?:information|data|epg)(?: available)?[.!]?$/i.test(title.trim());
 }
 
 function time(s) { // "20261219210000 +0100" -> seconds
@@ -270,7 +276,7 @@ async function fileList() {
         const start = time((/start="([^"]+)"/.exec(a) || [])[1]), stop = time((/stop="([^"]+)"/.exec(a) || [])[1]);
         if (!start || stop <= start || stop < FROM || start > TO) return;
         const title = text((/<title[^>]*>([\s\S]*?)<\/title>/.exec(body) || [])[1] || '');
-        if (!title) return;
+        if (!usableListing(start, stop, title)) return;
         if (!progs.has(id)) progs.set(id, []);
         progs.get(id).push([start, stop, title.slice(0, 200)]);
       });

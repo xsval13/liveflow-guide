@@ -17,3 +17,16 @@ kept on the device. Changes here reach the apps without a new version.
 
 - Web 0.6.10 adds optional `guideNames` entries of the form `[country, "^name regex$", "country:key"]`. The app strips country and quality tokens, keeps region and Live, then tests these entries before using the logo directory key. An empty target suppresses the ambiguous match. Older clients ignore this field. Manager overrides keep priority.
 - TNT Sports Ultimate deliberately bypasses the provider even if the supplemental guide is disabled.
+
+## Additional station artwork
+
+PNG exports used by older TV clients come from [picons/picons](https://github.com/picons/picons/tree/768df8e7b65cb2fb69bebf6d7c8bc9915b1429b9/build-source/logos). Original channel marks belong to their respective owners.
+
+- `logos/brand-pl-eleven-sports-1-4k.png` from `elevensports14k-thiwunuchu.default.svg`
+- `logos/brand-pl-eleven-sports-1.png` from `elevensports1-thiwunuchu.default.svg`
+- `logos/brand-it-discovery-family.png` from `discoveryfamily.default.png`
+- `logos/brand-it-discovery-travel-living.png` from `discoverytravelandliving.default.svg`
+- `logos/brand-fr-planete-ae.png` from `planeteplusaventureexperience.default.svg`
+- `logos/brand-fr-planete-ci.png` from `planetepluscrimeinvestigation.default.svg`
+- `logos/brand-es-star-tve.png` from `startve.default.svg`
+- `logos/brand-pt-sport-tv-7.png` from `sporttv7.default.svg`
