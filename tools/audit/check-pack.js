@@ -45,11 +45,19 @@ for (const r of pack.logos) {
   for (const k of ['g','n','skip']) if (k in r) regex(r[k]);
   if (r.logo !== 'none') logos.add(r.logo);
 }
+// Only these match-only feeds have been observed to disappear between
+// fixtures. A missing country index, duplicate key or broken file still fails.
+const eventOnly = new Set(['my:astropremierleague3', 'my:astropremierleague4']);
 for (const ref of targets) {
   const [cc,key] = ref.split(':');
   try {
     if (!indexes.has(cc)) indexes.set(cc,read('idx/'+cc).ch);
     const hits = indexes.get(cc).filter(x=>x[0]===key);
+    if (!hits.length && eventOnly.has(ref)) {
+      console.warn('::warning::No published schedule for event channel '+ref);
+      gaps++;
+      continue;
+    }
     assert.equal(hits.length,1);
     const id = hits[0][1];
     assert.match(id,/^[a-z0-9]+$/);
@@ -57,7 +65,10 @@ for (const ref of targets) {
     assert(list.length && list.every(([s,e,t])=>Number.isFinite(s) && Number.isFinite(e) && s<e && typeof t==='string'));
     const usable = list.filter(([s,e,t]) => t.trim() && e-s<=86400 && !/^(?:off air|sign off|tba|tbd|no (?:information|data|programme|epg)(?: available)?|programming unavailable)$/i.test(t.trim()));
     const at = usable.find(([s,e])=>s<=meta.built && e>meta.built);
-    if (!at || !usable.some(([s])=>s>=at[1])) gaps++;
+    if (!at || !usable.some(([s])=>s>=at[1])) {
+      gaps++;
+      console.warn('Incomplete current/next pair',ref);
+    }
     if (!usable.length || usable.every(([, ,t])=>/^(?:this is |next game:|no live events?)/i.test(t))) {
       generic++;
       console.warn('Generic listing', ref);

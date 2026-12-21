@@ -18,7 +18,7 @@ function fixture(t) {
     fs.mkdirSync(input);
     for(const [country, rows] of Object.entries(sources)){
       const xml = '<tv>'+rows.map(([id,n])=>'<channel id="'+id+'"><display-name>'+n+'</display-name></channel>').join('')+
-        rows.map(([id,n])=>'<programme channel="'+id+'" start="'+ts(-3600000)+'" stop="'+ts(3600000)+'"><title>'+n+'</title></programme>').join('')+'</tv>';
+        rows.map(([id,n,start=-3600000,end=3600000])=>'<programme channel="'+id+'" start="'+ts(start)+'" stop="'+ts(end)+'"><title>'+n+'</title></programme>').join('')+'</tv>';
       fs.writeFileSync(path.join(input,country+'.xml.gz'),gzipSync(xml));
     }
     const p = spawnSync(process.execPath,['build_guide.js',input].concat(old?[old.dir]:[]),{cwd:dir,encoding:'utf8'});
@@ -71,4 +71,17 @@ test('migration keeps the last numbered files for old clients without reassignin
   fs.writeFileSync(path.join(second.dir,'index.json'),JSON.stringify({...second.data,legacyUntil:1}));
   const last=build('last',data,second);
   assert.ok(!fs.existsSync(path.join(last.dir,'ch','2g.json')));
+});
+test('a late daily feed keeps only nonoverlapping current programmes for the same ID', t=>{
+  const {build}=fixture(t);
+  const old=build('old',{NZ1:[['a.nz','Sky Sport 1'],['b.nz','Sky Sport 2']]});
+  const updated=build('updated',{NZ1:[
+    ['a.nz','Late',7200000,10800000],['b.nz','Overlap',1800000,7200000],
+    ['c.nz','Another',7200000,10800000]
+  ]},old);
+  const idx=JSON.parse(fs.readFileSync(path.join(updated.dir,'idx/nz.json'))).ch;
+  const titles=k=>updated.events(idx.find(([name])=>name===k)[1]).map(row=>row[2]);
+  assert.deepEqual(titles('late'),['Sky Sport 1','Late']);
+  assert.deepEqual(titles('overlap'),['Overlap']);
+  assert.deepEqual(titles('another'),['Another']);
 });

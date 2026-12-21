@@ -56,6 +56,27 @@ function previousGuide() {
   return {dir, rows, legacy};
 }
 
+// A new XML file can start at local midnight, hours after the refresh.
+// Keep only the previous schedule's still-current, contiguous prefix for
+// the same stable channel ID. Never truncate or displace a fresh programme.
+function fillLeadingGap(previous, file, list) {
+  if (!previous || !list.length || list[0][0] <= now) return;
+  const src = path.join(previous.dir, 'ch', file + '.json');
+  if (!fs.existsSync(src)) return;
+  const old = JSON.parse(fs.readFileSync(src, 'utf8'));
+  const prefix = [];
+  let cursor = now;
+  for (const [s,e,t] of old) {
+    if (e <= cursor) continue;
+    if (s > cursor || (prefix.length && s !== cursor) || e > list[0][0] ||
+        !Number.isFinite(s) || !Number.isFinite(e) || e-s>86400 ||
+        typeof t !== 'string' || !t.trim()) break;
+    prefix.push([s,e,t]);
+    cursor=e;
+  }
+  if (prefix.length) list.unshift(...prefix);
+}
+
 // Keeps what a failed feed published last time, as long as it still has programmes ahead.
 function migrate(previous, rows, available, wanted) {
   if (!previous) return;
@@ -287,6 +308,7 @@ async function fileList() {
       }
       if (rows.length === before) continue;
       list.sort((x, y) => x[0] - y[0]);
+      fillLeadingGap(previous, file, list);
       ids.add(file);
       fs.writeFileSync(path.join(out, 'ch', file + '.json'), JSON.stringify(list));
       files++; kept++;
