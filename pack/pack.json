@@ -1,6 +1,6 @@
 {
  "v": 1,
- "rev": 202612211905,
+ "rev": 202612211931,
  "events": true,
  "logos": [
   {
@@ -2335,7 +2335,6 @@
   "fr/france3corseviastella": "fr:france3viastella",
   "fr/france3noa": "fr:france3nouvelleaquitaine",
   "fr/grandlille": "fr:bfmgrandlille",
-  "fr/histoire": "fr:histoire",
   "fr/lcp": "fr:lcpanps",
   "fr/manga": "fr:mangas",
   "fr/ol": "fr:olplay",
