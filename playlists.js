@@ -1,0 +1,523 @@
+/* LiveFlow multi-playlist support.
+   The Manager login slot keeps the first provider as before ({base,user,pass}) and adds
+   {name, extra:[{id:"p2",name,base,user,pass}], nextId}. Channels and groups of extra
+   providers get ids "p2:<id>", so the first provider keeps its ids, favourites and history.
+   Shared by LG, Samsung, Android and web. ES2016 only (LG C8). */
+var lfPl = (function () {
+  var SEL_KEY = "lfPlaylist",
+    PREFIX = /^(p\d+):(.+)$/,
+    errors = {},
+    sel = "";
+  try {
+    sel = localStorage.getItem(SEL_KEY) || "";
+  } catch (e) {}
+
+  function login0() {
+    return typeof account !== "undefined" && account ? account : null;
+  }
+  function extras(acc) {
+    acc = acc || login0();
+    return acc && Array.isArray(acc.extra)
+      ? acc.extra.filter(function (x) {
+          return x && /^p\d+$/.test(x.id) && /^https?:\/\//i.test(x.base);
+        })
+      : [];
+  }
+  function host(u) {
+    try {
+      return new URL(u).host;
+    } catch (e) {
+      return "";
+    }
+  }
+  function list() {
+    var a = login0();
+    if (!a) return [];
+    return [{ id: "", name: a.name || host(a.base) || "Playlist 1", base: a.base }].concat(
+      extras(a).map(function (x) {
+        return { id: x.id, name: x.name || host(x.base) || x.id, base: x.base };
+      })
+    );
+  }
+  function many() {
+    return extras().length > 0;
+  }
+  function pid(sid) {
+    var m = PREFIX.exec(String(sid));
+    return m ? m[1] : "";
+  }
+  function rid(sid) {
+    var m = PREFIX.exec(String(sid));
+    return m ? m[2] : String(sid);
+  }
+  function accOf(sid) {
+    var p = pid(sid),
+      a = login0();
+    if (!p || !a) return a;
+    var x = extras(a).filter(function (y) {
+      return y.id === p;
+    })[0];
+    return x || a;
+  }
+  function nameOf(p) {
+    var l = list().filter(function (x) {
+      return x.id === p;
+    })[0];
+    return l ? l.name : p;
+  }
+
+  /* Stream address for any channel id, used where the apps build /live/ URLs. */
+  window.lfLive = function (sid) {
+    var a = accOf(sid);
+    return (
+      a.base.replace(/\/+$/, "") +
+      "/live/" +
+      encodeURIComponent(a.user) +
+      "/" +
+      encodeURIComponent(a.pass) +
+      "/" +
+      rid(sid)
+    );
+  };
+
+  /* Provider API: requests for a prefixed channel go to that channel's provider. */
+  if (typeof api === "function") {
+    var providerApi = api;
+    api = function (acc, action, o) {
+      if (o && o.stream_id != null && pid(o.stream_id)) {
+        var x = accOf(o.stream_id);
+        return providerApi.call(this, x, action, Object.assign({}, o, { stream_id: rid(o.stream_id) }));
+      }
+      return providerApi.apply(this, arguments);
+    };
+  }
+
+  /* Catalogue: load the first provider as before, then every extra provider in turn. */
+  if (typeof login === "function") {
+    var firstLogin = login;
+    login = function (acc) {
+      return firstLogin(acc).then(function (res) {
+        var xs = extras(acc);
+        errors = {};
+        if (!xs.length) return res;
+        var H = logoHints,
+          B = providerBits,
+          F = providerFps;
+        var step = Promise.resolve();
+        xs.forEach(function (x) {
+          step = step.then(function () {
+            var copy = { base: x.base, user: x.user, pass: x.pass };
+            return firstLogin(copy)
+              .then(function (r) {
+                var P = x.id + ":";
+                Object.keys(logoHints).forEach(function (k) {
+                  H[P + k] = logoHints[k];
+                });
+                Object.keys(providerBits).forEach(function (k) {
+                  B[P + k] = providerBits[k];
+                });
+                Object.keys(providerFps).forEach(function (k) {
+                  F[P + k] = providerFps[k];
+                });
+                r.list.forEach(function (e) {
+                  res.list.push([P + e[0], e[1], P + e[2], e[3]]);
+                });
+                r.groups.forEach(function (g) {
+                  res.groups.push([P + g[0], g[1]]);
+                });
+              })
+              .catch(function (e) {
+                errors[x.id] = (e && e.message) || "Could not load";
+              })
+              .then(function () {
+                logoHints = H;
+                providerBits = B;
+                providerFps = F;
+              });
+          });
+        });
+        return step.then(function () {
+          var failed = Object.keys(errors);
+          if (failed.length && typeof toast === "function")
+            setTimeout(function () {
+              toast(
+                failed
+                  .map(function (p) {
+                    return nameOf(p) + " · " + errors[p];
+                  })
+                  .join(" · "),
+                6000
+              );
+            }, 1500);
+          return res;
+        });
+      });
+    };
+  }
+
+  /* Manager catalogue: group names carry the playlist name when there is more than one. */
+  if (typeof publish === "function") {
+    var plainPublish = publish;
+    publish = function () {
+      if (!many() || typeof raw === "undefined" || !raw || !raw.groups) return plainPublish.apply(this, arguments);
+      var keep = raw.groups;
+      raw.groups = keep.map(function (g) {
+        return [g[0], nameOf(pid(g[0])) + " · " + g[1]];
+      });
+      try {
+        return plainPublish.apply(this, arguments);
+      } finally {
+        raw.groups = keep;
+      }
+    };
+  }
+
+  /* Which playlist a group belongs to: "" first provider, "p2"…, "*" mixed (Manager groups). */
+  function groupPl(g) {
+    var ids = (typeof indexGroups !== "undefined" && indexGroups[g]) || [];
+    if (!ids.length) return null;
+    var p = pid(streamIds[ids[0]]);
+    for (var i = 1; i < ids.length; i += Math.max(1, ids.length >> 4))
+      if (pid(streamIds[ids[i]]) !== p) return "*";
+    return p;
+  }
+  function counts() {
+    var c = {};
+    for (var i = 0; i < streamIds.length; i++) {
+      var p = pid(streamIds[i]);
+      c[p] = (c[p] || 0) + 1;
+    }
+    return c;
+  }
+
+  var busy = false;
+  function decorate() {
+    if (busy) return;
+    busy = true;
+    try {
+      var on = typeof live !== "undefined" && live && many(),
+        bar = $("plbar"),
+        lab = $("plLabel");
+      if (!bar) {
+        var nav = $("nav");
+        if (!nav) return;
+        lab = document.createElement("label");
+        lab.id = "plLabel";
+        lab.textContent = "Playlists";
+        bar = document.createElement("div");
+        bar.id = "plbar";
+        nav.parentNode.insertBefore(lab, nav.nextSibling);
+        nav.parentNode.insertBefore(bar, lab.nextSibling);
+      }
+      lab.hidden = bar.hidden = !on;
+      if (!on) {
+        document.body.classList.remove("multiPl");
+        return;
+      }
+      document.body.classList.add("multiPl");
+      var ls = list(),
+        c = counts();
+      if (
+        !ls.some(function (x) {
+          return x.id === sel;
+        })
+      )
+        sel = "";
+      var html = ls
+        .map(function (x) {
+          return (
+            '<button class="' +
+            (x.id === sel ? "on" : "") +
+            '" onclick="lfPl.pick(\'' +
+            x.id +
+            '\')"><span class="plName">' +
+            esc(x.name) +
+            "</span><i>" +
+            (errors[x.id] ? "!" : c[x.id] || 0) +
+            "</i></button>"
+          );
+        })
+        .join("");
+      if (bar.getAttribute("data-html") !== html) {
+        bar.innerHTML = html;
+        bar.setAttribute("data-html", html);
+      }
+      var cats = $("cats"),
+        shown = 0;
+      if (cats)
+        Array.prototype.forEach.call(cats.querySelectorAll("button"), function (b) {
+          var m = /selectGroup\((\d+)\)/.exec(b.getAttribute("onclick") || "");
+          if (!m) return;
+          var p = groupPl(+m[1]),
+            hide = p !== null && p !== "*" && p !== sel;
+          b.style.display = hide ? "none" : "";
+          if (!hide) shown++;
+        });
+      if (cats) {
+        var none = cats.querySelector(".plNone");
+        if (!shown && !none) cats.insertAdjacentHTML("beforeend", '<small class="plNone">No groups in this playlist</small>');
+        if (shown && none) none.parentNode.removeChild(none);
+      }
+      var list2 = $("list"),
+        gp = typeof group !== "undefined" ? (group > 2 ? groupPl(group) : "*") : "*";
+      if (list2 && gp === "*")
+        Array.prototype.forEach.call(list2.querySelectorAll("button"), function (b) {
+          if (b.getAttribute("data-pl")) return;
+          var m = /tune\((\d+)\)/.exec(b.getAttribute("onclick") || "");
+          if (!m) return;
+          b.setAttribute("data-pl", "1");
+          var name = b.querySelector("b");
+          if (name)
+            name.insertAdjacentHTML(
+              "beforeend",
+              ' <em class="plTag">' + esc(nameOf(pid(streamIds[+m[1]]))) + "</em>"
+            );
+        });
+    } finally {
+      busy = false;
+    }
+  }
+  function watchLists() {
+    ["cats", "list", "nav"].forEach(function (k) {
+      var el = $(k);
+      if (el && window.MutationObserver)
+        new MutationObserver(function () {
+          decorate();
+        }).observe(el, { childList: true });
+    });
+    decorate();
+  }
+
+  function pick(p) {
+    sel = p;
+    try {
+      localStorage.setItem(SEL_KEY, p);
+    } catch (e) {}
+    if (typeof render === "function") render();
+    decorate();
+    var b = document.querySelector("#plbar .on");
+    if (b && typeof point === "function") point(b);
+  }
+
+  /* Settings › Playlists: add, rename and remove providers. Saved through the Manager vault. */
+  function canEdit() {
+    return typeof cloudOn !== "undefined" && cloudOn && typeof vault !== "undefined" && vault && login0();
+  }
+  function saveLogin(next, done) {
+    var value = Object.assign({}, login0(), {
+      name: next.name,
+      extra: next.extra,
+      nextId: next.nextId
+    });
+    return vault.write("login", value, authRev).then(function () {
+      if (typeof toast === "function") toast(done || "Saved · reloading channels", 2500);
+      setTimeout(function () {
+        if (typeof lfFast !== "undefined" && lfFast.forget)
+          lfFast.forget().then(function () {
+            location.reload();
+          });
+        else location.reload();
+      }, 900);
+    });
+  }
+  function current() {
+    var a = login0() || {};
+    var nums = extras(a).map(function (x) {
+      return +x.id.slice(1);
+    });
+    return {
+      name: a.name || "",
+      extra: extras(a).map(function (x) {
+        return { id: x.id, name: x.name || "", base: x.base, user: x.user, pass: x.pass };
+      }),
+      nextId: Math.max(a.nextId || 2, nums.length ? Math.max.apply(null, nums) + 1 : 2)
+    };
+  }
+  function menu() {
+    if (!canEdit()) {
+      popup(
+        "Playlists",
+        "<p>Playlists are saved through LiveFlow Manager. Connect this device with your Manager key to add a provider.</p>"
+      );
+      return;
+    }
+    var ls = list(),
+      c = counts();
+    popup(
+      "Playlists",
+      "<p>Channels from every playlist appear in All Channels, Favourites, Recent and search. Logins are saved encrypted in your Manager and reach all your devices.</p>" +
+        ls
+          .map(function (x) {
+            return (
+              '<div class="plItem"><b>' +
+              esc(x.name) +
+              "</b><small>" +
+              esc(host(x.base)) +
+              " · " +
+              (errors[x.id] ? esc(errors[x.id]) : (c[x.id] || 0) + " channels") +
+              '</small><div class="plActions">' +
+              btn("Rename", "lfPl.rename('" + x.id + "')", "chip") +
+              (x.id ? btn("Remove", "lfPl.remove('" + x.id + "')", "chip") : "") +
+              "</div></div>"
+            );
+          })
+          .join("") +
+        btn("Add playlist", "lfPl.addForm()", "on")
+    );
+  }
+  function rename(p) {
+    var x = list().filter(function (y) {
+      return y.id === p;
+    })[0];
+    if (!x) return;
+    popup(
+      "Rename playlist",
+      '<form id="plForm" autocomplete="off"><label>Name</label><input id="plName" required maxlength="40" value="' +
+        esc(x.name).replace(/"/g, "&quot;") +
+        '"><p id="plMsg"></p><button class="on">Save</button>' +
+        btn("Back", "lfPl.menu()", "chip").replace("<button", '<button type="button"') +
+        "</form>"
+    );
+    $("plName").focus();
+    $("plForm").onsubmit = function (e) {
+      e.preventDefault();
+      var n = $("plName").value.trim().slice(0, 40);
+      if (!n) return;
+      var next = current();
+      if (!p) next.name = n;
+      else
+        next.extra.forEach(function (y) {
+          if (y.id === p) y.name = n;
+        });
+      $("plMsg").textContent = "Saving…";
+      saveLogin(next, "Renamed · reloading").catch(function (er) {
+        $("plMsg").textContent = er.message || "Could not save";
+      });
+    };
+  }
+  function remove(p) {
+    popup(
+      "Remove " + esc(nameOf(p)) + "?",
+      "<p>Its channels, favourites and history disappear from all your devices. You can add it again later.</p>" +
+        btn("Cancel", "lfPl.menu()", "on") +
+        btn("Remove", "lfPl.removeNow('" + p + "')")
+    );
+  }
+  function removeNow(p) {
+    var next = current();
+    next.extra = next.extra.filter(function (y) {
+      return y.id !== p;
+    });
+    if (sel === p) pick("");
+    saveLogin(next, "Removed · reloading").catch(function (er) {
+      if (typeof toast === "function") toast(er.message || "Could not save", 3000);
+    });
+  }
+  function addForm() {
+    popup(
+      "Add playlist",
+      '<form id="plForm" autocomplete="off"><label>Name</label><input id="plName" required maxlength="40" placeholder="e.g. Provider B"><label>Provider server including port</label><input id="plBase" required type="url" placeholder="https://provider.example:443"><label>Username</label><input id="plUser" required><label>Password</label><input id="plPass" required type="password" autocomplete="off"><p id="plMsg">Xtream Codes login. It is checked first, then saved encrypted in your Manager.</p><button class="on">Add</button>' +
+        btn("Back", "lfPl.menu()", "chip").replace("<button", '<button type="button"') +
+        "</form>"
+    );
+    $("plName").focus();
+    $("plForm").onsubmit = function (e) {
+      e.preventDefault();
+      var msg = $("plMsg"),
+        go = $("plForm").querySelector("button.on"),
+        u;
+      try {
+        u = new URL($("plBase").value.trim());
+      } catch (er) {
+        msg.textContent = "Check server address and port";
+        return;
+      }
+      if (!/^https?:$/.test(u.protocol) || u.username || u.password) {
+        msg.textContent = "Use http:// or https:// with the provider host and port.";
+        return;
+      }
+      u.search = "";
+      u.hash = "";
+      var acc = {
+        base: u.href.replace(/\/(get|player_api|xmltv)\.php\/*$/i, "").replace(/\/+$/, ""),
+        user: $("plUser").value.trim(),
+        pass: $("plPass").value
+      };
+      if (u.protocol === "http:" && $("plForm").getAttribute("data-ok") !== acc.base) {
+        $("plForm").setAttribute("data-ok", acc.base);
+        msg.textContent = "HTTP sends login and video unencrypted. Press Add again to continue.";
+        return;
+      }
+      go.disabled = true;
+      msg.textContent = "Checking login…";
+      var H = logoHints,
+        B = providerBits,
+        F = providerFps;
+      firstLogin(acc)
+        .then(function (r) {
+          logoHints = H;
+          providerBits = B;
+          providerFps = F;
+          var next = current();
+          var idn = "p" + next.nextId;
+          next.nextId++;
+          next.extra.push({
+            id: idn,
+            name: $("plName").value.trim().slice(0, 40) || host(acc.base),
+            base: acc.base,
+            user: acc.user,
+            pass: acc.pass
+          });
+          msg.textContent = r.list.length + " channels found · saving…";
+          return saveLogin(next, "Playlist added · reloading");
+        })
+        .catch(function (er) {
+          logoHints = H;
+          providerBits = B;
+          providerFps = F;
+          go.disabled = false;
+          msg.textContent = (er && er.message) || "Login failed";
+        });
+    };
+  }
+
+  /* Settings gets a Playlists button. */
+  if (typeof settings === "function") {
+    var plainSettings = settings;
+    settings = function () {
+      var r = plainSettings.apply(this, arguments);
+      try {
+        if (typeof live !== "undefined" && live && m.open && !$("plSettings")) {
+          var first = m.querySelector("button:not(.chip)") || m.querySelector("button");
+          var b = document.createElement("button");
+          b.id = "plSettings";
+          b.setAttribute("onclick", "lfPl.menu()");
+          b.textContent = "Playlists · " + list().length;
+          if (first && first.parentNode) first.parentNode.insertBefore(b, first);
+          else m.appendChild(b);
+        }
+      } catch (e) {}
+      return r;
+    };
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", watchLists);
+  else watchLists();
+
+  return {
+    list: list,
+    pid: pid,
+    raw: rid,
+    acc: accOf,
+    pick: pick,
+    menu: menu,
+    rename: rename,
+    remove: remove,
+    removeNow: removeNow,
+    addForm: addForm,
+    decorate: decorate,
+    errors: function () {
+      return errors;
+    }
+  };
+})();

@@ -97,7 +97,7 @@ const LF=(()=>{
   ask();if(k&&read('lfCloud')==='yes')signIn(k,remember)
  }
  function source(format,num=streamIds[id]){
-  return account.base+'/live/'+encodeURIComponent(account.user)+'/'+encodeURIComponent(account.pass)+'/'+num+(format==='HLS'?'.m3u8':'.ts')
+  return lfLive(num)+(format==='HLS'?'.m3u8':'.ts')
  }
  function active(c){return c===player&&c.seq===seq&&video===c.el&&!recovering}
  function destroy(){
