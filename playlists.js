@@ -210,6 +210,7 @@ var lfPl = (function () {
         nav.parentNode.insertBefore(bar, lab.nextSibling);
       }
       lab.hidden = bar.hidden = !on;
+      lab.style.display = bar.style.display = on ? "" : "none";
       if (!on) {
         document.body.classList.remove("multiPl");
         return;
