@@ -1,6 +1,6 @@
 {
  "v": 1,
- "rev": 202612231900,
+ "rev": 202612231930,
  "events": true,
  "logos": [
   {
@@ -4079,11 +4079,7 @@
   "hr/jimjam": "rs:jimjam",
   "hr/cgtn": "rs:cgtn",
   "hr/pikaboo": "rs:pikaboo",
-  "si/arenapremium1": "rs:arenapremium1",
-  "si/arenasport1": "hr:arenasport1",
-  "si/arenasport2": "hr:arenasport2",
-  "si/arenasport3": "hr:arenasport3",
-  "si/arenasport4": "hr:arenasport4"
+  "si/arenapremium1": "rs:arenapremium1"
  },
  "prefer": [
   "^UK: TNT Sports? Ultimate"
