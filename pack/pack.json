@@ -1,6 +1,6 @@
 {
  "v": 1,
- "rev": 202612211931,
+ "rev": 202612231900,
  "events": true,
  "logos": [
   {
@@ -412,97 +412,97 @@
    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/slovenia/kanal-a-si.png"
   },
   {
-   "g": "^Bosna i Hercegovina$",
+   "g": "^(?:Bosna i Hercegovina$|BH\\|)",
    "n": "^BH: ARENA SPORT ESPORT\\b",
    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/serbia/arena-esport-rs.png"
   },
   {
-   "g": "^Bosna i Hercegovina$",
+   "g": "^(?:Bosna i Hercegovina$|BH\\|)",
    "n": "^BH: ARENA SPORT FIGHT\\b",
    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/serbia/arena-fight-rs.png"
   },
   {
-   "g": "^Bosna i Hercegovina$",
+   "g": "^(?:Bosna i Hercegovina$|BH\\|)",
    "n": "^BH: ARENA SPORT PREMIUM (FHD |HD )?1\\b",
    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/serbia/arena-1-premium-rs.png"
   },
   {
-   "g": "^Bosna i Hercegovina$",
+   "g": "^(?:Bosna i Hercegovina$|BH\\|)",
    "n": "^BH: ARENA SPORT PREMIUM (FHD |HD )?2\\b",
    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/serbia/arena-2-premium-rs.png"
   },
   {
-   "g": "^Bosna i Hercegovina$",
+   "g": "^(?:Bosna i Hercegovina$|BH\\|)",
    "n": "^BH: ARENA SPORT PREMIUM (FHD |HD )?3\\b",
    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/serbia/arena-3-premium-rs.png"
   },
   {
-   "g": "^Bosna i Hercegovina$",
+   "g": "^(?:Bosna i Hercegovina$|BH\\|)",
    "n": "^BH: Nova Sport\\b",
    "logo": "brand-ba-nova-sport.png"
   },
   {
-   "g": "^Bosna i Hercegovina$",
+   "g": "^(?:Bosna i Hercegovina$|BH\\|)",
    "n": "^BH: Nova (HD|FHD|BiH|BH)\\b",
    "logo": "brand-ba-nova-bh.png"
   },
   {
-   "g": "^Bosna i Hercegovina$",
+   "g": "^(?:Bosna i Hercegovina$|BH\\|)",
    "n": "^BH: FTV\\b",
    "logo": "brand-ba-ftv.png"
   },
   {
-   "g": "^Bosna i Hercegovina$",
+   "g": "^(?:Bosna i Hercegovina$|BH\\|)",
    "n": "^BH: FACE\\b",
    "logo": "brand-ba-face-tv.png"
   },
   {
-   "g": "^Bosna i Hercegovina$",
+   "g": "^(?:Bosna i Hercegovina$|BH\\|)",
    "n": "^BH: OBN\\b",
    "logo": "brand-ba-obn.png"
   },
   {
-   "g": "^Bosna i Hercegovina$",
+   "g": "^(?:Bosna i Hercegovina$|BH\\|)",
    "n": "^BH: ALTERNATIVA\\b",
    "logo": "brand-ba-alternativna-tv.png"
   },
   {
-   "g": "^Bosna i Hercegovina$",
+   "g": "^(?:Bosna i Hercegovina$|BH\\|)",
    "n": "^BH: BIR TV\\b",
    "logo": "brand-ba-bir-tv.png"
   },
   {
-   "g": "^Bosna i Hercegovina$",
+   "g": "^(?:Bosna i Hercegovina$|BH\\|)",
    "n": "^BH: City TV\\b",
    "logo": "brand-ba-city-tv.png"
   },
   {
-   "g": "^Bosna i Hercegovina$",
+   "g": "^(?:Bosna i Hercegovina$|BH\\|)",
    "n": "^BH: HIT TV\\b",
    "logo": "brand-ba-hit-tv.png"
   },
   {
-   "g": "^Bosna i Hercegovina$",
+   "g": "^(?:Bosna i Hercegovina$|BH\\|)",
    "n": "^BH: K3\\b",
    "logo": "brand-ba-k3.png"
   },
   {
-   "g": "^Bosna i Hercegovina$",
+   "g": "^(?:Bosna i Hercegovina$|BH\\|)",
    "n": "^BH: N1\\b",
    "logo": "brand-ba-n1.png"
   },
   {
-   "g": "^Bosna i Hercegovina$",
+   "g": "^(?:Bosna i Hercegovina$|BH\\|)",
    "n": "^BH: ARENA SPORT (FHD |HD )?1\\b",
    "logo": "brand-ba-arena-sport-1.png"
   },
   {
-   "g": "^Bosna i Hercegovina$",
+   "g": "^(?:Bosna i Hercegovina$|BH\\|)",
    "n": "^BH: ARENA SPORT (FHD |HD )?2\\b",
    "logo": "brand-ba-arena-sport-2.png"
   },
   {
-   "g": "^Bosna i Hercegovina$",
+   "g": "^(?:Bosna i Hercegovina$|BH\\|)",
    "n": "^BH: (BHTV|Kanal ?5|Mir TV)",
    "logo": "none"
   },
@@ -1719,6 +1719,1432 @@
   {
    "n": "^TR: Sony HD",
    "logo": "none"
+  },
+  {
+   "g": "^(?:US|UK)\\| ESPN\\+ PPV",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/espn-plus-us.png",
+   "mode": "fill"
+  },
+  {
+   "g": "^[A-Z]{2}\\| FLO",
+   "logo": "brand-pkg-flosports.png",
+   "mode": "fill"
+  },
+  {
+   "g": "^US\\| B/R MAX",
+   "logo": "brand-pkg-bleacher-report.png",
+   "mode": "fill"
+  },
+  {
+   "g": "^[A-Z]{2}\\| (?:24/7 )?DISNEY\\+",
+   "logo": "brand-pkg-disney-plus.png",
+   "mode": "fill"
+  },
+  {
+   "g": "^[A-Z]{2}\\| (?:HBO )?MAX (?:PPV|24/7|NETWORK)|^US\\| HBO MAX NETWORK",
+   "logo": "brand-pkg-hbo-max.png",
+   "mode": "fill"
+  },
+  {
+   "g": "^[A-Z]{2}\\| DAZN (?:LA LIGA )?PPV",
+   "logo": "brand-pkg-dazn.png",
+   "mode": "fill"
+  },
+  {
+   "g": "^US\\| PEACOCK (?:PPV|NETWORK)",
+   "logo": "brand-pkg-peacock.png",
+   "mode": "fill"
+  },
+  {
+   "g": "^US\\| MILB",
+   "logo": "brand-pkg-milb.png",
+   "mode": "fill"
+  },
+  {
+   "g": "^US\\| NCAA",
+   "logo": "brand-pkg-ncaa.png",
+   "mode": "fill"
+  },
+  {
+   "g": "^(?:US|ES)\\| MLS PPV",
+   "logo": "brand-pkg-mls-season-pass.png",
+   "mode": "fill"
+  },
+  {
+   "g": "^US\\| WNBA",
+   "logo": "brand-pkg-wnba.png",
+   "mode": "fill"
+  },
+  {
+   "g": "^US\\| NBA (?:PASS )?PPV",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/nba-league-pass-us.png",
+   "mode": "fill"
+  },
+  {
+   "g": "^(?:US|AU)\\| STAN PPV",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/australia/stan-sport-au.png",
+   "mode": "fill"
+  },
+  {
+   "g": "^US\\| FOX ONE",
+   "logo": "brand-pkg-fox-one.png",
+   "mode": "fill"
+  },
+  {
+   "g": "^(?:US|UK)\\| APPLE TV F1",
+   "logo": "brand-pkg-apple-tv.png",
+   "mode": "fill"
+  },
+  {
+   "g": "^UK\\| FORMULA 1 PPV|^ES\\| F1 PPV",
+   "logo": "brand-pkg-f1-tv.png",
+   "mode": "fill"
+  },
+  {
+   "g": "^ES\\| MOTOGP PPV",
+   "logo": "brand-pkg-motogp.png",
+   "mode": "fill"
+  },
+  {
+   "g": "^(?:US|UK)\\| NETFLIX",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/international/netflix-int.png",
+   "mode": "fill"
+  },
+  {
+   "g": "^US\\| PARAMOUNT\\+ (?:PPV|ORIGINAL)",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/paramount-plus-us.png",
+   "mode": "fill"
+  },
+  {
+   "g": "^US\\| \\W*HULU",
+   "logo": "brand-pkg-hulu.png",
+   "mode": "fill"
+  },
+  {
+   "g": "^[A-Z]{2}\\| (?:24/7 )?PRIME VIDEO|^(?:UK|IT)\\| AMAZON PRIME PPV",
+   "logo": "brand-pkg-prime-video.png",
+   "mode": "fill"
+  },
+  {
+   "g": "^DE\\| RTL\\+ PPV",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/rtl-plus-de.png",
+   "mode": "fill"
+  },
+  {
+   "g": "^[A-Z]{2}\\| VIAPLAY (?:NHL )?PPV",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/netherlands/viaplay-nl.png",
+   "mode": "fill"
+  },
+  {
+   "g": "^IE\\| GAAGO",
+   "logo": "brand-pkg-gaago.png",
+   "mode": "fill"
+  },
+  {
+   "g": "^UK\\| PDC BOARD",
+   "logo": "brand-pkg-pdc.png",
+   "mode": "fill"
+  },
+  {
+   "g": "^UK\\| (?:CHAMPIONSHIP|LEAGUE ONE|LEAGUE TWO) PPV",
+   "logo": "brand-pkg-efl.png",
+   "mode": "fill"
+  },
+  {
+   "g": "^UK\\| SPFL",
+   "logo": "brand-pkg-spfl.png",
+   "mode": "fill"
+  },
+  {
+   "g": "^UK\\| SKY SPORT\\+ PPV",
+   "logo": "brand-pkg-sky-sports-plus.png",
+   "mode": "fill"
+  },
+  {
+   "g": "^CA\\| WHL PPV",
+   "logo": "brand-pkg-whl.png",
+   "mode": "fill"
+  },
+  {
+   "g": "^FI\\| RUUTU PPV",
+   "logo": "brand-pkg-ruutu.png",
+   "mode": "fill"
+  },
+  {
+   "g": "^FI\\| MTV PPV",
+   "logo": "brand-pkg-mtv-urheilu.png",
+   "mode": "fill"
+  },
+  {
+   "g": "^SE\\| EXPRESSEN PPV",
+   "logo": "brand-pkg-sport-expressen.png",
+   "mode": "fill"
+  },
+  {
+   "g": "^ES\\| M\\+ LIGA DE CAMPEONES",
+   "logo": "brand-pkg-liga-de-campeones.png",
+   "mode": "fill"
+  },
+  {
+   "g": "^DE\\| MAGENTA PPV",
+   "logo": "brand-pkg-magenta-sport.png",
+   "mode": "fill"
+  },
+  {
+   "n": "^(?:SR:\\s+EUROSPORT\\s+1)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/serbia/eurosport-1-rs.png"
+  },
+  {
+   "n": "^(?:HR:\\s+ARENA\\s+SPORT\\s+1|HR:\\s+Arena\\s+Sport\\s+1\\s+HD)$",
+   "logo": "u-140764ace7.png"
+  },
+  {
+   "n": "^(?:HR:\\s+ARENA\\s+SPORT\\s+2|HR:\\s+Arena\\s+Sport\\s+2\\s+HD)$",
+   "logo": "u-9a000a2d38.png"
+  },
+  {
+   "n": "^(?:HR:\\s+ARENA\\s+SPORT\\s+3|HR:\\s+Arena\\s+Sport\\s+3\\s+HD)$",
+   "logo": "u-3b544acb64.png"
+  },
+  {
+   "n": "^(?:HR:\\s+ARENA\\s+SPORT\\s+4|HR:\\s+Arena\\s+Sport\\s+4\\s+HD)$",
+   "logo": "u-3d47cf86d2.png"
+  },
+  {
+   "n": "^(?:HR:\\s+ARENA\\s+SPORT\\s+5|HR:\\s+Arena\\s+Sport\\s+5\\s+HD)$",
+   "logo": "u-54fdc684b3.png"
+  },
+  {
+   "n": "^(?:HR:\\s+ARENA\\s+SPORT\\s+6|HR:\\s+Arena\\s+Sport\\s+6)$",
+   "logo": "u-5a99f2b1b1.png"
+  },
+  {
+   "n": "^(?:HR:\\s+ARENA\\s+SPORT\\s+7)$",
+   "logo": "u-f389ac5bdc.png"
+  },
+  {
+   "n": "^(?:HR:\\s+ARENA\\s+SPORT\\s+8)$",
+   "logo": "u-b9f1c26848.png"
+  },
+  {
+   "n": "^(?:HR:\\s+ARENA\\s+SPORT\\s+9)$",
+   "logo": "u-984c252210.png"
+  },
+  {
+   "n": "^(?:HR:\\s+ARENA\\s+SPORT\\s+10)$",
+   "logo": "u-a36700108a.png"
+  },
+  {
+   "n": "^(?:HR:\\s+SPORT\\s+SKA\\s+TV|HR:\\s+SPORTSKA\\s+TV|HR:\\s+Sportska\\s+Tv)$",
+   "logo": "u-d43ceb0a41.png"
+  },
+  {
+   "n": "^(?:HR:\\s+SPORT\\s+KLUB\\s+1|HR:\\s+Sport\\s+Klub\\s+1)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/croatia/hd/sportklub-1-hd-hr.png"
+  },
+  {
+   "n": "^(?:HR:\\s+SPORT\\s+KLUB\\s+2)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/croatia/hd/sportklub-2-hd-hr.png"
+  },
+  {
+   "n": "^(?:HR:\\s+SPORT\\s+KLUB\\s+3|HR:\\s+Sport\\s+Klub\\s+3\\s+HD)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/croatia/hd/sportklub-3-hd-hr.png"
+  },
+  {
+   "n": "^(?:US:\\s+DAYSTAR|US:\\s+DAYSTAR\\s+HD)$",
+   "logo": "u-1fe1635c53.png"
+  },
+  {
+   "n": "^(?:US:\\s+NFL\\s+REDZONE)$",
+   "logo": "u-e10045da29.png"
+  },
+  {
+   "n": "^(?:US:\\s+ONE\\s+TV)$",
+   "logo": "u-d762c44dda.png"
+  },
+  {
+   "n": "^(?:US:\\s+REVOLT\\s+TV)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/united-states/revolt-us.png"
+  },
+  {
+   "n": "^(?:US:\\s+SUNDANCE|US:\\s+SUNDANCE\\s+HD)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/united-states/sundance-tv-us.png"
+  },
+  {
+   "n": "^(?:US:\\s+NBA)$",
+   "logo": "station-nba-tv-us.png"
+  },
+  {
+   "n": "^(?:US:\\s+ASPIRE\\s+\\(HD\\)|US:\\s+ASPIRE\\s+HD)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/united-states/aspire-tv-us.png"
+  },
+  {
+   "n": "^(?:US:\\s+AXS\\s+TV|US:\\s+AXS\\s+TV\\s+HD)$",
+   "logo": "u-a73cb6fc81.png"
+  },
+  {
+   "n": "^(?:US:\\s+POP|US:\\s+POP\\s+HD)$",
+   "logo": "u-46785224cb.png"
+  },
+  {
+   "n": "^(?:US:\\s+YES)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/yes-network-us.png"
+  },
+  {
+   "n": "^(?:US:\\s+COZI)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/united-states/cozi-tv-us.png"
+  },
+  {
+   "n": "^(?:US:\\s+NEWS\\s+12\\s+BROOKLYN)$",
+   "logo": "u-740256d784.png"
+  },
+  {
+   "n": "^(?:US:\\s+NBC\\s+NEWS\\s+NOW\\s+\\(A\\)|US:\\s+NBC\\s+NEWS\\s+NOW\\s+\\(D\\)|US:\\s+NBC\\s+NEWS\\s+NOW\\s+\\(H\\)|US:\\s+NBC\\s+NEWS\\s+NOW\\s+\\(PC\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/united-states/nbc-news-now-us.png"
+  },
+  {
+   "n": "^(?:US:\\s+ABC\\s+\\(EAST\\)|US:\\s+ABC\\s+\\(KABC\\)|US:\\s+ABC\\s+\\(KDNL\\)|US:\\s+ABC\\s+\\(KMGH\\)|US:\\s+ABC\\s+\\(KNXV\\)|US:\\s+ABC\\s+\\(KOCO\\)|US:\\s+ABC\\s+\\(KOMO\\)|US:\\s+ABC\\s+\\(KTNV\\)|US:\\s+ABC\\s+\\(WABC\\)|US:\\s+ABC\\s+\\(WCPO\\)|US:\\s+ABC\\s+\\(WCVB\\)|US:\\s+ABC\\s+\\(WFAA\\)|US:\\s+ABC\\s+\\(WJLA\\)|US:\\s+ABC\\s+\\(WLS\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/united-states/abc-us.png"
+  },
+  {
+   "n": "^(?:US:\\s+ABC\\s+\\(WMAR\\)|US:\\s+ABC\\s+\\(WPLG\\)|US:\\s+ABC\\s+\\(WPVI\\)|US:\\s+ABC\\s+HD\\s+\\[NEW\\s+YORK\\])$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/united-states/abc-us.png"
+  },
+  {
+   "n": "^(?:US:\\s+\\(GT\\)\\s+MSG\\s+\\(Zone1\\)|US:\\s+\\(GT\\)\\s+MSG\\s+\\(Zone2\\)|US:\\s+\\(GT\\)\\s+MSG\\s+\\(Zone3\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/united-states/msg-us.png"
+  },
+  {
+   "n": "^(?:US:\\s+NHL\\s+NETWORK)$",
+   "logo": "station-nhl-network-us.png"
+  },
+  {
+   "n": "^(?:US:\\s+:Paramount\\+\\s+\\s+10|US:\\s+:Paramount\\+\\s+\\s+11|US:\\s+:Paramount\\+\\s+\\s+12|US:\\s+:Paramount\\+\\s+\\s+13|US:\\s+:Paramount\\+\\s+\\s+14|US:\\s+:Paramount\\+\\s+\\s+15|US:\\s+:Paramount\\+\\s+\\s+16|US:\\s+:Paramount\\+\\s+\\s+17|US:\\s+:Paramount\\+\\s+\\s+18|US:\\s+:Paramount\\+\\s+\\s+19)$",
+   "logo": "brand-paramount-plus.png"
+  },
+  {
+   "n": "^(?:US:\\s+:Paramount\\+\\s+\\s+21|US:\\s+:Paramount\\+\\s+\\s+22|US:\\s+:Paramount\\+\\s+\\s+23|US:\\s+:Paramount\\+\\s+\\s+24|US:\\s+:Paramount\\+\\s+\\s+26|US:\\s+:Paramount\\+\\s+\\s+27|US:\\s+:Paramount\\+\\s+\\s+28|US:\\s+:Paramount\\+\\s+\\s+29|US:\\s+:Paramount\\+\\s+\\s+30|US:\\s+:Paramount\\+\\s+\\s+33)$",
+   "logo": "brand-paramount-plus.png"
+  },
+  {
+   "n": "^(?:US:\\s+:Paramount\\+\\s+\\s+34|US:\\s+:Paramount\\+\\s+\\s+35|US:\\s+:Paramount\\+\\s+\\s+36|US:\\s+:Paramount\\+\\s+\\s+37|US:\\s+:Paramount\\+\\s+\\s+38|US:\\s+:Paramount\\+\\s+\\s+39|US:\\s+:Paramount\\+\\s+\\s+41|US:\\s+:Paramount\\+\\s+\\s+42|US:\\s+:Paramount\\+\\s+\\s+43|US:\\s+:Paramount\\+\\s+\\s+46)$",
+   "logo": "brand-paramount-plus.png"
+  },
+  {
+   "n": "^(?:US:\\s+:Paramount\\+\\s+\\s+47|US:\\s+:Paramount\\+\\s+\\s+48|US:\\s+:Paramount\\+\\s+\\s+49|US:\\s+:Paramount\\+\\s+\\s+51|US:\\s+:Paramount\\+\\s+\\s+52|US:\\s+:Paramount\\+\\s+\\s+53|US:\\s+:Paramount\\+\\s+\\s+54|US:\\s+:Paramount\\+\\s+\\s+55|US:\\s+:Paramount\\+\\s+\\s+56|US:\\s+:Paramount\\+\\s+\\s+57)$",
+   "logo": "brand-paramount-plus.png"
+  },
+  {
+   "n": "^(?:US:\\s+:Paramount\\+\\s+\\s+58|US:\\s+:Paramount\\+\\s+\\s+59)$",
+   "logo": "brand-paramount-plus.png"
+  },
+  {
+   "n": "^(?:CA:\\s+TREEHOUSE)$",
+   "logo": "u-de8e697e10.png"
+  },
+  {
+   "n": "^(?:CA:\\s+AMC)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/amc-us.png"
+  },
+  {
+   "n": "^(?:CA:\\s+CTV\\s+MONTREAL\\s+HD|CA:\\s+CTV\\s+OTTAWA|CA:\\s+CTV\\s+TORONTO)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/canada/ctv-ca.png"
+  },
+  {
+   "n": "^(?:CA:\\s+GLOBAL\\s+VANCOUVER)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/canada/global-bc-ca.png"
+  },
+  {
+   "n": "^(?:CA:\\s+ICI\\s+MONTREAL|CA:\\s+ICI\\s+VANCOUVER)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/canada/ici-tele-ca.png"
+  },
+  {
+   "n": "^(?:CA:\\s+MIRACLE)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/canada/miracle-channel-ca.png"
+  },
+  {
+   "n": "^(?:CA:\\s+NTV)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/canada/ntv-cjon-dt-ca.png"
+  },
+  {
+   "n": "^(?:CA:\\s+SMITHSONIAN)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/canada/smithsonian-channel-ca.png"
+  },
+  {
+   "n": "^(?:CA:\\s+YOOPA)$",
+   "logo": "u-049bb3abf8.png"
+  },
+  {
+   "n": "^(?:FR:\\s+WARNER\\s+TV|FR:\\s+WARNER\\s+TV\\s+HD|FR:\\s+WARNER\\s+TV\\s+HEVC)$",
+   "logo": "u-d407732a1f.png"
+  },
+  {
+   "n": "^(?:FR:\\s+RFM\\s+TV|FR:\\s+RFM\\s+TV\\s+HD)$",
+   "logo": "u-c99f7c26c7.png"
+  },
+  {
+   "n": "^(?:FR:\\s+TV\\s+BREIZH|FR:\\s+TV\\s+BREIZH\\s+HD)$",
+   "logo": "u-61d5b3a4e4.png"
+  },
+  {
+   "n": "^(?:AF:\\s+EUROSPORT\\s+1|FR:\\s+EUROSPORT\\s+1\\s+\\(PRIME\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/france/eurosport-1-fr.png"
+  },
+  {
+   "n": "^(?:FR:\\s+EUROSPORT\\s+2\\s+\\(PRIME\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/france/eurosport-2-fr.png"
+  },
+  {
+   "n": "^(?:FR:\\s+CANAL\\+CINEMA\\(S\\)\\s+HD)$",
+   "logo": "u-0bd465fab2.png"
+  },
+  {
+   "n": "^(?:AF:\\s+AB1)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/france/ab1-fr.png"
+  },
+  {
+   "n": "^(?:AF:\\s+ACTION)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/france/action-fr.png"
+  },
+  {
+   "n": "^(?:AF:\\s+ANIMAUX)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/france/animaux-fr.png"
+  },
+  {
+   "n": "^(?:AF:\\s+BET)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/france/bet-fr.png"
+  },
+  {
+   "n": "^(?:AF:\\s+CNEWS)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/france/c-news-fr.png"
+  },
+  {
+   "n": "^(?:AF:\\s+DISNEY\\s+CHANNEL)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/france/disney-channel-fr.png"
+  },
+  {
+   "n": "^(?:AF:\\s+FRANCE\\s+2)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/france/france-2-fr.png"
+  },
+  {
+   "n": "^(?:AF:\\s+FRANCE\\s+24)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/france/france-24-fr.png"
+  },
+  {
+   "n": "^(?:AF:\\s+HISTOIRE)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/histoire-tv-fr.png"
+  },
+  {
+   "n": "^(?:AF:\\s+KTO)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/france/kto-fr.png"
+  },
+  {
+   "n": "^(?:AF:\\s+LCI)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/france/lci-fr.png"
+  },
+  {
+   "n": "^(?:AF:\\s+MANGAS)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/france/mangas-fr.png"
+  },
+  {
+   "n": "^(?:AF:\\s+NICKELODEON)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/france/nickelodeon-fr.png"
+  },
+  {
+   "n": "^(?:AF:\\s+RTL\\s+9)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/france/rtl9-fr.png"
+  },
+  {
+   "n": "^(?:AF:\\s+SERIE\\s+CLUB)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/france/serie-club-fr.png"
+  },
+  {
+   "n": "^(?:AF:\\s+TF1)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/france/tf1-fr.png"
+  },
+  {
+   "n": "^(?:AF:\\s+TFX)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/france/tfx-fr.png"
+  },
+  {
+   "n": "^(?:AF:\\s+TIJI)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/france/tiji-fr.png"
+  },
+  {
+   "n": "^(?:AF:\\s+TOUTE\\s+L\\s+HISTOIRE)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/france/toute-lhistoire-fr.png"
+  },
+  {
+   "n": "^(?:AF:\\s+TREK)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/france/trek-fr.png"
+  },
+  {
+   "n": "^(?:ES:\\s+ATRESERIES)$",
+   "logo": "u-a60d2b72b7.png"
+  },
+  {
+   "n": "^(?:ES:\\s+DECASA)$",
+   "logo": "u-b1dc5595bb.png"
+  },
+  {
+   "n": "^(?:ES:\\s+24H)$",
+   "logo": "u-b4ecaa4f57.png"
+  },
+  {
+   "n": "^(?:ES:\\s+AMCBREAK)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/amc-break-es.png"
+  },
+  {
+   "n": "^(?:ES:\\s+AMCCRIME)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/amc-crime-es.png"
+  },
+  {
+   "n": "^(?:ES:\\s+CANAL\\s+EXTREMADURA|ES:\\s+CANALEXTREMADURA)$",
+   "logo": "u-ce18a8e26a.png"
+  },
+  {
+   "n": "^(?:ES:\\s+ETB\\s+1|ES:\\s+ETB1)$",
+   "logo": "u-e57a74c668.png"
+  },
+  {
+   "n": "^(?:ES:\\s+ETB\\s+2|ES:\\s+ETB2)$",
+   "logo": "u-ef97c743fa.png"
+  },
+  {
+   "n": "^(?:ES:\\s+ETB\\s+3|ES:\\s+ETB3|ES:\\s+\\[AV\\]\\s+ETB3)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/etb3-es.png"
+  },
+  {
+   "n": "^(?:ES:\\s+GOL|ES:\\s+\\[ZA\\]\\s+GOL\\s+TV)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/gol-es.png"
+  },
+  {
+   "n": "^(?:ES:\\s+IB\\s+3|ES:\\s+IB3|ES:\\s+\\[AV\\]\\s+IB\\s+3)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/ib3-es.png"
+  },
+  {
+   "n": "^(?:ES:\\s+IBERALIA)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/spain/iberalia-tv-es.png"
+  },
+  {
+   "n": "^(?:ES:\\s+IBERALIACAZA|ES:\\s+IBERALIAPESCA)$",
+   "logo": "u-c76fdb5c00.png"
+  },
+  {
+   "n": "^(?:ES:\\s+SELEKT)$",
+   "logo": "u-2ce115b831.png"
+  },
+  {
+   "n": "^(?:ES:\\s+EL\\s+TORO\\s+TV|ES:\\s+ELTORO\\s+TV)$",
+   "logo": "u-5e43d8bacb.png"
+  },
+  {
+   "n": "^(?:ES:\\s+WARNER\\s+TV|ES:\\s+WARNER\\s+TV\\s+SD)$",
+   "logo": "u-0b040bc772.png"
+  },
+  {
+   "n": "^(?:ES:\\s+M\\+\\s+LIGA\\s+DE\\s+CAMPEONES|ES:\\s+M\\+\\s+LIGA\\s+DE\\s+CAMPEONES\\s+10|ES:\\s+M\\+\\s+LIGA\\s+DE\\s+CAMPEONES\\s+11|ES:\\s+M\\+\\s+LIGA\\s+DE\\s+CAMPEONES\\s+12|ES:\\s+M\\+\\s+LIGA\\s+DE\\s+CAMPEONES\\s+13|ES:\\s+M\\+\\s+LIGA\\s+DE\\s+CAMPEONES\\s+2|ES:\\s+M\\+\\s+LIGA\\s+DE\\s+CAMPEONES\\s+3)$",
+   "logo": "brand-pkg-liga-de-campeones.png"
+  },
+  {
+   "n": "^(?:ES:\\s+M\\+\\s+LIGA\\s+DE\\s+CAMPEONES\\s+4|ES:\\s+M\\+\\s+LIGA\\s+DE\\s+CAMPEONES\\s+5|ES:\\s+M\\+\\s+LIGA\\s+DE\\s+CAMPEONES\\s+6|ES:\\s+M\\+\\s+LIGA\\s+DE\\s+CAMPEONES\\s+7|ES:\\s+M\\+\\s+LIGA\\s+DE\\s+CAMPEONES\\s+8|ES:\\s+M\\+\\s+LIGA\\s+DE\\s+CAMPEONES\\s+9|ES:\\s+M\\+\\s+LIGA\\s+DE\\s+CAMPEONES2)$",
+   "logo": "brand-pkg-liga-de-campeones.png"
+  },
+  {
+   "n": "^(?:ES:\\s+REAL\\s+MADRID)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/spain/real-madrid-tv-es.png"
+  },
+  {
+   "n": "^(?:ES:\\s+EURO\\s+SPORT\\s+1)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/eurosport-1-es.png"
+  },
+  {
+   "n": "^(?:ES:\\s+EURO\\s+SPORT\\s+2)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/eurosport-2-es.png"
+  },
+  {
+   "n": "^(?:ES:\\s+CLAN\\s+TV)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/spain/clan-es.png"
+  },
+  {
+   "n": "^(?:ES:\\s+DARK\\s+TV)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/spain/dark-es.png"
+  },
+  {
+   "n": "^(?:ES:\\s+DREAM\\s+WORKS)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/dreamworks-channel-es.png"
+  },
+  {
+   "n": "^(?:ES:\\s+TOROS\\s+TV)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/spain/toros-es.png"
+  },
+  {
+   "n": "^(?:ES:\\s+DKISS\\s+TV)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/spain/dkiss-es.png"
+  },
+  {
+   "n": "^(?:ES:\\s+SUNDANCE)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/spain/sundance-tv-es.png"
+  },
+  {
+   "n": "^(?:ES:\\s+BETEVÉ)$",
+   "logo": "u-edfd9b4455.png"
+  },
+  {
+   "n": "^(?:ES:\\s+TRECE\\s+TV|ES:\\s+TRECE\\s+TV\\s+SD)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/spain/trece-es.png"
+  },
+  {
+   "n": "^(?:ES:\\s+AMC\\s+SELEKT\\s+TV)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/amc-selekt-es.png"
+  },
+  {
+   "n": "^(?:PT:\\s+A\\s+BOLA)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/portugal/a-bola-tv-pt.png"
+  },
+  {
+   "n": "^(?:PT:\\s+LOCALVISÃO\\s+TV)$",
+   "logo": "u-de5ddb65d9.png"
+  },
+  {
+   "n": "^(?:UK:\\s+PICK\\s+TV)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/united-kingdom/pick-uk.png"
+  },
+  {
+   "n": "^(?:UK:\\s+RACING\\s+TV|UK:\\s+RACING\\s+TV\\s+SD)$",
+   "logo": "u-0c736347d5.png"
+  },
+  {
+   "n": "^(?:UK:\\s+DAZN\\s+1)$",
+   "logo": "u-2d0ce9325c.png"
+  },
+  {
+   "n": "^(?:DE:\\s+BBC\\s+FOOD|DE:\\s+BBC\\s+HISTORY|DE:\\s+BBC\\s+TRAVEL|DE:\\s+BLOOMBERG\\s+TV\\+|DE:\\s+EIN\\s+ENGEL\\s+AUF\\s+ERDEN|DE:\\s+EURONEWS|DE:\\s+FIFA\\+|DE:\\s+FILMGOLD|DE:\\s+FREE\\s+COMEDY|DE:\\s+HELL'S\\s+KITCHEN|DE:\\s+HIMMLISCHES\\s+KINO|DE:\\s+HOT\\s+ONES|DE:\\s+INSPECTOR\\s+GADGET|DE:\\s+LOVE\\s+THE\\s+PLANET)$",
+   "logo": "brand-pkg-pluto-tv.png"
+  },
+  {
+   "n": "^(?:DE:\\s+MOTORVISION\\s+HD|DE:\\s+MOTORVISION\\.TV|DE:\\s+MYTIME\\s+MOVIE\\s+NETWORK|DE:\\s+SCOOORE|DE:\\s+SPIEGEL\\s+TV|DE:\\s+THE\\s+WICKED\\s+TUNA\\s+CHANNEL|DE:\\s+TOP\\s+GEAR|DE:\\s+TÄTERJAGD\\s+\\(CRIME\\s+SCENE\\s+SOLVERS\\)|DE:\\s+X-FACTOR:\\s+DAS\\s+UNFASSBARE|DE:\\s+YU-GI-OH|DE:\\s+YU-GI-OH!|DE:\\s+ZEE\\s+ONE)$",
+   "logo": "brand-pkg-pluto-tv.png"
+  },
+  {
+   "n": "^(?:DE:\\s+UNIVERSAL\\s+TV|DE:\\s+UNIVERSAL\\s+TV\\s+HD|DE:\\s+UNIVERSAL\\s+TV\\s+HD\\s+\\(720P\\)|DE:\\s+UNIVERSAL\\s+TV\\s+HEVC)$",
+   "logo": "u-4a2ac69847.png"
+  },
+  {
+   "n": "^(?:DE:\\s+E!\\s+ENTERTAINM\\s+HEVC)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/e-entertainment-de.png"
+  },
+  {
+   "n": "^(?:DE:\\s+SKY\\s+CINEMA\\s+PREMIEREN\\s+HD\\s+\\(720P\\)|DE:\\s+SKY\\s+CINEMA\\s+PREMIEREN\\s+HD\\s+\\(SAT\\)|DE:\\s+SKY\\s+CINEMA\\s+PREMIEREN\\s+HEVC)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/custom/sky-cinema-premieren-custom-de.png"
+  },
+  {
+   "n": "^(?:DE:\\s+DAS\\s+ERSTE\\s+HD\\s+\\(LOW\\s+BIT\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/germany/das-erste-de.png"
+  },
+  {
+   "n": "^(?:DE:\\s+ZDF\\s+HD\\s+\\(LOW\\s+BIT\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/germany/zdf-de.png"
+  },
+  {
+   "n": "^(?:DE:\\s+PHOENIX\\s+HD\\s+\\(LOWBIT\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/germany/phoenix-de.png"
+  },
+  {
+   "n": "^(?:DE:\\s+SPIEGEL\\s+TV\\s+GESCHICHTE\\s+HD|DE:\\s+SPIEGEL\\s+TV\\s+GESCHICHTE\\s+HD\\s+\\(720P\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/germany/spiegel-geschichte-de.png"
+  },
+  {
+   "n": "^(?:DE:\\s+WARNER\\s+TV\\s+COMEDY\\s+HD\\s+\\(720P\\)|DE:\\s+WARNER\\s+TV\\s+COMEDY\\s+HD\\s+\\(SAT\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/warner-tv-comedy-de.png"
+  },
+  {
+   "n": "^(?:DE:\\s+WARNER\\s+TV\\s+FILM\\s+HD\\s+\\(720P\\))$",
+   "logo": "u-6c35ac29fe.png"
+  },
+  {
+   "n": "^(?:DE:\\s+WARNER\\s+TV\\s+SERIE\\s+HD\\s+\\(720P\\))$",
+   "logo": "u-4d160a3fbd.png"
+  },
+  {
+   "n": "^(?:DE:\\s+SKY\\s+CINEMA\\s+ACTION\\s+HD\\s+\\(SAT\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/germany/sky-cinema-action-de.png"
+  },
+  {
+   "n": "^(?:DE:\\s+SKY\\s+CINEMA\\s+FAMILY\\s+HD\\s+\\(SAT\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/germany/sky-cinema-family-de.png"
+  },
+  {
+   "n": "^(?:DE:\\s+SKY\\s+CINEMA\\s+PREMIEREN\\s+\\+24\\s+HD\\s+\\(SAT\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/germany/sky-cinema-premieren-plus24-de.png"
+  },
+  {
+   "n": "^(?:DE:\\s+SKY\\s+CINEMA\\s+SPECIAL\\s+HD\\s+\\(SAT\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/germany/sky-cinema-special-de.png"
+  },
+  {
+   "n": "^(?:DE:\\s+SKY\\s+CINEMA\\s+THRILLER\\s+HD\\s+\\(SAT\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/germany/sky-cinema-thriller-de.png"
+  },
+  {
+   "n": "^(?:DE:\\s+SKY\\s+CRIME\\s+HD\\s+\\(SAT\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/germany/sky-crime-de.png"
+  },
+  {
+   "n": "^(?:DE:\\s+SKY\\s+KRIMI\\s+HD\\s+\\(SAT\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/germany/sky-krimi-de.png"
+  },
+  {
+   "n": "^(?:DE:\\s+SKY\\s+ATLANTIC\\s+HD\\s+\\(SAT\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/germany/sky-atlantic-de.png"
+  },
+  {
+   "n": "^(?:DE:\\s+SKY\\s+ONE\\s+HD\\s+\\(SAT\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/germany/sky-one-de.png"
+  },
+  {
+   "n": "^(?:DE:\\s+SKY\\s+REPLAY\\s+HD\\s+\\(SAT\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/germany/sky-replay-de.png"
+  },
+  {
+   "n": "^(?:DE:\\s+SKY\\s+SHOWCASE\\s+HD\\s+\\(SAT\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/germany/sky-showcase-de.png"
+  },
+  {
+   "n": "^(?:DE:\\s+13TH\\s+STREET\\s+HD\\s+\\(SAT\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/germany/13th-street-de.png"
+  },
+  {
+   "n": "^(?:DE:\\s+SYFY\\s+HD\\s+\\(SAT\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/germany/syfy-de.png"
+  },
+  {
+   "n": "^(?:AT:\\s+OE\\s+24\\s+TV\\s+HD)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/austria/oe24-at.png"
+  },
+  {
+   "n": "^(?:NL:\\s+OOST)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/netherlands/rtv-oost-nl.png"
+  },
+  {
+   "n": "^(?:NL:\\s+TV\\s+NOORD|NL:\\s+TV\\s+Noord)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/netherlands/rtv-noord-nl.png"
+  },
+  {
+   "n": "^(?:NL:\\s+SLAM!TV)$",
+   "logo": "u-735421b002.png"
+  },
+  {
+   "n": "^(?:NL:\\s+BVN\\s+\\(NPO\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/netherlands/bvn-nl.png"
+  },
+  {
+   "n": "^(?:IT:\\s+ESPERIA\\s+TV)$",
+   "logo": "u-589849a1cb.png"
+  },
+  {
+   "n": "^(?:IT:\\s+ITALIA\\s+2\\s+TV\\s+\\[NOT\\s+24\\/7\\])$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/italy/italia2-it.png"
+  },
+  {
+   "n": "^(?:CH:\\s+MY\\s+SPORTS\\s+2)$",
+   "logo": "u-2451a84f73.png"
+  },
+  {
+   "n": "^(?:CH:\\s+MY\\s+SPORTS\\s+3)$",
+   "logo": "u-86eff4c9af.png"
+  },
+  {
+   "n": "^(?:CH:\\s+MY\\s+SPORTS\\s+4)$",
+   "logo": "u-83eac67bb4.png"
+  },
+  {
+   "n": "^(?:CH:\\s+MY\\s+SPORTS\\s+5)$",
+   "logo": "u-cbbd4eb979.png"
+  },
+  {
+   "n": "^(?:CH:\\s+MY\\s+SPORTS\\s+6)$",
+   "logo": "u-5f46dd9242.png"
+  },
+  {
+   "n": "^(?:CH:\\s+MY\\s+SPORTS\\s+7)$",
+   "logo": "u-ee0334b146.png"
+  },
+  {
+   "n": "^(?:CH:\\s+MY\\s+SPORTS\\s+8)$",
+   "logo": "u-a11de4f0ab.png"
+  },
+  {
+   "n": "^(?:CH:\\s+MY\\s+SPORTS\\s+9)$",
+   "logo": "u-1d26e66ada.png"
+  },
+  {
+   "n": "^(?:PL:\\s+PULS)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/poland/tv-puls-pl.png"
+  },
+  {
+   "n": "^(?:PL:\\s+NOWA\\s+TV)$",
+   "logo": "u-c28c138dc7.png"
+  },
+  {
+   "n": "^(?:PL:\\s+TRWAM\\s+TV)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/poland/trwam-pl.png"
+  },
+  {
+   "n": "^(?:PL:\\s+NUTA\\s+TV)$",
+   "logo": "u-8abcd59429.png"
+  },
+  {
+   "n": "^(?:PL:\\s+TVP\\s+1\\s+\\(NA\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/poland/tvp1-pl.png"
+  },
+  {
+   "n": "^(?:PL:\\s+TVP\\s+2\\s+\\(NA\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/poland/tvp2-pl.png"
+  },
+  {
+   "n": "^(?:PL:\\s+TVP\\s+SERIALE\\s+\\(NA\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/poland/tvp-seriale-pl.png"
+  },
+  {
+   "n": "^(?:PL:\\s+TVP\\s+HISTORIA\\s+\\(NA\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/poland/tvp-historia-pl.png"
+  },
+  {
+   "n": "^(?:PL:\\s+TVP\\s+KULTURA\\s+\\(NA\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/poland/tvp-kultura-pl.png"
+  },
+  {
+   "n": "^(?:PL:\\s+TVP\\s+ROZRYWKA\\s+\\(NA\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/poland/tvp-rozrywka-pl.png"
+  },
+  {
+   "n": "^(?:PL:\\s+POLSAT\\s+SERIALE\\s+\\(NA\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/poland/polsat-seriale-pl.png"
+  },
+  {
+   "n": "^(?:PL:\\s+TVN\\s+\\(NA\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/poland/tvn-pl.png"
+  },
+  {
+   "n": "^(?:PL:\\s+TVN24\\s+\\(NA\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/poland/tvn24-pl.png"
+  },
+  {
+   "n": "^(?:PL:\\s+TVN\\s+7\\s+\\(NA\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/poland/tvn7-pl.png"
+  },
+  {
+   "n": "^(?:PL:\\s+POLSAT\\s+\\(NA\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/poland/polsat-pl.png"
+  },
+  {
+   "n": "^(?:PL:\\s+POLSAT\\s+1\\s+\\(NA\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/poland/polsat-1-pl.png"
+  },
+  {
+   "n": "^(?:PL:\\s+POLSAT2\\s+\\(NA\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/poland/polsat-2-pl.png"
+  },
+  {
+   "n": "^(?:PL:\\s+KINO\\s+POLSKA\\s+\\(NA\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/poland/kino-polska-pl.png"
+  },
+  {
+   "n": "^(?:PL:\\s+TV4\\s+\\(NA\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/poland/tv4-pl.png"
+  },
+  {
+   "n": "^(?:PL:\\s+TV6\\s+\\(NA\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/poland/tv6-pl.png"
+  },
+  {
+   "n": "^(?:PL:\\s+TTV\\s+\\(NA\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/poland/ttv-pl.png"
+  },
+  {
+   "n": "^(?:PL:\\s+TVN\\s+TURBO\\s+\\(NA\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/poland/tvn-turbo-pl.png"
+  },
+  {
+   "n": "^(?:PL:\\s+TVN\\s+STYLE\\s+\\(NA\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/poland/tvn-style-pl.png"
+  },
+  {
+   "n": "^(?:PL:\\s+POLSAT\\s+PLAY\\s+\\(NA\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/poland/polsat-play-pl.png"
+  },
+  {
+   "n": "^(?:PL:\\s+POLSAT\\s+CAFE\\s+\\(NA\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/poland/polsat-cafe-pl.png"
+  },
+  {
+   "n": "^(?:PL:\\s+HBO\\s+\\(NA\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/poland/hbo-pl.png"
+  },
+  {
+   "n": "^(?:PL:\\s+HBO\\s+2\\s+\\(NA\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/poland/hbo2-pl.png"
+  },
+  {
+   "n": "^(?:PL:\\s+HBO\\s+3\\s+\\(NA\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/poland/hbo3-pl.png"
+  },
+  {
+   "n": "^(?:PL:\\s+CANAL\\+\\s+PREMIUM\\s+\\(NA\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/poland/canal-plus-premium-pl.png"
+  },
+  {
+   "n": "^(?:PL:\\s+CANAL\\+\\s+SERIALE\\s+\\(NA\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/poland/canal-plus-seriale-pl.png"
+  },
+  {
+   "n": "^(?:PL:\\s+CANAL\\+\\s+FILM\\s+\\(NA\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/poland/canal-plus-film-pl.png"
+  },
+  {
+   "n": "^(?:PL:\\s+POLSAT\\s+SPORT\\s+PREMIUM\\s+1\\s+\\(NA\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/poland/polsat-sport-premium-1-pl.png"
+  },
+  {
+   "n": "^(?:PL:\\s+POLSAT\\s+SPORT\\s+PREMIUM\\s+2\\s+\\(NA\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/poland/polsat-sport-premium-2-pl.png"
+  },
+  {
+   "n": "^(?:PL:\\s+TVP\\s+ABC\\s+\\(NA\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/poland/tvp-abc-pl.png"
+  },
+  {
+   "n": "^(?:PL:\\s+CANAL\\+\\s+1\\s+\\(NA\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/poland/canal-plus-1-pl.png"
+  },
+  {
+   "n": "^(?:PL:\\s+CANAL\\+\\s+NOW\\s+\\(NA\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/poland/canal-plus-now-pl.png"
+  },
+  {
+   "n": "^(?:SE:\\s+V\\s+FILM\\s+PREMIERE\\s+\\(DVB-SUB\\)|SE:\\s+V\\s+FILM\\s+PREMIERE\\s+\\(OVERLAY-SUB\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/nordic/sweden/v-film-premiere-se.png"
+  },
+  {
+   "n": "^(?:SE:\\s+V\\s+FILM\\s+ACTION\\s+\\(DVB-SUB\\)|SE:\\s+V\\s+FILM\\s+ACTION\\s+\\(OVERLAY-SUB\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/nordic/sweden/v-film-action-se.png"
+  },
+  {
+   "n": "^(?:SE:\\s+V\\s+FILM\\s+HITS\\s+\\(DVB-SUB\\)|SE:\\s+V\\s+FILM\\s+HITS\\s+\\(OVERLAY-SUB\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/nordic/sweden/v-film-hits-se.png"
+  },
+  {
+   "n": "^(?:SE:\\s+V\\s+FILM\\s+FAMILY\\s+\\(DVB-SUB\\)|SE:\\s+V\\s+FILM\\s+FAMILY\\s+\\(OVERLAY-SUB\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/nordic/sweden/v-film-family-se.png"
+  },
+  {
+   "n": "^(?:SE:\\s+V\\s+SERIES\\s+\\(DVB-SUB\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/nordic/sweden/v-series-se.png"
+  },
+  {
+   "n": "^(?:FI:\\s+SkyShowtime\\s+1|SE:\\s+SKY\\s+SHOWTIME\\s+1|SE:\\s+SkyShowtime\\s+1)$",
+   "logo": "u-5d77088c12.png"
+  },
+  {
+   "n": "^(?:FI:\\s+SkyShowtime\\s+2|SE:\\s+SKY\\s+SHOWTIME\\s+2|SE:\\s+SkyShowtime\\s+2)$",
+   "logo": "u-6b74fa6cb2.png"
+  },
+  {
+   "n": "^(?:DK:\\s+CARTOON\\s+NETWORK|DK:\\s+Cartoon\\s+Network|DK:\\s+Cartoon\\s+Network\\s+\\[Multi-Audio\\])$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/nordic/denmark/cartoon-network-dk.png"
+  },
+  {
+   "n": "^(?:DK:\\s+Nicktoons|DK:\\s+Nicktoons\\s+\\[Multi-Audio\\])$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/nordic/denmark/nick-toons-dk.png"
+  },
+  {
+   "n": "^(?:DK:\\s+TV2\\s+\\(BORNHOLM\\)|DK:\\s+TV2\\s+\\(FYN\\)|DK:\\s+TV2\\s+\\(KOSMOPOL\\)|DK:\\s+TV2\\s+\\(MIDTVEST\\)|DK:\\s+TV2\\s+\\(NORD\\)|DK:\\s+TV2\\s+\\(SYD\\)|DK:\\s+TV2\\s+\\(ØST\\)|DK:\\s+TV2\\s+\\(ØSTJYLLAND\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/nordic/denmark/tv2-dk.png"
+  },
+  {
+   "n": "^(?:NO:\\s+V\\s+FILM\\s+PREMIERE\\s+\\(OVERLAY-SUB\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/nordic/norway/v-film-premiere-no.png"
+  },
+  {
+   "n": "^(?:NO:\\s+V\\s+FILM\\s+ACTION\\s+\\(OVERLAY-SUB\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/nordic/norway/v-film-action-no.png"
+  },
+  {
+   "n": "^(?:NO:\\s+V\\s+FILM\\s+HITS\\s+\\(OVERLAY-SUB\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/nordic/norway/v-film-hits-no.png"
+  },
+  {
+   "n": "^(?:NO:\\s+V\\s+FILM\\s+FAMILY\\s+\\(OVERLAY-SUB\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/nordic/norway/v-film-family-no.png"
+  },
+  {
+   "n": "^(?:NO:\\s+NRK\\s+1\\s+MØRE\\s+OG\\s+ROMSDAL|NO:\\s+NRK\\s+1\\s+VESTFOLD\\s+OG\\s+TELEMARK|NO:\\s+NRK1\\s+MØRE\\s+OG\\s+ROMSDAL|NO:\\s+NRK1\\s+VESTFOLD\\s+OG\\s+TELEMARK)$",
+   "logo": "u-24f2ee0fdc.png"
+  },
+  {
+   "n": "^(?:NO:\\s+TV3\\+\\s+\\(NO\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/nordic/norway/tv3-plus-no.png"
+  },
+  {
+   "n": "^(?:FI:\\s+SF-KANALEN|FI:\\s+SF-kanalen)$",
+   "logo": "u-e7a27f87c7.png"
+  },
+  {
+   "n": "^(?:FI:\\s+VIASAT\\s+EXPLORE|FI:\\s+Viasat\\s+Explore\\s+FHD\\s+\\[Multi-Sub\\])$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/nordic/finland/viasat-explore-fi.png"
+  },
+  {
+   "n": "^(?:FI:\\s+VIASAT\\s+HISTORY|FI:\\s+Viasat\\s+History\\s+FHD\\s+\\[Multi-Sub\\])$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/nordic/finland/viasat-history-fi.png"
+  },
+  {
+   "n": "^(?:FI:\\s+VIASAT\\s+NATURE|FI:\\s+Viasat\\s+Nature\\s+FHD\\s+\\[Multi-Sub\\])$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/nordic/finland/viasat-nature-fi.png"
+  },
+  {
+   "n": "^(?:FI:\\s+FRII\\s+TV)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/nordic/finland/frii-fi.png"
+  },
+  {
+   "n": "^(?:FI:\\s+JIM\\s+TV)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/nordic/finland/jim-fi.png"
+  },
+  {
+   "n": "^(?:FI:\\s+LIV\\s+TV)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/nordic/finland/liv-fi.png"
+  },
+  {
+   "n": "^(?:HU:\\s+SPILER1\\s+TV)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/hungary/spiler-1-hu.png"
+  },
+  {
+   "n": "^(?:HU:\\s+SPILER2\\s+TV|HU:\\s+Spiler\\s+2\\s+TV\\s+HD)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/hungary/spiler-2-hu.png"
+  },
+  {
+   "n": "^(?:HU:\\s+TV\\s+PAPRIKA|HU:\\s+TV\\s+Paprika)$",
+   "logo": "u-3c01bd8ba4.png"
+  },
+  {
+   "n": "^(?:HU:\\s+Mozi\\s+HD)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/hungary/magyar-mozi-tv-hu.png"
+  },
+  {
+   "n": "^(?:HU:\\s+HBO\\s+HD\\s+\\(CZ\\)|HU:\\s+HBO\\s+HD\\s+\\(HU\\))$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/hungary/hbo-hu.png"
+  },
+  {
+   "n": "^(?:RO:\\s+B1)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/romania/b1-tv-ro.png"
+  },
+  {
+   "n": "^(?:RO:\\s+BOLLYWOOD\\s+TV|RO:\\s+Bollywood\\s+TV)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/romania/bollywood-ro.png"
+  },
+  {
+   "n": "^(?:RO:\\s+ETNO)$",
+   "logo": "u-9a2d81633b.png"
+  },
+  {
+   "n": "^(?:RO:\\s+TRINITAS|RO:\\s+Trinitas)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/romania/trinitas-tv-ro.png"
+  },
+  {
+   "n": "^(?:RO:\\s+TraLaLa\\s+\\s+HD)$",
+   "logo": "u-e0e37f9b95.png"
+  },
+  {
+   "n": "^(?:CZ:\\s+TV\\s+BARRANDOV)$",
+   "logo": "u-69a119fb83.png"
+  },
+  {
+   "n": "^(?:CZ:\\s+POLAR\\s+TV)$",
+   "logo": "station-polar-cz.png"
+  },
+  {
+   "n": "^(?:CZ:\\s+TV\\s+NOE)$",
+   "logo": "u-99d8f5faca.png"
+  },
+  {
+   "n": "^(?:CZ:\\s+REBEL\\s+TV)$",
+   "logo": "station-rebel-cz.png"
+  },
+  {
+   "n": "^(?:CZ:\\s+RELAX\\s+TV)$",
+   "logo": "station-relax-cz.png"
+  },
+  {
+   "n": "^(?:CZ:\\s+TV\\s+JOJ)$",
+   "logo": "station-joj-sk.png"
+  },
+  {
+   "n": "^(?:CZ:\\s+OCKO\\s+STAR\\s+TV)$",
+   "logo": "station-ocko-star-cz.png"
+  },
+  {
+   "n": "^(?:CZ:\\s+OCKO\\s+TV)$",
+   "logo": "station-ocko-cz.png"
+  },
+  {
+   "n": "^(?:SR:\\s+STUDIO\\s+B)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/serbia/studio-b-rs.png"
+  },
+  {
+   "n": "^(?:SR:\\s+FILMBOX\\s+EXTRA)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/serbia/filmbox-extra-rs.png"
+  },
+  {
+   "n": "^(?:SR:\\s+HBO\\s+2)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/serbia/hbo2-rs.png"
+  },
+  {
+   "n": "^(?:SR:\\s+AXN)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/serbia/axn-rs.png"
+  },
+  {
+   "n": "^(?:SR:\\s+EPIC\\s+DRAMA)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/serbia/epic-drama-rs.png"
+  },
+  {
+   "n": "^(?:SR:\\s+DOX)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/serbia/dox-tv-rs.png"
+  },
+  {
+   "n": "^(?:SR:\\s+NATIONAL\\s+GEOGRAPHIC)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/serbia/national-geographic-rs.png"
+  },
+  {
+   "n": "^(?:SR:\\s+HGTV)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/serbia/hgtv-rs.png"
+  },
+  {
+   "n": "^(?:BH:\\s+ARENA\\s+SPORT\\s+5)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/serbia/arena-sport-5-rs.png"
+  },
+  {
+   "n": "^(?:BH:\\s+ARENA\\s+SPORT\\s+6)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/serbia/arena-sport-6-rs.png"
+  },
+  {
+   "n": "^(?:BA:\\s+FTV)$",
+   "logo": "brand-ba-ftv.png"
+  },
+  {
+   "n": "^(?:BA:\\s+Obn)$",
+   "logo": "brand-ba-obn.png"
+  },
+  {
+   "n": "^(?:BA:\\s+N\\s+1)$",
+   "logo": "brand-ba-n1.png"
+  },
+  {
+   "n": "^(?:BA:\\s+Face\\s+tv\\s+HD)$",
+   "logo": "brand-ba-face-tv.png"
+  },
+  {
+   "n": "^(?:HR:\\s+HRT\\s+1|HR:\\s+Hrt\\s+1|HR:\\s+Hrt\\s+1\\s+HD)$",
+   "logo": "u-a978222daa.png"
+  },
+  {
+   "n": "^(?:HR:\\s+HRT\\s+2|HR:\\s+Hrt\\s+2|HR:\\s+Hrt\\s+2\\s+HD)$",
+   "logo": "u-1b8b058984.png"
+  },
+  {
+   "n": "^(?:HR:\\s+HRT\\s+3|HR:\\s+Hrt\\s+3|HR:\\s+Hrt\\s+3\\s+HD)$",
+   "logo": "u-c3b3a5208f.png"
+  },
+  {
+   "n": "^(?:HR:\\s+HRT\\s+4|HR:\\s+Hrt\\s+4|HR:\\s+Hrt\\s+4\\s+HD)$",
+   "logo": "u-d6512988f5.png"
+  },
+  {
+   "n": "^(?:HR:\\s+RTL\\s+2|HR:\\s+Rtl\\s+2)$",
+   "logo": "u-a216c2f15d.png"
+  },
+  {
+   "n": "^(?:HR:\\s+RTL\\s+ADRIA)$",
+   "logo": "u-207ea705ac.png"
+  },
+  {
+   "n": "^(?:HR:\\s+RTL\\s+CRIME|HR:\\s+Rtl\\s+Crime)$",
+   "logo": "u-cf77c02807.png"
+  },
+  {
+   "n": "^(?:HR:\\s+RTL\\s+PASSION|HR:\\s+Rtl\\s+Passion)$",
+   "logo": "u-d282c1ecb0.png"
+  },
+  {
+   "n": "^(?:HR:\\s+RTL\\s+KOCKICA|HR:\\s+Rtl\\s+Kockica)$",
+   "logo": "u-e26409d725.png"
+  },
+  {
+   "n": "^(?:HR:\\s+RTL\\s+LIVING|HR:\\s+Rtl\\s+Living)$",
+   "logo": "u-ae97a46ea7.png"
+  },
+  {
+   "n": "^(?:HR:\\s+NOVA\\s+WORLD)$",
+   "logo": "u-639127acd6.png"
+  },
+  {
+   "n": "^(?:HR:\\s+CINESTAR\\s+TV\\s+2)$",
+   "logo": "u-a8fa462e60.png"
+  },
+  {
+   "n": "^(?:HR:\\s+CINESTAR\\s+TV\\s+FANTASY)$",
+   "logo": "u-6b7eb75aa8.png"
+  },
+  {
+   "n": "^(?:HR:\\s+CINEMAX|HR:\\s+CINEMAX\\s+2)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/croatia/cinemax-hr.png"
+  },
+  {
+   "n": "^(?:HR:\\s+STAR)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/serbia/star-channel-rs.png"
+  },
+  {
+   "n": "^(?:HR:\\s+HBO\\s+2)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/croatia/hbo2-hr.png"
+  },
+  {
+   "n": "^(?:HR:\\s+VIASAT\\s+HISTORY)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/croatia/viasat-history-hr.png"
+  },
+  {
+   "n": "^(?:HR:\\s+VIASAT\\s+NATURE)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/croatia/viasat-nature-hr.png"
+  },
+  {
+   "n": "^(?:HR:\\s+KINO\\s+TV|HR:\\s+Kino\\s+Tv)$",
+   "logo": "u-32ae55bb4b.png"
+  },
+  {
+   "n": "^(?:HR:\\s+LAUDATO\\s+TV|HR:\\s+Laudato\\s+Tv)$",
+   "logo": "u-5b615fe845.png"
+  },
+  {
+   "n": "^(?:HR:\\s+LIBERTAS\\s+TV)$",
+   "logo": "u-cc517a655e.png"
+  },
+  {
+   "n": "^(?:HR:\\s+M1\\s+FILM|HR:\\s+M1\\s+Film)$",
+   "logo": "u-ffc603df00.png"
+  },
+  {
+   "n": "^(?:HR:\\s+MINI\\s+TV|HR:\\s+Mini\\s+Tv)$",
+   "logo": "u-5255733ae1.png"
+  },
+  {
+   "n": "^(?:HR:\\s+Z1)$",
+   "logo": "u-7e3f7bc5c1.png"
+  },
+  {
+   "n": "^(?:HR:\\s+DOKU\\s+TV)$",
+   "logo": "u-a0914a22f2.png"
+  },
+  {
+   "n": "^(?:HR:\\s+KANAL\\s+RI)$",
+   "logo": "u-58e022ed12.png"
+  },
+  {
+   "n": "^(?:HR:\\s+Nova\\s+HD)$",
+   "logo": "u-ea153009c5.png"
+  },
+  {
+   "n": "^(?:HR:\\s+Klasik\\s+Tv)$",
+   "logo": "u-0494924285.png"
+  },
+  {
+   "n": "^(?:SI:\\s+KANAL\\s+A)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/slovenia/kanal-a-si.png"
+  },
+  {
+   "n": "^(?:BG:\\s+TV\\s+7\\/8)$",
+   "logo": "u-8a3fc82103.png"
+  },
+  {
+   "n": "^(?:BG:\\s+PLANETA\\s+FOLK)$",
+   "logo": "u-5398f311cb.png"
+  },
+  {
+   "n": "^(?:BG:\\s+TRAVEL\\s+TV|BG:\\s+TRAVEL\\s+TV\\s+HD)$",
+   "logo": "u-3f9864c1f7.png"
+  },
+  {
+   "n": "^(?:BG:\\s+CODEFASHION\\s+TV\\s+HD)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/bulgaria/code-fashion-bg.png"
+  },
+  {
+   "n": "^(?:BG:\\s+DIEMA\\s+TV)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/bulgaria/diema-bg.png"
+  },
+  {
+   "n": "^(?:BG:\\s+FEN\\s+FOLK\\s+TV)$",
+   "logo": "u-873930a5dd.png"
+  },
+  {
+   "n": "^(?:BG:\\s+NOVA\\s+TV\\s+HD)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/bulgaria/nova-bg.png"
+  },
+  {
+   "n": "^(?:BG:\\s+PLANETA\\s+TV)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/bulgaria/planeta-bg.png"
+  },
+  {
+   "n": "^(?:TR:\\s+LALEGUL)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/turkey/lalegul-tv-tr.png"
+  },
+  {
+   "n": "^(?:TR:\\s+TV\\s+Kayseri)$",
+   "logo": "u-87425a83b6.png"
+  },
+  {
+   "n": "^(?:TR:\\s+TRT\\s+AVAZ\\s+TV\\s+HD)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/turkey/trt-avaz-tr.png"
+  },
+  {
+   "n": "^(?:TR:\\s+NOW\\s+4K)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/turkey/now-tr.png"
+  },
+  {
+   "n": "^(?:ES:\\s+BEMADTV)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/be-mad-tv-es.png"
+  },
+  {
+   "n": "^(?:IT:\\s+TVA\\s+\\(VICENZA\\)\\s+HD)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/tva-it.png"
+  },
+  {
+   "n": "^(?:SE:\\s+V\\s+SPORT\\s+\\*MULTI-AUDIO\\*)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/nordic/sweden/v-sport-se.png"
+  },
+  {
+   "n": "^(?:NO:\\s+V\\s+SPORT\\s+\\*MULTI-AUDIO\\*)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/nordic/norway/v-sport-no.png"
+  },
+  {
+   "n": "^(?:FI:\\s+V\\s+SPORT\\s+\\*MULTI-AUDIO\\*)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/nordic/finland/v-sport-fi.png"
+  },
+  {
+   "n": "^(?:SR:\\s+FILMBOX\\s+PREMIUM|RS:\\s+FilmBox\\s+Premium)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/serbia/filmbox-premium-rs.png"
+  },
+  {
+   "n": "^(?:SR:\\s+TV1000)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/serbia/tv1000-rs.png"
+  },
+  {
+   "n": "^(?:SR:\\s+NATIONAL\\s+GEOGRAPHIC\\s+WILD)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/serbia/national-geographic-wild-rs.png"
+  },
+  {
+   "n": "^(?:RS:\\s+Viasat\\s+Explore)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/serbia/viasat-explore-rs.png"
+  },
+  {
+   "n": "^(?:RS:\\s+TLC)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/serbia/tlc-rs.png"
+  },
+  {
+   "n": "^(?:RS:\\s+Mtv\\s+Hits)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/serbia/mtv-hits-rs.png"
+  },
+  {
+   "n": "^(?:RS:\\s+Hbo\\s+HD)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/serbia/hbo-rs.png"
+  },
+  {
+   "n": "^(?:RS:\\s+Fox\\s+Life\\s+HD|RS:\\s+Fox\\s+Life)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/serbia/fox-life-rs.png"
+  },
+  {
+   "n": "^(?:RS:\\s+Fox\\s+HD|RS:\\s+Fox)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/serbia/fox-rs.png"
+  },
+  {
+   "n": "^(?:RS:\\s+Disney\\s+Channel)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/serbia/disney-channel-rs.png"
+  },
+  {
+   "n": "^(?:RS:\\s+Cbs\\s+Reality)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/serbia/cbs-reality-rs.png"
+  },
+  {
+   "n": "^(?:RS:\\s+Cartoon\\s+Network)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/serbia/cartoon-network-rs.png"
+  },
+  {
+   "n": "^(?:PL:\\s+EXTREME\\s+SPORTS)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/poland/extreme-sports-channel-pl.png"
+  },
+  {
+   "n": "^(?:US:\\s+THE\\s+NBA\\s+CHANNEL|US:\\s+NBA\\s+TV\\s+HDTV)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/nba-tv-us.png"
+  },
+  {
+   "n": "^(?:US:\\s+NHL\\s+CHANNEL|US:\\s+NHL)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/nhl-network-us.png"
+  },
+  {
+   "n": "^(?:US:\\s+THE\\s+MLB\\s+CHANNEL)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/mlb-network-us.png"
+  },
+  {
+   "n": "^(?:US:\\s+TENNIS\\s+HD)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/tennis-channel-us.png"
+  },
+  {
+   "n": "^(?:UK:\\s+TNT\\s+SPORT\\s+5\\s+SD)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/tnt-sports-5-uk.png"
+  },
+  {
+   "n": "^(?:UK:\\s+TNT\\s+SPORT\\s+6\\s+SD)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/tnt-sports-6-uk.png"
+  },
+  {
+   "n": "^(?:UK:\\s+TNT\\s+SPORT\\s+7\\s+SD)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/tnt-sports-7-uk.png"
+  },
+  {
+   "n": "^(?:UK:\\s+TNT\\s+SPORT\\s+8\\s+SD)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/tnt-sports-8-uk.png"
+  },
+  {
+   "n": "^(?:UK:\\s+TNT\\s+SPORT\\s+9\\s+SD)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/tnt-sports-9-uk.png"
+  },
+  {
+   "n": "^(?:UK:\\s+TNT\\s+SPORT\\s+10\\s+SD)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/tnt-sports-10-uk.png"
+  },
+  {
+   "n": "^(?:UK:\\s+VIAPLAY\\s+SPORT\\s+2)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/viaplay-sports-2-uk.png"
+  },
+  {
+   "n": "^(?:UK:\\s+VIAPLAY\\s+SPORT\\s+1)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/viaplay-sports-1-uk.png"
+  },
+  {
+   "n": "^(?:DE:\\s+DAZN\\s+FAST\\+|DE:\\s+DAZN\\s+FAST\\+\\s+SD)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/dazn-fast-de.png"
+  },
+  {
+   "n": "^(?:NL:\\s+DREAM\\s+WORKS)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/netherlands/dreamworks-channel-nl.png"
+  },
+  {
+   "n": "^(?:SE:\\s+VIAPLAY\\s+SPORTS)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/nordic/sweden/viaplay-sport-se.png"
+  },
+  {
+   "n": "^(?:DK:\\s+VIAPLAY\\s+SPORTS\\s+NEWS)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/nordic/denmark/viaplay-sport-news-dk.png"
+  },
+  {
+   "n": "^(?:NO:\\s+V\\s+SPORT\\s+ULTRA|NO:\\s+V\\s+SPORT\\s+ULTRA\\s+SD)$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/nordic/norway/v-sport-ultrahd-no.png"
   }
  ],
  "guide": {
@@ -2525,7 +3951,139 @@
   "pl/elevensports": "pl:elevensports1",
   "bg/starplus": "bg:starchannel",
   "bg/starpluscrime": "bg:starcrime",
-  "bg/starpluslife": "bg:starlife"
+  "bg/starpluslife": "bg:starlife",
+  "us/airandspacechannel": "us:airandspace",
+  "us/aspiretv": "us:aspire",
+  "us/babytv": "us:baby",
+  "us/bingetv": "us:binge",
+  "us/canalonce": "us:once",
+  "us/discovery": "us:discoverychannel",
+  "us/estrellatv": "us:estrella",
+  "us/gameshow": "us:gameshownetwork",
+  "us/haunttv": "us:haunt",
+  "us/multimediostelevision": "us:multimedios",
+  "us/outside": "us:outsidetelevision",
+  "us/pursuit": "us:pursuitchannel",
+  "us/start": "us:startnetwork",
+  "us/usa": "us:usanetwork",
+  "us/americanheroes": "us:americanheroeschannel",
+  "us/bouncetv": "us:bounce",
+  "us/draftkings": "us:draftkingsnetwork",
+  "us/foxbusinessnetwork": "us:foxbusiness",
+  "us/ryzsports": "us:ryzsportsnetwork",
+  "us/science": "us:sciencechannel",
+  "us/shortstv": "us:shorts",
+  "us/syfyhd": "us:syfy",
+  "us/eentertainment": "us:eentertainmenttelevision",
+  "us/mgm": "us:mgmplus",
+  "us/militaryhistory": "us:militaryhistorychannel",
+  "us/paramount": "us:paramountnetwork",
+  "us/jewelry": "us:jewelrytelevision",
+  "us/elrey": "us:elreynetwork",
+  "us/wwe": "us:wwenetwork",
+  "ca/eentertainment": "ca:eentertainmenttelevision",
+  "ca/one": "ca:onetv",
+  "ca/out": "ca:outtv",
+  "es/andaluciatv": "es:andaluciatelevision",
+  "es/aragontv": "es:aragontelevision",
+  "es/bemadtv": "es:bemad",
+  "es/huelvatv": "es:huelva",
+  "es/laligatv": "es:laliga",
+  "es/levantetv": "es:levante",
+  "es/realmadridtv": "es:realmadrid",
+  "es/movistarplus": "es:movistarplusplus",
+  "es/navarra": "es:navarratelevision",
+  "es/extremadurasat": "es:canalextremadurasat",
+  "pt/galeria": "pt:canalgaleria",
+  "pt/historia": "pt:canalhistoria",
+  "pt/canalporto": "pt:portocanal",
+  "pt/food": "pt:foodnetwork",
+  "pt/kuriakostv": "pt:kuriakos",
+  "pt/nautical": "pt:nauticalchannel",
+  "au/bloomberg": "au:bloombergtelevision",
+  "uk/sonychannel": "uk:sony",
+  "uk/disneychannel": "uk:disney",
+  "uk/greatchannel": "uk:great",
+  "de/automotorsportchannel": "de:automotorsport",
+  "at/orfsportplus": "at:orfsport",
+  "at/tagesschau24": "de:tagesschau24",
+  "at/sportdigitalfussball": "de:sportdigitalfussball",
+  "at/skysportaustria2": "de:skysportaustria2",
+  "at/skysportaustria3": "de:skysportaustria3",
+  "at/skysportaustria4": "de:skysportaustria4",
+  "at/skysportaustria5": "de:skysportaustria5",
+  "at/skysportaustria6": "de:skysportaustria6",
+  "at/skysportaustria7": "de:skysportaustria7",
+  "at/skysportaustria1": "de:skysportaustria1",
+  "nl/drenthe": "nl:rtvdrenthe",
+  "nl/utrecht": "nl:rtvutrecht",
+  "nl/historychannel": "nl:history",
+  "nl/tvdrenthe": "nl:rtvdrenthe",
+  "nl/natgeochannel": "nl:natgeo",
+  "it/skycinemadue": "it:skycinemadue",
+  "it/equ": "it:equtv",
+  "se/bbcnordicse": "dk:bbcnordicplus",
+  "se/discovery": "se:discoverychannel",
+  "dk/kanalmidtvest": "dk:midtvest",
+  "dk/kanalsyd": "dk:syd",
+  "dk/bbcnordicdk": "dk:bbcnordicplus",
+  "hu/hirtv": "hu:hir",
+  "hu/sorozat": "hu:sorozatplus",
+  "hu/mozi": "hu:moziplus",
+  "hu/fishingandhunting": "hu:fishingandhuntingchannel",
+  "hu/film": "hu:filmplus",
+  "hu/extremesportschannel": "hu:extremesports",
+  "ro/ducktv": "ro:duck",
+  "ro/food": "ro:foodnetwork",
+  "ro/moldovatv": "ro:moldova",
+  "ro/metropolatv": "ro:metropola",
+  "cz/filmboxextra": "sk:filmboxextra",
+  "cz/filmboxfamily": "sk:filmboxfamily",
+  "cz/filmbox": "sk:filmbox",
+  "cz/filmboxpremium": "sk:filmboxpremium",
+  "cz/filmboxstars": "sk:filmboxstars",
+  "cz/nautical": "cz:nauticalchannel",
+  "cz/kanalsport1": "cz:sport1",
+  "cz/kanalsport2": "cz:sport2",
+  "rs/slobodna": "rs:slobodnatelevizija",
+  "rs/filmboxstars": "hr:filmboxstars",
+  "rs/tv1000": "hr:tv1000",
+  "rs/discovery": "rs:discoverychannel",
+  "rs/sumadija": "rs:rtvsumadija",
+  "rs/1000": "hr:tv1000",
+  "rs/sos": "rs:soskanalplus",
+  "rs/novipazar": "rs:rtvnovipazar",
+  "rs/novars": "rs:novatelevision",
+  "rs/duga": "rs:dugaplus",
+  "rs/docubox": "hr:docubox",
+  "rs/crimeandinvestigationnetwork": "rs:crimeandinvestigation",
+  "rs/cinestaractionandthriller": "hr:cinestaractionandthriller",
+  "rs/toxictv": "rs:toxic",
+  "rs/zadruga1": "ba:zadruga1",
+  "rs/zadruga2": "ba:zadruga2",
+  "rs/zadruga3": "ba:zadruga3",
+  "rs/zadruga4": "ba:zadruga4",
+  "ba/bn2": "rs:bn2",
+  "ba/sandzak": "rs:sandzak",
+  "ba/rtvvogosca": "ba:vogosca",
+  "hr/rtlcroatiaworld": "rs:rtlcroatiaworld",
+  "hr/arenaesport": "rs:arenaesport",
+  "hr/viasattruecrime": "rs:viasattruecrime",
+  "hr/babytv": "hr:baby",
+  "hr/crimeandinvestigation": "rs:crimeandinvestigation",
+  "hr/discovery": "hr:discoverychannel",
+  "hr/eentertainment": "rs:eentertainment",
+  "hr/fastandfunbox": "rs:fastandfunbox",
+  "hr/fightbox": "rs:fightbox",
+  "hr/history2": "rs:history2",
+  "hr/jimjam": "rs:jimjam",
+  "hr/cgtn": "rs:cgtn",
+  "hr/pikaboo": "rs:pikaboo",
+  "si/arenapremium1": "rs:arenapremium1",
+  "si/arenasport1": "hr:arenasport1",
+  "si/arenasport2": "hr:arenasport2",
+  "si/arenasport3": "hr:arenasport3",
+  "si/arenasport4": "hr:arenasport4"
  },
  "prefer": [
   "^UK: TNT Sports? Ultimate"
@@ -2546,6 +4104,14 @@
   [
    "^Bulgaria\\b",
    "bg"
+  ],
+  [
+   "^BH\\|",
+   "ba"
+  ],
+  [
+   "^CG\\|",
+   "me"
   ]
  ],
  "guideNames": [
