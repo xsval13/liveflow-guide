@@ -76,13 +76,31 @@ for (const ref of targets) {
   } catch { missing.push(ref); }
 }
 console.log(targets.size,'guide targets,', gaps,'without a complete pair at build time,',generic,'generic schedules');
+// GitHub's raw file host sometimes times out or rate-limits a burst of requests. Only a file that is
+// really gone (404) or not a valid PNG fails the check; one that stays unreachable after several tries
+// is reported as a warning, so a short outage on GitHub's side doesn't fail the run.
+const unreachable=[];
+async function remote(file) {
+  let why='';
+  for (let i=0;i<6;i++) {
+    if (i) await new Promise(r=>setTimeout(r,1500*i*i));
+    try {
+      const r=await fetch(file,{signal:AbortSignal.timeout(25000)});
+      if (r.status===404) throw Object.assign(new Error('404'),{gone:true});
+      if (r.ok) return Buffer.from(await r.arrayBuffer());
+      why='HTTP '+r.status;
+    } catch (e) { if (e.gone) throw e; why=e.message; }
+  }
+  unreachable.push(file+' ('+why+')');
+  return null;
+}
 async function png(file) {
   let buf;
   if (file.startsWith('https:')) {
     assert.match(file,/^https:\/\/raw\.githubusercontent\.com\/tv-logo\/tv-logos\/[\w.-]+\/countries\/[\w.+/-]+\.png$/i);
     if (!process.argv.includes('--images')) return;
-    buf = (await exec('curl',['--fail','--silent','--show-error','--retry','2','--max-time','20',file],
-      {encoding:'buffer',maxBuffer:5242880,timeout:70000})).stdout;
+    buf = await remote(file);
+    if (!buf) return;
   } else {
     assert.match(file,/^[\w.+-]+\.png$/);
     buf = fs.readFileSync(path.join(base,'logos',file));
@@ -97,7 +115,8 @@ async function worker() {
     try { await png(f); } catch { missing.push(f); }
   }
 }
-Promise.all(Array.from({length:6},worker)).then(()=>{
+Promise.all(Array.from({length:4},worker)).then(()=>{
   console.log(logos.size,'logo references. Remote image checks:',process.argv.includes('--images'));
+  if(unreachable.length)console.warn('::warning::'+unreachable.length+' logo images could not be reached right now (not counted as errors): '+unreachable.slice(0,10).join(', '));
   if(missing.length){console.error('Check these references',missing);process.exitCode=1}
 });
