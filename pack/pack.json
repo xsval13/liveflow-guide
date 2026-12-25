@@ -1,8 +1,17 @@
 {
  "v": 1,
- "rev": 202612251145,
+ "rev": 202612251330,
  "events": true,
  "logos": [
+  {
+   "n": "^(?:[A-Z]{2}:\\s*)?V\\s*SPORT\\s*\\+\\s*(?:UHD|4K)",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/nordic/norway/v-sport-ultrahd-no.png"
+  },
+  {
+   "g": "^(?:Strong 8K · )?4K\\|",
+   "n": "^V\\s*SPORT\\s*\\+\\s*$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/nordic/norway/v-sport-ultrahd-no.png"
+  },
   {
    "n": "ELEVEN.*(?:UHD|4K|3840)",
    "logo": "brand-eleven-sports-1-4k-uhd.png"
