@@ -64,11 +64,17 @@ var lfPack = { v: 0, rules: [], guide: {}, guideNames: [], prefer: [], lands: []
   setInterval(refresh, 6 * 3600000);
 
   function plain(s) { return String(s || '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'"); }
+  // Rules split by mode once per pack, so a lookup only walks the rules of its own mode.
+  var byModeOf = null, byMode = {};
   window.packLogo = function (name, group, mode) {
     name = plain(name).trim(); group = plain(group).trim();
-    for (var i = 0; i < lfPack.rules.length; i++) {
-      var r = lfPack.rules[i];
-      if (r.mode !== mode) continue;
+    if (byModeOf !== lfPack.rules) {
+      byModeOf = lfPack.rules; byMode = {};
+      for (var j = 0; j < byModeOf.length; j++) (byMode[byModeOf[j].mode] = byMode[byModeOf[j].mode] || []).push(byModeOf[j]);
+    }
+    var rules = byMode[mode] || [];
+    for (var i = 0; i < rules.length; i++) {
+      var r = rules[i];
       if (r.g && !r.g.test(group)) continue;
       if (r.n && !r.n.test(name)) continue;
       if (r.skip && r.skip.test(name)) continue;

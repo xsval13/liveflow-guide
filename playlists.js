@@ -173,7 +173,14 @@ var lfPl = (function () {
   }
 
   /* Which playlist a group belongs to: "" first provider, "p2"…, "*" mixed (Manager groups). */
+  var plOfGroup = {}, plOfSig = "";
   function groupPl(g) {
+    var sig = streamIds.length + "|" + (typeof names !== "undefined" ? names.length : 0);
+    if (sig !== plOfSig) { plOfSig = sig; plOfGroup = {}; }
+    if (g in plOfGroup) return plOfGroup[g];
+    return (plOfGroup[g] = groupPl0(g));
+  }
+  function groupPl0(g) {
     var ids = (typeof indexGroups !== "undefined" && indexGroups[g]) || [];
     if (!ids.length) return null;
     var p = pid(streamIds[ids[0]]);
@@ -181,8 +188,13 @@ var lfPl = (function () {
       if (pid(streamIds[ids[i]]) !== p) return "*";
     return p;
   }
+  var countsSig = "", countsVal = {};
   function counts() {
+    var sig = streamIds.length + "|" + streamIds[0] + "|" + streamIds[streamIds.length - 1];
+    if (sig === countsSig) return countsVal;
     var c = {};
+    countsSig = sig;
+    countsVal = c;
     for (var i = 0; i < streamIds.length; i++) {
       var p = pid(streamIds[i]);
       c[p] = (c[p] || 0) + 1;
@@ -268,6 +280,8 @@ var lfPl = (function () {
         shown = 0;
       if (cats)
         Array.prototype.forEach.call(cats.querySelectorAll("button"), function (b) {
+          if (b.lfPl === sel) { if (b.style.display !== "none") shown++; return; }
+          b.lfPl = sel;
           var m = /selectGroup\((\d+)\)/.exec(b.getAttribute("onclick") || "");
           if (!m) return;
           var p = groupPl(+m[1]),
@@ -287,8 +301,10 @@ var lfPl = (function () {
       }
       var list2 = $("list"),
         gp = typeof group !== "undefined" ? (group > 2 ? groupPl(group) : "*") : "*";
+      var plNames = {};
+      ls.forEach(function (x) { plNames[x.id] = x.name; });
       if (list2 && gp === "*")
-        Array.prototype.forEach.call(list2.querySelectorAll("button"), function (b) {
+        Array.prototype.forEach.call(list2.querySelectorAll("button:not([data-pl])"), function (b) {
           if (b.getAttribute("data-pl")) return;
           var m = /tune\((\d+)\)/.exec(b.getAttribute("onclick") || "");
           if (!m) return;
@@ -297,20 +313,24 @@ var lfPl = (function () {
           if (name)
             name.insertAdjacentHTML(
               "beforeend",
-              ' <em class="plTag">' + esc(nameOf(pid(streamIds[+m[1]]))) + "</em>"
+              ' <em class="plTag">' + esc(plNames[pid(streamIds[+m[1]])] || nameOf(pid(streamIds[+m[1]]))) + "</em>"
             );
         });
     } finally {
       busy = false;
     }
   }
+  var due = false;
+  function soon() {
+    if (due) return;
+    due = true;
+    Promise.resolve().then(function () { due = false; decorate(); });
+  }
   function watchLists() {
     ["cats", "list", "nav"].forEach(function (k) {
       var el = $(k);
       if (el && window.MutationObserver)
-        new MutationObserver(function () {
-          decorate();
-        }).observe(el, { childList: true });
+        new MutationObserver(soon).observe(el, { childList: true });
     });
     decorate();
   }

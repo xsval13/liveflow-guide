@@ -19,7 +19,32 @@ var LOGO_REAL = {};
     if (!DECOR.test(s)) return s.trim();
     return s.replace(DECOR_PLUS, ' ').replace(DECOR, ' ').replace(/\s+[&\/](?=\s*(?:\(|$))/g, ' ').replace(/\s{2,}/g, ' ').trim();
   }
+  // Lookups repeat for the same channels on every scroll, group change and search keystroke, and each
+  // one runs through about a thousand pack rules, so answers are kept until the pack or the logo
+  // setting changes.
+  var memo = Object.create(null), memoN = 0, memoRev = null;
+  function memoKey() {
+    var r = (typeof lfPack !== 'undefined' && lfPack ? lfPack.rev : '') + '|' + (typeof externalLogos !== 'undefined' && externalLogos ? 1 : 0);
+    if (r !== memoRev || memoN > 60000) { memo = Object.create(null); memoN = 0; memoRev = r; }
+  }
+  function cached(id, fn) {
+    return function (name, group, mode) {
+      memoKey();
+      var k = id + '\u0001' + name + '\u0001' + group + '\u0001' + (mode || ''), v = memo[k];
+      if (v !== undefined) return v;
+      v = fn.apply(this, arguments);
+      if (typeof v === 'string') { memo[k] = v; memoN++; }
+      return v;
+    };
+  }
   window.lfCanon = function (name, group) {
+    memoKey();
+    var k = 'c\u0001' + name + '\u0001' + group, v = memo[k];
+    if (v !== undefined) return v;
+    memoN++;
+    return (memo[k] = canon(name, group));
+  };
+  function canon(name, group) {
     var raw = String(name || ''), c = clean(raw);
     if (!group || typeof logoGroupLand !== 'function') return c;
     if (/^[^a-z0-9]/i.test(c)) return c;
@@ -30,10 +55,10 @@ var LOGO_REAL = {};
     if (tag) c = c.slice(tag[0].length);
     else if (!/^[a-z0-9]{2,5}\s*\|/i.test(String(group).trim())) return clean(raw);
     return gl.toUpperCase() + ': ' + c;
-  };
+  }
   function wrap2(fn) { return function (name, group) { var a = Array.prototype.slice.call(arguments); a[0] = lfCanon(name, group); return fn.apply(this, a); }; }
-  if (typeof brandLogo === 'function') brandLogo = wrap2(brandLogo);
-  if (typeof packLogo === 'function') { window.packLogo = wrap2(packLogo); }
+  if (typeof brandLogo === 'function') brandLogo = cached('b', wrap2(brandLogo));
+  if (typeof packLogo === 'function') { window.packLogo = cached('p', wrap2(packLogo)); }
   // "guideLands": [group pattern, name pattern, land] give a country, for the guide only, to channels
   // in mixed groups without one ("4K| UHD": "4K: ESPN" → "US: ESPN"), so the guide and its pack
   // corrections can find them. Logos keep the name as it is.
@@ -64,7 +89,17 @@ var LOGO_REAL = {};
         if (!gl || gl === 'int') { var l = guideLand(c, String(group || '')); if (l) c = l.toUpperCase() + ': ' + c; }
       }
       a[0] = c;
-      return gl0.apply(this, a);
+      if (a.length > 2) return gl0.apply(this, a);
+      // The same channel's guide is asked for again on every redraw; keep the found answer.
+      memoKey();
+      var k = 'g\u0001' + c + '\u0001' + group, v = memo[k];
+      if (v) return v;
+      v = gl0.apply(this, a);
+      if (v && typeof v.then === 'function') {
+        memo[k] = v; memoN++;
+        v.then(function (r) { if (!r && memo[k] === v) delete memo[k]; }, function () { if (memo[k] === v) delete memo[k]; });
+      }
+      return v;
     };
   }
   // Logos that only see a name (station files, tv-logos, the directory) get the same shape:
