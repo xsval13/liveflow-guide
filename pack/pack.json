@@ -1,6 +1,6 @@
 {
  "v": 1,
- "rev": 202612251100,
+ "rev": 202612251110,
  "events": true,
  "logos": [
   {
@@ -11,6 +11,20 @@
    "g": "^UK\\|\\s*(?:SPORT|NOW TV SPORT)\\b",
    "n": "^(?:UK|NOW):\\s*SKY\\s*SPORTS?\\s*[12](?:\\s*(?:UHD|4K|[ᵁᴴᴰ³⁸⁴⁰ᴾ]+))*\\s*$",
    "logo": "brand-sky-sports-uhd-uk.png"
+  },
+  {
+   "n": "^(?:UK|VIP):\\s*TNT\\s*SPORTS?\\s*(?:ULTIMATE|UHD|4K)\\b",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/tnt-sports-ultimate-uk.png"
+  },
+  {
+   "g": "^UK\\|\\s*NOW TV SPORT",
+   "n": "^(?:UK|NOW):\\s*TNT\\s*SPORTS?(?:\\s*[ᵁᴴᴰ³⁸⁴⁰ᴾ]+)*\\s*$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/tnt-sports-ultimate-uk.png"
+  },
+  {
+   "g": "^4K\\|",
+   "n": "^(?:4K:\\s*)?TNT\\s*SPORTS?(?:\\s*[ᵁᴴᴰ³⁸⁴⁰ᴾ]+)*\\s*(?:\\(EVENT\\))?\\s*$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/tnt-sports-ultimate-uk.png"
   },
   {
    "n": "^PL:\\s*(?:\\[[A-Z]{2}\\]\\s*)?Eleven\\s*Sports?\\s*(?:1\\s*)?(?:4K|UHD)(?:\\s+(?:HD|FHD|SD|UHD|4K|HDR|HEVC|P50|P60|50FPS|60FPS))*\\s*$",
@@ -3611,7 +3625,6 @@
   "ba/tk": "ba:rtvtk",
   "rs/rtrsplus": "ba:rtrsplus",
   "hr/historychannel": "hr:history",
-  "hr/sb": "hr:sbtv",
   "hr/star": "hr:starchannel",
   "hr/travelchannel": "rs:travelchannel",
   "hr/1000": "hr:tv1000",
@@ -3668,7 +3681,6 @@
   "pt/cineemotion": "pt:tvcineemotion",
   "pt/cinetop": "pt:tvcinetop",
   "tr/kanal24": "tr:24",
-  "bg/disney": "bg:disneychannel",
   "bg/hgtv": "bg:hg",
   "bg/historychannel": "bg:history",
   "bg/natgeo": "bg:natgeochannel",
@@ -3880,10 +3892,8 @@
   "hr/hrt4": "hr:htv4",
   "hr/cinestar": "hr:cinestartv1",
   "hr/cinestaraction": "hr:cinestaractionandthriller",
-  "hr/dalmacija": "hr:televizijadalmacija",
   "hr/osjecka": "hr:osjeeka",
   "hr/vinkovacka": "hr:plavavinkovacka",
-  "hr/zdrava": "hr:zdrava7",
   "hr/hboadria": "hr:hbo",
   "hr/axnadria": "hr:axn",
   "hr/mtvadria": "hr:mtv",
@@ -4015,7 +4025,6 @@
   "uk/greatchannel": "uk:great",
   "de/automotorsportchannel": "de:automotorsport",
   "at/orfsportplus": "at:orfsport",
-  "at/tagesschau24": "de:tagesschau24",
   "at/sportdigitalfussball": "de:sportdigitalfussball",
   "at/skysportaustria2": "de:skysportaustria2",
   "at/skysportaustria3": "de:skysportaustria3",
