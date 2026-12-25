@@ -190,6 +190,26 @@ var lfPl = (function () {
     return c;
   }
 
+  /* "All Playlist Channels": every channel of one playlist, as a group of that playlist. */
+  var ALL = "All Playlist Channels", allIdx = [], allSig = "";
+  function ensureAll() {
+    if (typeof names === "undefined" || typeof indexGroups === "undefined" || typeof streamIds === "undefined") return false;
+    if (allSig === streamIds.length + "|" + names.length && allIdx.every(function (g) { return names[g] === ALL; })) return false;
+    allIdx = [];
+    var by = {};
+    for (var i = 0; i < streamIds.length; i++) {
+      var p = pid(streamIds[i]);
+      (by[p] || (by[p] = [])).push(i);
+    }
+    list().forEach(function (x) {
+      if (!by[x.id] || !by[x.id].length) return;
+      var g = names.push(ALL) - 1;
+      indexGroups[g] = by[x.id];
+      allIdx.push(g);
+    });
+    allSig = streamIds.length + "|" + names.length;
+    return true;
+  }
   var busy = false;
   function decorate() {
     if (busy) return;
@@ -216,6 +236,7 @@ var lfPl = (function () {
         return;
       }
       document.body.classList.add("multiPl");
+      if (ensureAll() && typeof render === "function") return void setTimeout(render, 0);
       var ls = list(),
         c = counts();
       if (
@@ -253,6 +274,11 @@ var lfPl = (function () {
             hide = p !== null && p !== "*" && p !== sel;
           b.style.display = hide ? "none" : "";
           if (!hide) shown++;
+        });
+      if (cats)
+        allIdx.forEach(function (g) {
+          var b = cats.querySelector('[onclick="selectGroup(' + g + ')"]');
+          if (b && b.style.display !== "none" && b !== cats.firstElementChild) cats.insertBefore(b, cats.firstChild);
         });
       if (cats) {
         var none = cats.querySelector(".plNone");

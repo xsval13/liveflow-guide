@@ -16,6 +16,7 @@ var LOGO_REAL = {};
   window.lfCanon = function (name, group) {
     var raw = String(name || ''), c = clean(raw);
     if (!group || typeof logoGroupLand !== 'function') return c;
+    if (/^[^a-z0-9]/i.test(c)) return c;
     var p = /^\s*([a-z]{2,3})\s*:\s*/i.exec(c);
     if (p && (logoLand(p[1]) || (typeof LOGO_NOLAND !== 'undefined' && LOGO_NOLAND[p[1].toLowerCase()]))) return c;
     var gl = logoGroupLand(group), tag = /^\s*[a-z0-9&+.]{1,6}\s*[:|]\s*/i.exec(c);
@@ -30,14 +31,61 @@ var LOGO_REAL = {};
   if (typeof guideLookup === 'function') guideLookup = wrap2(guideLookup);
   // Logos that only see a name (station files, tv-logos, the directory) get the same shape:
   // the channel's provider hint carries the lookup name, the list still shows the original.
+  // Playlists whose own channel icons are poor (squashed, stretched) can be listed in the pack as
+  // "providerLast": group patterns. For those channels LiveFlow's own reliable logos come first
+  // and the provider's icon is only the fallback.
+  var plRev = null, plRe = [];
+  function providerLast(group) {
+    if (typeof lfPack === 'undefined') return false;
+    if (lfPack.rev !== plRev) {
+      plRev = lfPack.rev; plRe = [];
+      try {
+        var raw = JSON.parse(localStorage.getItem('lfPack1') || 'null');
+        if (raw && String(raw.rev) === String(lfPack.rev) && Array.isArray(raw.providerLast))
+          raw.providerLast.slice(0, 20).forEach(function (x) { if (typeof x === 'string' && x.length <= 300) try { plRe.push(new RegExp(x, 'i')); } catch (e) {} });
+      } catch (e) {}
+    }
+    for (var i = 0; i < plRe.length; i++) if (plRe[i].test(group)) return true;
+    return false;
+  }
+  // Directory match only when it is exact: the channel's own key, in the channel's own country.
+  function trustedFind(db, name, group) {
+    if (!db) return '';
+    var b = logoKeys(name), u = b.land || logoGroupLand(group), k = b.keys[0];
+    if (!k || k.charAt(0) === '~' || k.charAt(0) === '^') return '';
+    var s = db[k]; if (!s) return '';
+    s = s.split('|');
+    for (var n = 0; n < s.length; n++) {
+      var d = s[n].slice(0, s[n].indexOf(' ')), h = s[n].slice(s[n].indexOf(' ') + 1);
+      if (!u || d === u) return logoUrl(h);
+    }
+    return '';
+  }
   if (typeof attachArt === 'function') {
     var art0 = attachArt;
     attachArt = function (e, t) {
+      var self = this, args = arguments, ch, n, nm, g;
       try {
-        var o = streamIds[t], h = logoHints[o], ch = channels[t];
+        var o = streamIds[t], h = logoHints[o]; ch = channels[t];
         if (h && ch && !h.lfRaw) { h.lfRaw = h.name || ''; h.name = lfCanon(h.lfRaw || ch[0], ch[2]); }
-      } catch (x) {}
-      return art0.apply(this, arguments);
+        g = ch && ch[2];
+        if (!(art[t] && ch && externalLogos && providerLast(g)) || userArt()[o] || pinnedLogo(o)) return art0.apply(self, args);
+        n = h || { name: textName(t) }; nm = n.name || textName(t);
+        if (packFile(nm) || packFile(textName(t))) return art0.apply(self, args);
+        var b = brandLogo(nm, g), fill = b && typeof packLogo === 'function' && packLogo(nm, g, 'fill') === b && packLogo(nm, g, 'force') !== b;
+        if (b && !fill) return art0.apply(self, args);
+      } catch (x) { return art0.apply(self, args); }
+      var go = function (url) {
+        url = url || b;
+        if (!url) return art0.apply(self, args);
+        var b0 = brandLogo; brandLogo = function () { return url; };
+        try { return art0.apply(self, args); } finally { brandLogo = b0; }
+      };
+      var mine = '';
+      try { var al = alternativeFile(n); mine = al ? 'station-' + al : (networkFile(n) || ''); } catch (x) {}
+      if (mine) return go(mine);
+      if (typeof nameIndex !== 'function') return go('');
+      nameIndex().then(function (db) { go(trustedFind(db, nm, g)); }, function () { go(''); });
     };
   }
 })();
