@@ -1,8 +1,16 @@
 {
  "v": 1,
- "rev": 202612251260,
+ "rev": 202612251300,
  "events": true,
  "logos": [
+  {
+   "n": "^(?:(?:4K|PL|US):\\s*)?ELEVEN(?:\\s+SPORTS?)?(?:\\s+(?:PL|ᴾᴸ))?(?:\\s+(?:UHD|ᵁᴴᴰ|HD|ᴴᴰ|3840P|³⁸⁴⁰ᴾ|4K))*\\s*$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/international/eleven-sports-int.png"
+  },
+  {
+   "n": "TNT\\s*(?:SPORTS?\\s*)?ULTIMATE",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/tnt-sports-ultimate-uk.png"
+  },
   {
    "n": "^UK:\\s*Sky\\s*Sports?\\s*[12]\\s+(?:UHD|4K)\\b",
    "logo": "brand-sky-sports-uhd-uk.png"
