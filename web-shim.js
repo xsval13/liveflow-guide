@@ -243,6 +243,9 @@ const LF=(()=>{
  function brightness(){
   const s=$('lfBrightness');
   document.documentElement.style.setProperty('--lfLight',s.value+'%');
+  // At 100 % no filter at all: a CSS filter takes the video off the browser's normal video path,
+  // which can show the picture with lighter, washed-out tones.
+  document.documentElement.classList.toggle('lfAdj',+s.value!==100);
   paint(s,'lightNum')
  }
  function volume(){
