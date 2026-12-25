@@ -1,6 +1,6 @@
 {
  "v": 1,
- "rev": 202612251140,
+ "rev": 202612251250,
  "events": true,
  "logos": [
   {
@@ -25,6 +25,250 @@
    "g": "^4K\\|",
    "n": "^(?:4K:\\s*)?TNT\\s*SPORTS?(?:\\s*[ᵁᴴᴰ³⁸⁴⁰ᴾ]+)*\\s*(?:\\(EVENT\\))?\\s*$",
    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/tnt-sports-ultimate-uk.png"
+  },
+  {
+   "n": "^US:\\s*TSN\\s*SPORTS?\\s*5\\b",
+   "logo": "station-tsn-5-ca.png"
+  },
+  {
+   "n": "^US:\\s*TSN\\s*SPORTS?\\s*4\\b",
+   "logo": "station-tsn-4-ca.png"
+  },
+  {
+   "n": "^US:\\s*TSN\\s*SPORTS?\\s*3\\b",
+   "logo": "station-tsn-3-ca.png"
+  },
+  {
+   "n": "^US:\\s*TSN\\s*SPORTS?\\s*2\\b",
+   "logo": "station-tsn-2-ca.png"
+  },
+  {
+   "n": "^US:\\s*TUDN\\b",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/tudn-us.png"
+  },
+  {
+   "n": "^US:\\s*TENNIS\\s*CHANNEL",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/tennis-channel-us.png"
+  },
+  {
+   "n": "^US:\\s*NESN\\s*(?:\\+|PLUS)",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/nesn-plus-us.png"
+  },
+  {
+   "n": "^US:\\s*NESN\\b(?!\\s*(?:\\+|PLUS))",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/nesn-us.png"
+  },
+  {
+   "n": "^US:\\s*SPACE\\s*CITY",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/space-city-home-network-us.png"
+  },
+  {
+   "n": "^US:\\s*(?:SPECTRUM\\s*)?SPORTSNET\\s*LA\\b",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/spectrum-sportsnet-la-us.png"
+  },
+  {
+   "n": "^US:\\s*STADIUM\\b",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/stadium-us.png"
+  },
+  {
+   "n": "^US:\\s*FUBO\\s*SPORTS",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/fubo-sports-network-us.png"
+  },
+  {
+   "n": "^US:\\s*ALTITUDE",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/altitude-sports-us.png"
+  },
+  {
+   "n": "^US:\\s*PAC[\\s-]*12",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/pac-12-network-us.png"
+  },
+  {
+   "n": "^US:\\s*TELEMUNDO\\s*DEPORTES",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/telemundo-deportes-us.png"
+  },
+  {
+   "n": "^US:\\s*WILLOW\\s*CRICKET\\s*(?:EXTRA|XTRA)",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/willow-xtra-us.png"
+  },
+  {
+   "n": "^(?:US|CA):\\s*WILLOW\\s*CRICKET(?!\\s*(?:EXTRA|XTRA))",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/willow-us.png"
+  },
+  {
+   "n": "^US:\\s*(?:\\(GT\\)\\s*)?YES\\s*NETWORK",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/yes-network-us.png"
+  },
+  {
+   "n": "^US:\\s*FOX\\s*SPORTS\\s*YES\\b",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/yes-network-us.png"
+  },
+  {
+   "n": "^CA:\\s*(?:THE\\s*)?FIGHT\\s*NETWORK",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/canada/fight-network-ca.png"
+  },
+  {
+   "n": "^CA:\\s*SPORTSN\\s*ET\\s*WORLD|^CA:\\s*SPORTSNET\\s*WORLD",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/canada/sportsnet-world-ca.png"
+  },
+  {
+   "n": "^ES:\\s*DAZNT?\\s*F1",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/dazn-f1-es.png"
+  },
+  {
+   "n": "^ES:\\s*LALIGA\\s*TV\\s*1?\\s*HYPERMOTION\\s*$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/laliga-tv-hypermotion-es.png"
+  },
+  {
+   "n": "^CZ:\\s*CT\\s*1\\s*(?:JZC|SVC|JM|SM)\\b",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/czech-republic/ct1-cz.png"
+  },
+  {
+   "n": "^CZ:\\s*PRIMA\\s*PLUS",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/czech-republic/prima-plus-cz.png"
+  },
+  {
+   "n": "^BG:\\s*DIEMA\\s*SPORT\\s*1?\\s*$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/bulgaria/diema-sport-hd-bg.png"
+  },
+  {
+   "n": "^BG:\\s*DIEMA\\s*SPORT\\s*2",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/bulgaria/diema-sport2-hd-bg.png"
+  },
+  {
+   "n": "^BG:\\s*DIEMA\\s*SPORT\\s*3",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/bulgaria/diema-sport3-hd-bg.png"
+  },
+  {
+   "n": "^ES:\\s*(?:M\\+\\s*|MOVISTAR\\s*)GOLF\\s*2",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/golf-2-por-movistar-plus-es.png"
+  },
+  {
+   "n": "^ES:\\s*(?:M\\+\\s*|MOVISTAR\\s*)GOLF\\s*$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/golf-por-movistar-plus-es.png"
+  },
+  {
+   "n": "^ES:\\s*M\\+\\s*DEPORTES\\s*1?\\s*$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/deportes-por-movistar-plus-es.png"
+  },
+  {
+   "n": "^ES:\\s*M\\.?\\s*LALIGA\\s*DE\\s*CAMPEONES\\s*1?\\s*$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/liga-de-campeones-por-movistar-plus-es.png"
+  },
+  {
+   "n": "^ES:\\s*LALIGA\\s*TV\\s*2\\s*HYPERMOTION",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/laliga-tv-hypermotion-2-es.png"
+  },
+  {
+   "n": "^ES:\\s*LALIGA\\s*TV\\s*3\\s*HYPERMOTION",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/laliga-tv-hypermotion-3-es.png"
+  },
+  {
+   "n": "^ES:\\s*LALIGA\\s*TV\\s*4\\s*HYPERMOTION",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/laliga-tv-hypermotion-4-es.png"
+  },
+  {
+   "n": "^ES:\\s*LALIGA\\s*TV\\s*5\\s*HYPERMOTION",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/laliga-tv-hypermotion-5-es.png"
+  },
+  {
+   "n": "^ES:\\s*M\\+\\s*DEPORTES\\s*2\\b",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/deportes-2-por-movistar-plus-es.png"
+  },
+  {
+   "n": "^ES:\\s*M\\+\\s*DEPORTES\\s*3\\b",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/deportes-3-por-movistar-plus-es.png"
+  },
+  {
+   "n": "^ES:\\s*M\\+\\s*DEPORTES\\s*4\\b",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/deportes-4-por-movistar-plus-es.png"
+  },
+  {
+   "n": "^ES:\\s*M\\+\\s*DEPORTES\\s*5\\b",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/deportes-5-por-movistar-plus-es.png"
+  },
+  {
+   "n": "^ES:\\s*M\\+\\s*DEPORTES\\s*6\\b",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/deportes-6-por-movistar-plus-es.png"
+  },
+  {
+   "n": "^ES:\\s*M\\+\\s*DEPORTES\\s*7\\b",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/deportes-7-por-movistar-plus-es.png"
+  },
+  {
+   "n": "^ES:\\s*M\\+\\s*DEPORTES\\s*8\\b",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/deportes-8-por-movistar-plus-es.png"
+  },
+  {
+   "n": "^ES:\\s*M\\.?\\s*LALIGA\\s*DE\\s*CAMPEONES\\s*3\\b",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/liga-de-campeones-3-por-movistar-plus-es.png"
+  },
+  {
+   "n": "^ES:\\s*M\\.?\\s*LALIGA\\s*DE\\s*CAMPEONES\\s*4\\b",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/liga-de-campeones-4-por-movistar-plus-es.png"
+  },
+  {
+   "n": "^ES:\\s*M\\.?\\s*LALIGA\\s*DE\\s*CAMPEONES\\s*5\\b",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/liga-de-campeones-5-por-movistar-plus-es.png"
+  },
+  {
+   "n": "^ES:\\s*M\\.?\\s*LALIGA\\s*DE\\s*CAMPEONES\\s*6\\b",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/liga-de-campeones-6-por-movistar-plus-es.png"
+  },
+  {
+   "n": "^ES:\\s*M\\.?\\s*LALIGA\\s*DE\\s*CAMPEONES\\s*7\\b",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/liga-de-campeones-7-por-movistar-plus-es.png"
+  },
+  {
+   "n": "^ES:\\s*M\\.?\\s*LALIGA\\s*DE\\s*CAMPEONES\\s*8\\b",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/liga-de-campeones-8-por-movistar-plus-es.png"
+  },
+  {
+   "n": "^ES:\\s*M\\.?\\s*LALIGA\\s*DE\\s*CAMPEONES\\s*9\\b",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/liga-de-campeones-9-por-movistar-plus-es.png"
+  },
+  {
+   "n": "^ES:\\s*M\\.?\\s*LALIGA\\s*DE\\s*CAMPEONES\\s*10\\b",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/liga-de-campeones-10-por-movistar-plus-es.png"
+  },
+  {
+   "n": "^ES:\\s*M\\.?\\s*LALIGA\\s*DE\\s*CAMPEONES\\s*11\\b",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/liga-de-campeones-11-por-movistar-plus-es.png"
+  },
+  {
+   "n": "^ES:\\s*M\\.?\\s*LALIGA\\s*DE\\s*CAMPEONES\\s*12\\b",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/liga-de-campeones-12-por-movistar-plus-es.png"
+  },
+  {
+   "n": "^ES:\\s*M\\.?\\s*LALIGA\\s*DE\\s*CAMPEONES\\s*13\\b",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/liga-de-campeones-13-por-movistar-plus-es.png"
+  },
+  {
+   "n": "^ES:\\s*M\\.?\\s*LALIGA\\s*DE\\s*CAMPEONES\\s*14\\b",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/liga-de-campeones-14-por-movistar-plus-es.png"
+  },
+  {
+   "n": "^ES:\\s*M\\.?\\s*LALIGA\\s*DE\\s*CAMPEONES\\s*15\\b",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/liga-de-campeones-15-por-movistar-plus-es.png"
+  },
+  {
+   "n": "^ES:\\s*M\\.?\\s*LALIGA\\s*DE\\s*CAMPEONES\\s*16\\b",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/liga-de-campeones-16-por-movistar-plus-es.png"
+  },
+  {
+   "n": "^ES:\\s*M\\.?\\s*LALIGA\\s*DE\\s*CAMPEONES\\s*17\\b",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/liga-de-campeones-17-por-movistar-plus-es.png"
+  },
+  {
+   "g": "^CA\\|\\s*TSN\\+",
+   "logo": "brand-tsn-plus.png"
+  },
+  {
+   "g": "^CA\\|\\s*SPORTSNET\\+",
+   "logo": "brand-sportsnet-plus.png"
+  },
+  {
+   "g": "^CA\\|\\s*SPORTSNET PPV",
+   "logo": "station-sportsnet-ca.png"
   },
   {
    "n": "^NZ:\\s*Sky\\s*Sports?\\s*1(?!\\d)",
@@ -4338,7 +4582,59 @@
   "hr/jimjam": "rs:jimjam",
   "hr/cgtn": "rs:cgtn",
   "hr/pikaboo": "rs:pikaboo",
-  "si/arenapremium1": "rs:arenapremium1"
+  "si/arenapremium1": "rs:arenapremium1",
+  "us/foxsportsdetroit": "us:fanduelsportsnetworkdetroit",
+  "us/foxsportsflorida": "us:fanduelsportsnetworkflorida",
+  "us/foxsportsmidwest": "us:fanduelsportsnetworkmidweststlouis",
+  "us/foxsportssoutheast": "us:fanduelsportsnetworksoutheast",
+  "us/foxsportssouthwest": "us:fanduelsportsnetworksouthwest",
+  "us/foxsportswisconsin": "us:fanduelsportsnetworkwisconsin",
+  "us/foxsportsoklahoma": "us:fanduelsportsnetworkoklahoma",
+  "us/foxsportssandiego": "us:fanduelsportsnetworksandiego",
+  "us/foxsportsprimeticket": "us:fanduelsportsnetworksocal",
+  "us/foxsportstennessee": "us:fanduelsportstennessee",
+  "us/foxsportscarolinas": "us:fanduelsportsnetworksouthcarolinas",
+  "us/nbcsportsphiladelfia": "us:nbcsportsphiladelphia",
+  "us/massn": "us:masnmidatlanticsportsnetwork",
+  "us/massn2": "us:masn2midatlanticsportsnetwork2",
+  "us/sportsnetnewyork": "us:snysportsnetnewyork",
+  "us/spacecity": "us:spacecityhomenetwork",
+  "us/rootsports": "us:rootsportsnorthwest",
+  "us/tsnsport2": "ca:tsn2",
+  "us/tsnsport3": "ca:tsn3",
+  "us/tsnsport4": "ca:tsn4",
+  "us/tsnsport5": "ca:tsn5",
+  "uk/tntsport4": "uk:tntsports4",
+  "cz/ct1jzc": "cz:ct1",
+  "cz/ct1svc": "cz:ct1",
+  "cz/ct1pha": "cz:ct1",
+  "cz/eurosport": "cz:eurosport1",
+  "ca/sportsman": "ca:sportsmanchannel",
+  "uk/skysportckreckt": "uk:skysportscricket",
+  "uk/skysportprimelige": "uk:skysportspremierleague",
+  "nl/espnziggo": "nl:espn",
+  "nl/espn1ziggo": "nl:espn",
+  "nl/espn2ziggo": "nl:espn2",
+  "nl/espn3ziggo": "nl:espn3",
+  "nl/espn4ziggo": "nl:espn4",
+  "it/skysportnbabasket": "it:skysportnba",
+  "es/laligatv2hypermotion": "es:laligahypermotion2",
+  "es/laligatv3hypermotion": "es:laligahypermotion3",
+  "es/dazntf1": "es:daznf1",
+  "es/mlaliga": "es:mpluslaliga",
+  "es/mlaligadecampeones1": "es:movistarligadecampeones",
+  "es/mlaligadecampeones2": "es:movistarligadecampeones2",
+  "es/mlaligadecampeones3": "es:movistarligadecampeones3",
+  "es/mlaligadecampeones4": "es:movistarligadecampeones4",
+  "nz/skyespn1": "nz:espn",
+  "nz/skyespn2": "nz:espn2",
+  "sg/hubbeinsports1": "sg:beinsports",
+  "sg/hubbeinsports2": "sg:beinsports2",
+  "sg/hubbeinsports3": "sg:beinsports3",
+  "pl/elevensport1": "pl:elevensports1",
+  "pl/elevensport2": "pl:elevensports2",
+  "pl/elevensport3": "pl:elevensports3",
+  "pl/elevensport4": "pl:elevensports4"
  },
  "prefer": [
   "^UK: TNT Sports? Ultimate"
