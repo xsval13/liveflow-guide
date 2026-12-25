@@ -1,6 +1,6 @@
 {
  "v": 1,
- "rev": 202612251430,
+ "rev": 202612251445,
  "events": true,
  "logos": [
   {
@@ -5165,9 +5165,131 @@
    "au",
    "^(?:channel\\s*)?9\\s*rush\\s+(?:nsw|sydney|newcastle|lismore|act)$",
    "au:9rushsydney"
+  ],
+  [
+   "dk",
+   "^v sport$",
+   "dk:vsportultra"
+  ],
+  [
+   "pl",
+   "^eleven(?: sports?)?(?: pl)?$",
+   "pl:elevensports1"
+  ],
+  [
+   "uk",
+   "^tnt(?: sports?)?(?: ultimate)?(?: event| live event)?\\+?$",
+   "uk:tntsportsultimate"
+  ],
+  [
+   "uk",
+   "^sky sports? main events?$",
+   "uk:skysportsmainevent"
+  ],
+  [
+   "es",
+   "^cocina$",
+   "es:canalcocina"
+  ],
+  [
+   "es",
+   "^(?:canal )?decasa$",
+   "es:decasa"
+  ],
+  [
+   "nl",
+   "^ziggo sport$",
+   "nl:ziggosport1"
+  ],
+  [
+   "il",
+   "^yes sport 5$",
+   "il:5sport"
+  ],
+  [
+   "uk",
+   "^sky sports? (?:live )?event$",
+   ""
+  ],
+  [
+   "uk",
+   "^sky sports? darts$",
+   ""
   ]
  ],
  "providerLast": [
   "^"
+ ],
+ "guideLands": [
+  [
+   "^4K\\|",
+   "^V\\s*SPORT\\b",
+   "dk"
+  ],
+  [
+   "^4K\\|",
+   "^ELEVEN\\b",
+   "pl"
+  ],
+  [
+   "^4K\\|",
+   "^YES\\s*SPORT",
+   "il"
+  ],
+  [
+   "^4K\\|",
+   "^TNT\\b",
+   "uk"
+  ],
+  [
+   "^4K\\|",
+   "^SKY\\s*SPORTS?\\b",
+   "uk"
+  ],
+  [
+   "^4K\\|",
+   "^LA\\s*1\\b",
+   "es"
+  ],
+  [
+   "^4K\\|",
+   "^(?:CANAL\\s*)?DECASA\\b",
+   "es"
+  ],
+  [
+   "^4K\\|",
+   "^ODISEA\\b",
+   "es"
+  ],
+  [
+   "^4K\\|",
+   "^COCINA\\b",
+   "es"
+  ],
+  [
+   "^4K\\|",
+   "^MUSEUM\\b",
+   "fr"
+  ],
+  [
+   "^4K\\|",
+   "^TF1\\b",
+   "fr"
+  ],
+  [
+   "^4K\\|",
+   "^ZIGGO\\b",
+   "nl"
+  ],
+  [
+   "^4K\\|",
+   "^ESPN\\b",
+   "us"
+  ],
+  [
+   "^4K\\|",
+   "^QVC\\b",
+   "de"
+  ]
  ]
 }
