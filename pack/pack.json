@@ -1,8 +1,147 @@
 {
  "v": 1,
- "rev": 202612251330,
+ "rev": 202612251345,
  "events": true,
  "logos": [
+  {
+   "n": "^(?:[A-Z]{2}:\\s*)?HUB\\s*SPORTS?\\s*1(?!\\d)",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/singapore/hub-sports-1-sg.png"
+  },
+  {
+   "n": "^(?:[A-Z]{2}:\\s*)?HUB\\s*SPORTS?\\s*2(?!\\d)",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/singapore/hub-sports-2-sg.png"
+  },
+  {
+   "n": "^(?:[A-Z]{2}:\\s*)?HUB\\s*SPORTS?\\s*3(?!\\d)",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/singapore/hub-sports-3-sg.png"
+  },
+  {
+   "n": "^(?:[A-Z]{2}:\\s*)?HUB\\s*SPORTS?\\s*4(?!\\d)",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/singapore/hub-sports-4-sg.png"
+  },
+  {
+   "n": "^(?:[A-Z]{2}:\\s*)?HUB\\s*SPORTS?\\s*5(?!\\d)",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/singapore/hub-sports-5-sg.png"
+  },
+  {
+   "n": "^(?:[A-Z]{2}:\\s*)?HUB\\s*SPORTS?\\s*6(?!\\d)",
+   "logo": "brand-hub-sports-6-sg.png"
+  },
+  {
+   "n": "^(?:[A-Z]{2}:\\s*)?HUB\\s*SPORTS?\\s*7(?!\\d)",
+   "logo": "brand-hub-sports-7-sg.png"
+  },
+  {
+   "n": "^(?:[A-Z]{2}:\\s*)?HUB\\s*SPORTS?\\s*8(?!\\d)",
+   "logo": "brand-hub-sports-8-sg.png"
+  },
+  {
+   "n": "^(?:[A-Z]{2}:\\s*)?HUB\\s*PREMIER\\s*1(?!\\d)",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/singapore/hub-premier-1-sg.png"
+  },
+  {
+   "n": "^(?:[A-Z]{2}:\\s*)?HUB\\s*PREMIER\\s*2(?!\\d)",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/singapore/hub-premier-2-sg.png"
+  },
+  {
+   "n": "^(?:[A-Z]{2}:\\s*)?HUB\\s*PREMIER\\s*3(?!\\d)",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/singapore/hub-premier-3-sg.png"
+  },
+  {
+   "n": "^(?:[A-Z]{2}:\\s*)?HUB\\s*PREMIER\\s*4(?!\\d)",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/singapore/hub-premier-4-sg.png"
+  },
+  {
+   "n": "^(?:[A-Z]{2}:\\s*)?HUB\\s*PREMIER\\s*5(?!\\d)",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/singapore/hub-premier-5-sg.png"
+  },
+  {
+   "n": "^(?:[A-Z]{2}:\\s*)?HUB\\s*PREMIER\\s*6(?!\\d)",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/singapore/hub-premier-6-sg.png"
+  },
+  {
+   "n": "^(?:[A-Z]{2}:\\s*)?HUB\\s*PREMIER\\s*7(?!\\d)",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/singapore/hub-premier-7-sg.png"
+  },
+  {
+   "n": "^(?:[A-Z]{2}:\\s*)?HUB\\s*PREMIER\\s*8(?!\\d)",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/singapore/hub-premier-8-sg.png"
+  },
+  {
+   "n": "^(?:[A-Z]{2}:\\s*)?HUB\\s*PREMIER\\s*9(?!\\d)",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/singapore/hub-premier-9-sg.png"
+  },
+  {
+   "n": "^(?:[A-Z]{2}:\\s*)?HUB\\s*PREMIER\\s*10(?!\\d)",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/singapore/hub-premier-10-sg.png"
+  },
+  {
+   "n": "^(?:[A-Z]{2}:\\s*)?HUB\\s*PREMIER\\s*11(?!\\d)",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/singapore/hub-premier-11-sg.png"
+  },
+  {
+   "n": "^(?:[A-Z]{2}:\\s*)?HUB\\s*BEIN\\s*SPORTS?\\s*1(?!\\d)",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/world-middle-east/bein-sports/bein-sports-1-mea.png"
+  },
+  {
+   "g": "8K\\| SPORT ON AIR",
+   "n": "^(?:[A-Z]{2}:\\s*)?BEIN\\s*SPORTS?\\s*1(?!\\d)",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/world-middle-east/bein-sports/bein-sports-1-mea.png"
+  },
+  {
+   "n": "^(?:[A-Z]{2}:\\s*)?HUB\\s*BEIN\\s*SPORTS?\\s*2(?!\\d)",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/world-middle-east/bein-sports/bein-sports-2-mea.png"
+  },
+  {
+   "g": "8K\\| SPORT ON AIR",
+   "n": "^(?:[A-Z]{2}:\\s*)?BEIN\\s*SPORTS?\\s*2(?!\\d)",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/world-middle-east/bein-sports/bein-sports-2-mea.png"
+  },
+  {
+   "n": "^(?:[A-Z]{2}:\\s*)?HUB\\s*BEIN\\s*SPORTS?\\s*3(?!\\d)",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/world-middle-east/bein-sports/bein-sports-3-mea.png"
+  },
+  {
+   "g": "8K\\| SPORT ON AIR",
+   "n": "^(?:[A-Z]{2}:\\s*)?BEIN\\s*SPORTS?\\s*3(?!\\d)",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/world-middle-east/bein-sports/bein-sports-3-mea.png"
+  },
+  {
+   "n": "^(?:[A-Z]{2}:\\s*)?HUB\\s*BEIN\\s*SPORTS?\\s*4(?!\\d)",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/world-middle-east/bein-sports/bein-sports-4-mea.png"
+  },
+  {
+   "g": "8K\\| SPORT ON AIR",
+   "n": "^(?:[A-Z]{2}:\\s*)?BEIN\\s*SPORTS?\\s*4(?!\\d)",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/world-middle-east/bein-sports/bein-sports-4-mea.png"
+  },
+  {
+   "n": "^(?:[A-Z]{2}:\\s*)?HUB\\s*BEIN\\s*SPORTS?\\s*5(?!\\d)",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/world-middle-east/bein-sports/bein-sports-5-mea.png"
+  },
+  {
+   "g": "8K\\| SPORT ON AIR",
+   "n": "^(?:[A-Z]{2}:\\s*)?BEIN\\s*SPORTS?\\s*5(?!\\d)",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/world-middle-east/bein-sports/bein-sports-5-mea.png"
+  },
+  {
+   "n": "^(?:[A-Z]{2}:\\s*)?HUB\\s*BEIN\\s*SPORTS?\\s*6(?!\\d)",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/world-middle-east/bein-sports/bein-sports-6-mea.png"
+  },
+  {
+   "g": "8K\\| SPORT ON AIR",
+   "n": "^(?:[A-Z]{2}:\\s*)?BEIN\\s*SPORTS?\\s*6(?!\\d)",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/world-middle-east/bein-sports/bein-sports-6-mea.png"
+  },
+  {
+   "n": "^(?:[A-Z]{2}:\\s*)?HUB\\s*BEIN\\s*SPORTS?\\s*7(?!\\d)",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/world-middle-east/bein-sports/bein-sports-7-mea.png"
+  },
+  {
+   "g": "8K\\| SPORT ON AIR",
+   "n": "^(?:[A-Z]{2}:\\s*)?BEIN\\s*SPORTS?\\s*7(?!\\d)",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/world-middle-east/bein-sports/bein-sports-7-mea.png"
+  },
   {
    "n": "^(?:[A-Z]{2}:\\s*)?V\\s*SPORT\\s*\\+\\s*(?:UHD|4K)",
    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/nordic/norway/v-sport-ultrahd-no.png"
