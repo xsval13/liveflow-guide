@@ -130,7 +130,7 @@ async function load(){
  $('body').innerHTML='<section><h2>Waiting for the TV</h2><p>Keep LiveFlow open on a TV, phone or the web app. It will download the channel lists and send the encrypted catalogue. Check it for login errors.</p>'+btn('Check again','run(load)','primary')+btn('Playlists','playlistsPanel()')+'</section>';notice('Playlists saved');return}
  notice('Opening encrypted catalogue…');groups=cat.value.groups;list=[];
  for(let i=0;i<cat.value.count;i++){let part=await vault.read(cat.value.bank+i);if(part.value.tag!==cat.value.tag)throw Error('Catalogue changed. Reload.');list.push(...part.value.rows)}
- byId=new Map(list.map(r=>[r[0],r]));groupNames=new Map(groups);dirty=false;view='all';selC.clear();selG.clear();
+ byId=new Map(list.map(r=>[r[0],r]));groupNames=new Map(groups);homeMemo.clear();dirty=false;view='all';selC.clear();selG.clear();
  tools();
  $('body').innerHTML='<div id=grid><section><h2>Groups</h2><div class=row><input id=gq class=grow placeholder="Find groups" oninput="nav()">'+btn('+ New','addGroup()')+'</div><div id=gbar class=row></div><div id=nav></div></section><section><div class=row><h2 class=grow id=heading></h2>'+btn('Save to TV','run(saveChanges)','primary')+'</div><div class=row id=actions></div><div class=row id=cbar></div><p><input id=q style="width:100%" placeholder="Search channels in this list" oninput="limit=120;rows()"></p><small>☐ Select (Ctrl / Shift + click for several) · ★ Favourite · ↑ ↓ Move · # Set position · + Add to group</small><div id=rows></div></section></div>';
  notice(list.length.toLocaleString()+' channels · '+groups.length+' provider groups');draw();logoEngine()
@@ -189,7 +189,7 @@ const title=k=>groupTitle(k), label=r=>p.labels[r[0]]||r[1],check=(x,q)=>String(
 let menu=[],visible=[],ordered=[],custom,provider,ranked=[],plView=null,gpos=new Map();
 function nav(){
  ranked=arrange(groups,p.rank);let pl=playlists(),many=pl.length>1,q=$('gq').value;gpos=new Map();
- menu=[['all','All channels'],['fav','★ Favourites'],['hidden','Hidden channels'],['mapped','Logo & EPG edits'],...p.groups.map((g,i)=>['c'+i,'◆ '+g.name])];
+ menu=[['all','All channels'],['favcz','★ Favourites - CZ/SK'],['favot','★ Favourites - Other'],['hidden','Hidden channels'],['mapped','Logo & EPG edits'],...p.groups.map((g,i)=>['c'+i,'◆ '+g.name])];
  let html=menu.map(([k,n],i)=>check(n,q)?'<div class=item>'+btn(esc(n),'select('+i+')','grow '+(k===view?'active':''))+'</div>':'').join('');
  pl.forEach(x=>{
   let mine=ranked.filter(([k])=>plOf(k)===x.id);if(!mine.length&&!many)return;
@@ -214,7 +214,7 @@ function draw(){nav();custom=view[0]==='c'?p.groups[+view.slice(1)]:null;provide
  $('actions').innerHTML=custom?btn('Rename','renameGroup()')+btn('Delete group','removeGroup()'):provider!=null?btn('Rename','renameGroup()')+btn(p.muted.includes(provider)?'Show group':'Hide group','toggle(p.muted,provider)')+btn('Set group position','moveGroup()'):'';
  rows()}
 function rows(){
- let base=custom?custom.ids:view==='fav'?p.fav:null;
+ let base=custom?custom.ids:view==='fav'?p.fav:view==='favcz'?p.fav.filter(k=>isHome(k)):view==='favot'?p.fav.filter(k=>!isHome(k)):null;
  ordered=base?base.map(k=>byId.get(k)).filter(Boolean):arrange(list,p.order).filter(r=>provider!=null?r[2]===provider:plView!=null?plOf(r[0])===plView:view==='hidden'?p.hidden.includes(r[0]):view==='mapped'?!!p.stationMap?.[r[0]]:true);
  visible=ordered.filter(r=>check(label(r),$('q').value)||check(r[1],$('q').value));
  let many=playlists().length>1;
@@ -229,7 +229,7 @@ function bulkC(kind,on){let a=p[kind];selC.forEach(k=>{let i=a.indexOf(k);if(on&
 function pickGroup(){if(!p.groups.length){let name=prompt('Create a group for these channels')?.trim();if(!name)return null;p.groups.push({name,ids:[]})}let j=p.groups.length===1?0:Number(prompt(p.groups.map((g,n)=>(n+1)+' · '+g.name).join('\n')+'\nGroup number'))-1;return p.groups[j]||null}
 function assignMany(){let g=pickGroup();if(!g)return;ordered.forEach(r=>{if(selC.has(r[0])&&!g.ids.includes(r[0]))g.ids.push(r[0])});change()}
 function removeMany(){custom.ids=custom.ids.filter(k=>!selC.has(k));selC.clear();change()}
-function setOrder(a){if(custom)custom.ids=a;else if(view==='fav')p.fav=a;else if(view!=='all'){let ids=new Set(a),x=0;p.order=arrange(list,p.order).map(r=>ids.has(r[0])?a[x++]:r[0])}else p.order=a}
+function setOrder(a){if(custom)custom.ids=a;else if(view==='fav')p.fav=a;else if(view==='favcz'||view==='favot'){let ids=new Set(a),x=0;p.fav=p.fav.map(k=>ids.has(k)?a[x++]:k)}else if(view!=='all'){let ids=new Set(a),x=0;p.order=arrange(list,p.order).map(r=>ids.has(r[0])?a[x++]:r[0])}else p.order=a}
 function moveMany(){let a=ordered.map(r=>r[0]),pick=a.filter(k=>selC.has(k)),rest=a.filter(k=>!selC.has(k)),j=Number(prompt('Move '+pick.length+' channels to position (1–'+(rest.length+1)+')'))-1;if(!(j>=0&&j<=rest.length))return;rest.splice(j,0,...pick);setOrder(rest);change()}
 function change(){dirty=true;notice('Unsaved changes · Save to TV when ready');draw()}
 function toggle(a,k){let i=a.indexOf(k);if(i<0)a.push(k);else a.splice(i,1);change()}
@@ -252,6 +252,13 @@ function logoEngine(){if(logoFrame)return;logoFrame=document.createElement('ifra
  window.addEventListener('message',e=>{if(e.source===logoFrame.contentWindow&&e.data==='lf-logos-ready'){logoReady=true;logoCache.clear();paintLogos()}})}
 function logoFor(r){let pin=p.stationMap?.[r[0]]?.l,k=(pin||'')+'|'+r[1]+'|'+r[2];if(logoCache.has(k))return logoCache.get(k);let u='';
  try{u=logoFrame.contentWindow.lfLogo(r[1],rawGroup(r[2]),pin||'')}catch(e){}logoCache.set(k,u);return u}
+/* Favourites are one list, shown as CZ/SK and Other like in the apps: the country comes from the
+   channel name (CZ:, SK:) or else from its group (CZ| …, Czech …). */
+var LANDS=new Set('cz sk uk ie us ca de at ch pl hu se no dk fi nl be lu my sg au nz it fr es pt hr si rs ba me mk al gr tr ro bg ru ua by lt lv ee in pk ae sa qa il eg ma br ar mx cl co pe za ng ke jp kr cn hk tw th vn ph id'.split(' '));
+var homeMemo=new Map();
+function isHome(k){if(homeMemo.has(k))return homeMemo.get(k);let r=byId.get(k),n=String(r?r[1]:''),g=rawGroup(r?r[2]:''),m=/^\s*([a-z]{2})\s*:/i.exec(n),l=m&&LANDS.has(m[1].toLowerCase())?m[1].toLowerCase():'';
+ if(!l){m=/^\s*([a-z]{2})\s*[|:]/i.exec(g);if(m)l=m[1].toLowerCase();else if(/^\s*czech/i.test(g))l='cz';else if(/^\s*slovak/i.test(g))l='sk'}
+ let v=l==='cz'||l==='sk';homeMemo.set(k,v);return v}
 function rawGroup(k){let g=String(groupNames.get(k)||'');return playlists().length>1?g.replace(/^[^·]{1,60} · /,''):g}
 function paintLogos(){if(!logoReady)return;document.querySelectorAll('#rows .lg[data-i]').forEach(el=>{let r=visible[+el.dataset.i];if(!r)return;let u=logoFor(r);el.replaceChildren();if(!u)return;let img=new Image();img.alt='';img.referrerPolicy='no-referrer';img.onerror=()=>img.remove();img.src=u;el.append(img)})}
 

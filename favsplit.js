@@ -56,5 +56,34 @@
     });
     return out;
   };
+  /* The catalogue and the favourites can change without a full redraw (cached catalogue first,
+     then the fresh one; favourites from sync). Keep the four counts in the menu current. */
+  var due = false;
+  function counts() {
+    due = false;
+    var nav = document.getElementById("nav");
+    if (!nav || names[gHome] !== HOME) return;
+    Array.prototype.forEach.call(nav.querySelectorAll("button"), function (b) {
+      var m = /selectGroup\((\d+)\)/.exec(b.getAttribute("onclick") || ""), i = b.querySelector("i");
+      if (!m || !i) return;
+      var n = String(ids(+m[1]).length);
+      if (i.textContent !== n) i.textContent = n;
+    });
+  }
+  function soon() {
+    if (due) return;
+    due = true;
+    setTimeout(counts, 0);
+  }
+  function watch() {
+    ["list", "cats", "info"].forEach(function (k) {
+      var el = document.getElementById(k);
+      if (el && window.MutationObserver) new MutationObserver(soon).observe(el, { childList: true });
+    });
+    setInterval(counts, 4000);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", watch);
+  else watch();
+
   window.lfFavSplit = { isHome: isHome, groups: function () { ensure(); return [gHome, gOther]; } };
 })();
