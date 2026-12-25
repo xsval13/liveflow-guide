@@ -34,7 +34,39 @@ var LOGO_REAL = {};
   function wrap2(fn) { return function (name, group) { var a = Array.prototype.slice.call(arguments); a[0] = lfCanon(name, group); return fn.apply(this, a); }; }
   if (typeof brandLogo === 'function') brandLogo = wrap2(brandLogo);
   if (typeof packLogo === 'function') { window.packLogo = wrap2(packLogo); }
-  if (typeof guideLookup === 'function') guideLookup = wrap2(guideLookup);
+  // "guideLands": [group pattern, name pattern, land] give a country, for the guide only, to channels
+  // in mixed groups without one ("4K| UHD": "4K: ESPN" → "US: ESPN"), so the guide and its pack
+  // corrections can find them. Logos keep the name as it is.
+  var glRev = null, glRows = [];
+  function guideLand(name, group) {
+    if (typeof lfPack === 'undefined') return '';
+    if (lfPack.rev !== glRev) {
+      glRev = lfPack.rev; glRows = [];
+      try {
+        var raw = JSON.parse(localStorage.getItem('lfPack1') || 'null');
+        if (raw && String(raw.rev) === String(lfPack.rev) && Array.isArray(raw.guideLands))
+          raw.guideLands.slice(0, 300).forEach(function (x) {
+            if (!Array.isArray(x) || !/^[a-z]{2,3}$/.test(x[2]) || String(x[0]).length > 300 || String(x[1]).length > 300) return;
+            try { glRows.push([new RegExp(x[0], 'i'), new RegExp(x[1], 'i'), x[2]]); } catch (e) {}
+          });
+      } catch (e) {}
+    }
+    for (var i = 0; i < glRows.length; i++) if (glRows[i][0].test(group) && glRows[i][1].test(name)) return glRows[i][2];
+    return '';
+  }
+  if (typeof guideLookup === 'function') {
+    var gl0 = guideLookup;
+    guideLookup = function (name, group) {
+      var a = Array.prototype.slice.call(arguments), c = lfCanon(name, group);
+      if (!/^\s*[a-z]{2,3}\s*:/i.test(c) && /^[a-z0-9]/i.test(c)) {
+        var gl = '';
+        try { gl = logoGroupLand(group); } catch (e) {}
+        if (!gl || gl === 'int') { var l = guideLand(c, String(group || '')); if (l) c = l.toUpperCase() + ': ' + c; }
+      }
+      a[0] = c;
+      return gl0.apply(this, a);
+    };
+  }
   // Logos that only see a name (station files, tv-logos, the directory) get the same shape:
   // the channel's provider hint carries the lookup name, the list still shows the original.
   // Playlists whose own channel icons are poor (squashed, stretched) can be listed in the pack as
