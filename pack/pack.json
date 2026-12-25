@@ -1,8 +1,153 @@
 {
  "v": 1,
- "rev": 202612251345,
+ "rev": 202612251430,
  "events": true,
  "logos": [
+  {
+   "n": "^(?:(?:DE|AT|CH|WOW|SKYGO):\\s*)SKY\\s*SPORTS?\\s+NEWS(?![a-z0-9])",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/sky-sport/sky-sport-news-de.png"
+  },
+  {
+   "n": "^(?:(?:DE|AT|CH|WOW|SKYGO):\\s*)SKY\\s*SPORTS?\\s+GOLF(?![a-z0-9])",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/sky-sport/sky-sport-golf-de.png"
+  },
+  {
+   "n": "^(?:(?:DE|AT|CH|WOW|SKYGO):\\s*)SKY\\s*SPORTS?\\s+TENNIS(?![a-z0-9])",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/sky-sport/sky-sport-tennis-de.png"
+  },
+  {
+   "n": "^(?:(?:DE|AT|CH|WOW|SKYGO):\\s*)SKY\\s*SPORTS?\\s+F1(?![a-z0-9])",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/sky-sport/sky-sport-f1-de.png"
+  },
+  {
+   "n": "^(?:(?:DE|AT|CH|WOW|SKYGO):\\s*)SKY\\s*SPORTS?\\s+MIX(?![a-z0-9])",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/sky-sport/sky-sport-mix-de.png"
+  },
+  {
+   "n": "^(?:(?:DE|AT|CH|WOW|SKYGO):\\s*)SKY\\s*SPORTS?\\s+PREMIER\\s*LEAGUE(?![a-z0-9])",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/sky-sport/sky-sport-premier-league-de.png"
+  },
+  {
+   "n": "^(?:(?:DE|AT|CH|WOW|SKYGO):\\s*)SKY\\s*SPORTS?\\s+TOP\\s*EVENTS?(?![a-z0-9])",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/sky-sport/sky-sport-top-event-de.png"
+  },
+  {
+   "n": "^(?:(?:DE|AT|CH|WOW|SKYGO):\\s*)SKY\\s*SPORTS?\\s+NFL(?![a-z0-9])",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/sky-sport/sky-sport-de.png"
+  },
+  {
+   "n": "^(?:(?:DE|AT|CH|WOW|SKYGO):\\s*)SKY\\s*SPORTS?\\s+BUNDESLIGA\\s*10(?![a-z0-9])",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/sky-sport/sky-sport-bundesliga-10-de.png"
+  },
+  {
+   "n": "^(?:(?:DE|AT|CH|WOW|SKYGO):\\s*)SKY\\s*SPORTS?\\s+BUNDESLIGA\\s*9(?![a-z0-9])",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/sky-sport/sky-sport-bundesliga-9-de.png"
+  },
+  {
+   "n": "^(?:(?:DE|AT|CH|WOW|SKYGO):\\s*)SKY\\s*SPORTS?\\s+BUNDESLIGA\\s*8(?![a-z0-9])",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/sky-sport/sky-sport-bundesliga-8-de.png"
+  },
+  {
+   "n": "^(?:(?:DE|AT|CH|WOW|SKYGO):\\s*)SKY\\s*SPORTS?\\s+BUNDESLIGA\\s*7(?![a-z0-9])",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/sky-sport/sky-sport-bundesliga-7-de.png"
+  },
+  {
+   "n": "^(?:(?:DE|AT|CH|WOW|SKYGO):\\s*)SKY\\s*SPORTS?\\s+BUNDESLIGA\\s*6(?![a-z0-9])",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/sky-sport/sky-sport-bundesliga-6-de.png"
+  },
+  {
+   "n": "^(?:(?:DE|AT|CH|WOW|SKYGO):\\s*)SKY\\s*SPORTS?\\s+BUNDESLIGA\\s*5(?![a-z0-9])",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/sky-sport/sky-sport-bundesliga-5-de.png"
+  },
+  {
+   "n": "^(?:(?:DE|AT|CH|WOW|SKYGO):\\s*)SKY\\s*SPORTS?\\s+BUNDESLIGA\\s*4(?![a-z0-9])",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/sky-sport/sky-sport-bundesliga-4-de.png"
+  },
+  {
+   "n": "^(?:(?:DE|AT|CH|WOW|SKYGO):\\s*)SKY\\s*SPORTS?\\s+BUNDESLIGA\\s*3(?![a-z0-9])",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/sky-sport/sky-sport-bundesliga-3-de.png"
+  },
+  {
+   "n": "^(?:(?:DE|AT|CH|WOW|SKYGO):\\s*)SKY\\s*SPORTS?\\s+BUNDESLIGA\\s*2(?![a-z0-9])",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/sky-sport/sky-sport-bundesliga-2-de.png"
+  },
+  {
+   "n": "^(?:(?:DE|AT|CH|WOW|SKYGO):\\s*)SKY\\s*SPORTS?\\s+BUNDESLIGA\\s*1(?![a-z0-9])",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/sky-sport/sky-sport-bundesliga-1-de.png"
+  },
+  {
+   "n": "^(?:(?:DE|AT|CH|WOW|SKYGO):\\s*)SKY\\s*SPORTS?\\s+BUNDESLIGA(?![a-z0-9])(?!\\s*\\d+(?![0-9k]))",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/sky-sport/sky-sport-bundesliga-de.png"
+  },
+  {
+   "n": "^(?:(?:DE|AT|CH|WOW|SKYGO):\\s*)SKY\\s*SPORTS?\\s+14(?![a-z0-9])",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/sky-sport/sky-sport-14-de.png"
+  },
+  {
+   "n": "^(?:(?:DE|AT|CH|WOW|SKYGO):\\s*)SKY\\s*SPORTS?\\s+13(?![a-z0-9])",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/sky-sport/sky-sport-13-de.png"
+  },
+  {
+   "n": "^(?:(?:DE|AT|CH|WOW|SKYGO):\\s*)SKY\\s*SPORTS?\\s+12(?![a-z0-9])",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/sky-sport/sky-sport-12-de.png"
+  },
+  {
+   "n": "^(?:(?:DE|AT|CH|WOW|SKYGO):\\s*)SKY\\s*SPORTS?\\s+11(?![a-z0-9])",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/sky-sport/sky-sport-11-de.png"
+  },
+  {
+   "n": "^(?:(?:DE|AT|CH|WOW|SKYGO):\\s*)SKY\\s*SPORTS?\\s+10(?![a-z0-9])",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/sky-sport/sky-sport-10-de.png"
+  },
+  {
+   "n": "^(?:(?:DE|AT|CH|WOW|SKYGO):\\s*)SKY\\s*SPORTS?\\s+9(?![a-z0-9])",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/sky-sport/sky-sport-9-de.png"
+  },
+  {
+   "n": "^(?:(?:DE|AT|CH|WOW|SKYGO):\\s*)SKY\\s*SPORTS?\\s+8(?![a-z0-9])",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/sky-sport/sky-sport-8-de.png"
+  },
+  {
+   "n": "^(?:(?:DE|AT|CH|WOW|SKYGO):\\s*)SKY\\s*SPORTS?\\s+7(?![a-z0-9])",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/sky-sport/sky-sport-7-de.png"
+  },
+  {
+   "n": "^(?:(?:DE|AT|CH|WOW|SKYGO):\\s*)SKY\\s*SPORTS?\\s+6(?![a-z0-9])",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/sky-sport/sky-sport-6-de.png"
+  },
+  {
+   "n": "^(?:(?:DE|AT|CH|WOW|SKYGO):\\s*)SKY\\s*SPORTS?\\s+5(?![a-z0-9])",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/sky-sport/sky-sport-5-de.png"
+  },
+  {
+   "n": "^(?:(?:DE|AT|CH|WOW|SKYGO):\\s*)SKY\\s*SPORTS?\\s+4(?![a-z0-9])",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/sky-sport/sky-sport-4-de.png"
+  },
+  {
+   "n": "^(?:(?:DE|AT|CH|WOW|SKYGO):\\s*)SKY\\s*SPORTS?\\s+3(?![a-z0-9])",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/sky-sport/sky-sport-3-de.png"
+  },
+  {
+   "n": "^(?:(?:DE|AT|CH|WOW|SKYGO):\\s*)SKY\\s*SPORTS?\\s+2(?![a-z0-9])",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/sky-sport/sky-sport-2-de.png"
+  },
+  {
+   "n": "^(?:(?:DE|AT|CH|WOW|SKYGO):\\s*)SKY\\s*SPORTS?\\s+1(?![a-z0-9])",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/sky-sport/sky-sport-1-de.png"
+  },
+  {
+   "g": "TENNIS LIVE",
+   "n": "^SKY\\s*SPORT\\s+TENNIS(?![a-z0-9])",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/sky-sport/sky-sport-tennis-de.png"
+  },
+  {
+   "n": "^UK:\\s*SKY\\s*SPORTS?\\s*\\+\\s*\\d",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/sky-sports-plus-hz-uk.png"
+  },
+  {
+   "n": "^UK:\\s*SKY\\s*SPORTS?\\s*[12]\\s*$",
+   "logo": "brand-sky-sports-uhd-uk.png"
+  },
   {
    "n": "^(?:[A-Z]{2}:\\s*)?HUB\\s*SPORTS?\\s*1(?!\\d)",
    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/singapore/hub-sports-1-sg.png"
