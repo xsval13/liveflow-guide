@@ -12,14 +12,20 @@ var LOGO_REAL = {};
   // "SR:" is Serbia in IPTV lists; two-letter tags that are not countries are no country at all.
   logoLand = function (e) { e = String(e || '').toLowerCase(); if (e === 'sr') return 'rs'; var l = land0(e); return l && (l.length > 2 || LOGO_REAL[l]) ? l : ''; };
   var DECOR = /[\u00b2\u00b3\u00b9\u02b0-\u02ff\u1d2c-\u1d6a\u1d9c-\u1dbf\u2070-\u209f\u2c7c\u2c7d\u2190-\u21ff\u2300-\u27bf\u2b00-\u2bff\ufe0f]+/g;
-  function clean(s) { s = String(s || '').replace(/\bSPRTS\b/g, 'SPORTS'); DECOR.lastIndex = 0; return DECOR.test(s) ? s.replace(DECOR, ' ').replace(/\s{2,}/g, ' ').trim() : s.trim(); }
+  var DECOR_PLUS = new RegExp(DECOR.source + '\\+', 'g');
+  function clean(s) {
+    s = String(s || '').replace(/\bSPRTS\b/g, 'SPORTS').replace(/SP\u26bdRTS/gi, 'SPORTS');
+    DECOR.lastIndex = 0;
+    if (!DECOR.test(s)) return s.trim();
+    return s.replace(DECOR_PLUS, ' ').replace(DECOR, ' ').replace(/\s+[&\/](?=\s*(?:\(|$))/g, ' ').replace(/\s{2,}/g, ' ').trim();
+  }
   window.lfCanon = function (name, group) {
     var raw = String(name || ''), c = clean(raw);
     if (!group || typeof logoGroupLand !== 'function') return c;
     if (/^[^a-z0-9]/i.test(c)) return c;
     var p = /^\s*([a-z]{2,3})\s*:\s*/i.exec(c);
     if (p && (logoLand(p[1]) || (typeof LOGO_NOLAND !== 'undefined' && LOGO_NOLAND[p[1].toLowerCase()]))) return c;
-    var gl = logoGroupLand(group), tag = /^\s*[a-z0-9&+.]{1,6}\s*[:|]\s*/i.exec(c);
+    var gl = logoGroupLand(group), tag = /^\s*[a-z0-9&+.]{1,6}(?:\s(?:en|fr|es|de|it|pt|ar|nl))?\s*[:|]\s*/i.exec(c);
     if (!gl || gl === 'int') return tag ? c.slice(tag[0].length) : c;
     if (tag) c = c.slice(tag[0].length);
     else if (!/^[a-z0-9]{2,5}\s*\|/i.test(String(group).trim())) return clean(raw);
