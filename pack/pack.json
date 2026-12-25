@@ -1,6 +1,6 @@
 {
  "v": 1,
- "rev": 202612251500,
+ "rev": 202612252145,
  "events": true,
  "logos": [
   {
@@ -5215,6 +5215,11 @@
    "uk",
    "^sky sports? darts$",
    "uk:skyspf1"
+  ],
+  [
+   "uk",
+   "^sky sports? [12]$",
+   ""
   ]
  ],
  "providerLast": [
