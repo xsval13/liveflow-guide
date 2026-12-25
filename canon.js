@@ -44,16 +44,37 @@ var LOGO_REAL = {};
     memoN++;
     return (memo[k] = canon(name, group));
   };
+  // IPTV.org-style playlists: groups named after countries, names with decorations such as
+  // "(1080p)", "[Geo-blocked]", "(Czech Republic)" or a trailing "Czechia". Those come off, and the
+  // group's country is put in front ("CZ: CT Sport"), as for providers that write it themselves.
+  var COUNTRY = "Saint Vincent and the Grenadines|Democratic Republic of the Congo|British Virgin Islands|Bosnia and Herzegovina|Saint Kitts and Nevis|Republic of the Congo|United Arab Emirates|Antigua and Barbuda|Trinidad and Tobago|Dominican Republic|Russian Federation|Equatorial Guinea|French Polynesia|Papua New Guinea|Northern Ireland|North Macedonia|Czech Republic|Western Sahara|United Kingdom|French Guiana|Faroe Islands|United States|New Caledonia|Côte d'Ivoire|Liechtenstein|Great Britain|Hong Kong SAR|Sint Maarten|Turkmenistan|Vatican City|Sierra Leone|Saudi Arabia|Burkina Faso|South Africa|Saint Lucia|Afghanistan|South Sudan|Puerto Rico|North Korea|Philippines|Ivory Coast|South Korea|New Zealand|Netherlands|El Salvador|Switzerland|Azerbaijan|Mauritania|San Marino|Martinique|Costa Rica|Luxembourg|Guadeloupe|Montenegro|Kyrgyzstan|Cape Verde|Mozambique|Tajikistan|Uzbekistan|Bangladesh|Madagascar|Kazakhstan|Macedonia|Guatemala|Sri Lanka|Australia|Lithuania|Indonesia|Hong Kong|Greenland|Mauritius|Nicaragua|Argentina|Venezuela|Singapore|Palestine|Pakistan|Zimbabwe|Colombia|Slovakia|Suriname|Maldives|Slovenia|Paraguay|Tanzania|Barbados|Cambodia|Scotland|Cameroon|Guernsey|Honduras|Mongolia|Ethiopia|Bulgaria|Portugal|Thailand|Malaysia|Morocco|Bahamas|Austria|Uruguay|Holland|Albania|Reunion|Eritrea|Somalia|Andorra|Bolivia|Finland|Iceland|Nigeria|England|Moldova|Ukraine|Belarus|Denmark|Vietnam|Bahrain|Comoros|Ecuador|Germany|Algeria|Romania|Vatican|Lebanon|Belgium|Burundi|Hungary|Curacao|Tunisia|Ireland|Bonaire|Estonia|Czechia|Türkiye|Namibia|Croatia|Georgia|Senegal|Turkiye|Jamaica|Armenia|Myanmar|Guinea|Guyana|Brazil|Kosovo|Russia|Canada|Jordan|Sweden|Taiwan|Cyprus|Malawi|Uganda|Bosnia|Kuwait|Latvia|Mexico|Gambia|Greece|Rwanda|Monaco|Serbia|Turkey|France|Poland|Norway|Belize|Israel|Angola|Panama|Brunei|Niger|Yemen|Macao|Samoa|Sudan|Korea|China|Wales|Aland|Spain|Ghana|Malta|Egypt|Haiti|Japan|Libya|Nepal|Syria|Chile|Kenya|Italy|Aruba|Qatar|India|Benin|Guam|Oman|Iran|Mali|Togo|Fiji|Peru|Iraq|Chad|Cuba|Laos|USA|UK";
+  var COUNTRY_GROUP = new RegExp("^\\s*(?:" + COUNTRY + ")\\s*$", "i"),
+    COUNTRY_PAREN = new RegExp("\\s*\\((?:" + COUNTRY + ")\\)", "ig"),
+    COUNTRY_TAIL = new RegExp("\\s+(?:" + COUNTRY + ")\\s*$", "i");
+  function tidy(s, countryGroup) {
+    if (!countryGroup) return s;
+    s = s.replace(/\s*\[[^\]]{1,24}\]/g, "").replace(/\s*\(\d{3,4}[pi]\d{0,2}\)/gi, "").replace(COUNTRY_PAREN, "");
+    for (var i = 0; i < 2; i++) {
+      var t = s.replace(COUNTRY_TAIL, "");
+      if (t === s || !/[a-z0-9]/i.test(t)) break;
+      s = t;
+    }
+    return s.replace(/\s{2,}/g, " ").trim();
+  }
   function canon(name, group) {
-    var raw = String(name || ''), c = clean(raw);
+    var raw = String(name || ''), cg = !!group && COUNTRY_GROUP.test(String(group)), c = tidy(clean(raw), cg);
     if (!group || typeof logoGroupLand !== 'function') return c;
+    if (cg) {
+      var l = logoGroupLand(group);
+      return l && l !== 'int' && !/^\s*[a-z]{2,3}\s*:/i.test(c) ? l.toUpperCase() + ': ' + c : c;
+    }
     if (/^[^a-z0-9]/i.test(c)) return c;
     var p = /^\s*([a-z]{2,3})\s*:\s*/i.exec(c);
     if (p && (logoLand(p[1]) || (typeof LOGO_NOLAND !== 'undefined' && LOGO_NOLAND[p[1].toLowerCase()]))) return c;
     var gl = logoGroupLand(group), tag = /^\s*[a-z0-9&+.]{1,6}(?:\s(?:en|fr|es|de|it|pt|ar|nl))?\s*[:|]\s*/i.exec(c);
     if (!gl || gl === 'int') return tag ? c.slice(tag[0].length) : c;
     if (tag) c = c.slice(tag[0].length);
-    else if (!/^[a-z0-9]{2,5}\s*\|/i.test(String(group).trim())) return clean(raw);
+    else if (!/^[a-z0-9]{2,5}\s*\|/i.test(String(group).trim())) return tidy(clean(raw), false);
     return gl.toUpperCase() + ': ' + c;
   }
   function wrap2(fn) { return function (name, group) { var a = Array.prototype.slice.call(arguments); a[0] = lfCanon(name, group); return fn.apply(this, a); }; }
@@ -141,8 +162,18 @@ var LOGO_REAL = {};
   function wrapIcon() {
     if (iconWrapped || typeof iconUrl !== 'function') return;
     iconWrapped = true; var i0 = iconUrl;
-    iconUrl = function (e) { return i0(lfIconFix(e)); };
+    iconUrl = function (e) { var a = i0(e), b = i0(lfIconFix(e)); if (b !== a) iconOrig[b] = a; return b; };
   }
+  // Some providers keep only the small square copy. When the full-size icon fails to load, the
+  // picture falls back to the small one instead of showing no logo.
+  var iconOrig = Object.create(null);
+  if (typeof document !== 'undefined' && document.addEventListener)
+    document.addEventListener('error', function (ev) {
+      var im = ev.target;
+      if (!im || im.tagName !== 'IMG') return;
+      var src = im.getAttribute('src') || '', back = iconOrig[src];
+      if (back && !im.lfIconBack) { im.lfIconBack = 1; ev.stopImmediatePropagation(); im.setAttribute('src', back); }
+    }, true);
   if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('DOMContentLoaded', wrapIcon);
   if (typeof attachArt === 'function') {
     var art0 = attachArt;
