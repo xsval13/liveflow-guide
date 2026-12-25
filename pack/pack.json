@@ -1,6 +1,6 @@
 {
  "v": 1,
- "rev": 202612251300,
+ "rev": 202612251310,
  "events": true,
  "logos": [
   {
@@ -4121,7 +4121,6 @@
   "hr/star": "hr:starchannel",
   "hr/travelchannel": "rs:travelchannel",
   "hr/1000": "hr:tv1000",
-  "hr/banovina": "hr:rtvbanovina",
   "rs/rts": "rs:rts1",
   "rs/fashiontv": "rs:fashion",
   "rs/historychannel": "rs:history",
@@ -4385,11 +4384,8 @@
   "hr/hrt4": "hr:htv4",
   "hr/cinestar": "hr:cinestartv1",
   "hr/cinestaraction": "hr:cinestaractionandthriller",
-  "hr/osjecka": "hr:osjeeka",
-  "hr/vinkovacka": "hr:plavavinkovacka",
   "hr/hboadria": "hr:hbo",
   "hr/axnadria": "hr:axn",
-  "hr/mtvadria": "hr:mtv",
   "rs/nova": "rs:novas",
   "rs/arenasportadrenalin": "rs:arenaadrenalin",
   "rs/arenasporttenis": "rs:arenatenis",
