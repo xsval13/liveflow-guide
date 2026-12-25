@@ -1,6 +1,6 @@
 /* LiveFlow multi-playlist support.
    The Manager login slot keeps the first provider as before ({base,user,pass}) and adds
-   {name, extra:[{id:"p2",name,base,user,pass}], nextId}. Channels and groups of extra
+   {name, extra:[{id:"p2",name,base,user,pass} or {id:"p3",name,type:"m3u",url}], nextId}. Channels and groups of extra
    providers get ids "p2:<id>", so the first provider keeps its ids, favourites and history.
    Shared by LG, Samsung, Android and web. ES2016 only (LG C8). */
 var lfPl = (function () {
@@ -19,9 +19,12 @@ var lfPl = (function () {
     acc = acc || login0();
     return acc && Array.isArray(acc.extra)
       ? acc.extra.filter(function (x) {
-          return x && /^p\d+$/.test(x.id) && /^https?:\/\//i.test(x.base);
+          return x && /^p\d+$/.test(x.id) && (isM3u(x) ? /^https?:\/\//i.test(x.url) : /^https?:\/\//i.test(x.base));
         })
       : [];
+  }
+  function isM3u(x) {
+    return !!x && x.type === "m3u";
   }
   function host(u) {
     try {
@@ -35,7 +38,7 @@ var lfPl = (function () {
     if (!a) return [];
     return [{ id: "", name: a.name || host(a.base) || "Playlist 1", base: a.base }].concat(
       extras(a).map(function (x) {
-        return { id: x.id, name: x.name || host(x.base) || x.id, base: x.base };
+        return { id: x.id, name: x.name || host(x.base || x.url) || x.id, base: x.base || x.url };
       })
     );
   }
@@ -66,9 +69,17 @@ var lfPl = (function () {
     return l ? l.name : p;
   }
 
+  /* M3U playlists: channel addresses come from the file itself. */
+  var m3uUrls = {};
+  function m3uOf(sid) {
+    var a = accOf(sid);
+    return isM3u(a) ? m3uUrls[String(sid)] || "" : null;
+  }
+
   /* Stream address for any channel id, used where the apps build /live/ URLs. */
   window.lfLive = function (sid) {
-    var a = accOf(sid);
+    var a = accOf(sid), u = m3uOf(sid);
+    if (u != null) return u;
     return (
       a.base.replace(/\/+$/, "") +
       "/live/" +
@@ -80,17 +91,104 @@ var lfPl = (function () {
     );
   };
 
+  /* Full playback address: Xtream Codes gets the stream type as an extension; an M3U channel plays
+     its own address unchanged. */
+  window.lfUrl = function (sid, mode) {
+    var u = m3uOf(sid);
+    if (u != null) return u;
+    return window.lfLive(sid) + (mode === "HLS" ? ".m3u8" : ".ts");
+  };
+
   /* Provider API: requests for a prefixed channel go to that channel's provider. */
   if (typeof api === "function") {
     var providerApi = api;
     api = function (acc, action, o) {
       if (o && o.stream_id != null && pid(o.stream_id)) {
         var x = accOf(o.stream_id);
+        if (isM3u(x)) return Promise.resolve({ epg_listings: [] });
         return providerApi.call(this, x, action, Object.assign({}, o, { stream_id: rid(o.stream_id) }));
       }
       return providerApi.apply(this, arguments);
     };
   }
+
+  /* Reading an M3U file. The web app passes requests through its relay (lfFetchText); the TV and
+     phone apps fetch the provider directly, as they do for Xtream Codes. */
+  function fetchText(url) {
+    if (typeof window.lfFetchText === "function") return window.lfFetchText(url);
+    // The Android app loads provider files through its own loader; try that first, then directly.
+    if (typeof LiveDroid !== "undefined")
+      return get("/catalog?src=" + encodeURIComponent(url)).catch(function () {
+        return get(url);
+      });
+    return get(url);
+  }
+  function get(url) {
+    return new Promise(function (ok, no) {
+      var r = new XMLHttpRequest();
+      r.open("GET", url, true);
+      r.timeout = 90000;
+      r.onload = function () {
+        if (r.status !== 200) return no(Error("HTTP " + r.status));
+        ok(r.responseText);
+      };
+      r.onerror = r.ontimeout = function () {
+        no(Error("Could not load the M3U playlist"));
+      };
+      r.send();
+    });
+  }
+  function attr(line, k) {
+    var m = new RegExp("\\b" + k + '\\s*=\\s*"([^"]*)"', "i").exec(line) || new RegExp("\\b" + k + "\\s*=\\s*([^\\s,]+)", "i").exec(line);
+    return m ? m[1].trim() : "";
+  }
+  /* Channels become [id, name, group id, logo] like an Xtream Codes catalogue. */
+  function parseM3u(text) {
+    var lines = String(text || "").replace(/^\uFEFF/, "").split(/\r?\n/),
+      list = [], groups = [], gid = {}, hints = Object.create(null), urls = [], info = null, grp = "";
+    if (!/^#EXTM3U/i.test((lines[0] || "").trim()) && !/#EXTINF/i.test(text)) throw Error("Not an M3U playlist");
+    for (var i = 0; i < lines.length; i++) {
+      var l = lines[i].trim();
+      if (!l) continue;
+      if (/^#EXTINF/i.test(l)) {
+        var c = l.indexOf(",", l.lastIndexOf('"') + 1);
+        if (c < 0) c = l.indexOf(",");
+        info = { line: l, name: c >= 0 ? l.slice(c + 1).trim() : "" };
+        grp = "";
+        continue;
+      }
+      if (/^#EXTGRP:/i.test(l)) { grp = l.slice(8).trim(); continue; }
+      if (l.charAt(0) === "#") continue;
+      if (!info || !/^(https?|rtmp|rtsp):\/\//i.test(l)) { info = null; continue; }
+      var name = info.name || attr(info.line, "tvg-name") || "Channel " + (list.length + 1),
+        g = attr(info.line, "group-title") || grp || "Other",
+        logo = attr(info.line, "tvg-logo"),
+        id = String(list.length + 1);
+      if (!(g in gid)) { gid[g] = String(groups.length + 1); groups.push([gid[g], g]); }
+      hints[id] = { icon: logo, epg: attr(info.line, "tvg-id"), name: name };
+      list.push([id, name, gid[g], logo]);
+      urls.push(l);
+      info = null;
+    }
+    if (!list.length) throw Error("No channels in the M3U playlist");
+    return { list: list, groups: groups, hints: hints, urls: urls };
+  }
+  function loadM3u(x) {
+    return fetchText(x.url).then(function (text) {
+      var r = parseM3u(text), P = x.id + ":";
+      Object.keys(m3uUrls).forEach(function (k) {
+        if (k.indexOf(P) === 0) delete m3uUrls[k];
+      });
+      r.list.forEach(function (e, i) {
+        m3uUrls[P + e[0]] = r.urls[i];
+      });
+      logoHints = r.hints;
+      providerBits = Object.create(null);
+      providerFps = Object.create(null);
+      return { list: r.list, groups: r.groups };
+    });
+  }
+  window.lfParseM3u = parseM3u;
 
   /* Catalogue: load the first provider as before, then every extra provider in turn. */
   if (typeof login === "function") {
@@ -107,7 +205,7 @@ var lfPl = (function () {
         xs.forEach(function (x) {
           step = step.then(function () {
             var copy = { base: x.base, user: x.user, pass: x.pass };
-            return firstLogin(copy)
+            return (isM3u(x) ? loadM3u(x) : firstLogin(copy))
               .then(function (r) {
                 var P = x.id + ":";
                 Object.keys(logoHints).forEach(function (k) {

@@ -47,6 +47,13 @@ const LF=(()=>{
   if(!r.ok)throw Error('Provider request failed · HTTP '+r.status+(route==='cloud'?' · Try LiveFlow Helper 3 on this PC.':''));
   try{return await r.json()}catch{throw Error('Invalid provider response')}
  }
+ // M3U playlists are read through the same route as the provider API (relay, Helper or direct).
+ window.lfFetchText=async function(url){
+  const route=via();let r;
+  try{r=await send(route,url,AbortSignal.timeout(90000))}catch(e){throw Error('Could not load the M3U playlist')}
+  if(!r.ok)throw Error('M3U playlist · HTTP '+r.status);
+  return r.text()
+ };
  function forget(){
   activeSession++;cloudOn=false;busy=false;
   end();account=raw=vault=null;deviceKey=token='';helper=null;
@@ -97,7 +104,7 @@ const LF=(()=>{
   ask();if(k&&read('lfCloud')==='yes')signIn(k,remember)
  }
  function source(format,num=streamIds[id]){
-  return lfLive(num)+(format==='HLS'?'.m3u8':'.ts')
+  return lfUrl(num,format)
  }
  function active(c){return c===player&&c.seq===seq&&video===c.el&&!recovering}
  function destroy(){

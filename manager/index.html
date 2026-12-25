@@ -4,7 +4,7 @@
 <link rel="apple-touch-icon" type="image/png" sizes="180x180" href="/icons/flow-black-v13-180.png">
 <link rel="manifest" href="/liveflow-v13.webmanifest">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#09101c;color:#eef6ff;font:15px/1.5 system-ui}header,main{max-width:1260px;margin:auto;padding:20px}header,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{border-bottom:1px solid #26405a}strong{font-size:23px;letter-spacing:-1px;margin-right:auto}em{color:#52c7ff;font-style:normal}small,p{color:#abc0d9}button,input,select{color:inherit;background:#18273e;border:1px solid #2a405a;border-radius:9px;font:inherit;padding:9px 12px;max-width:100%}button{cursor:pointer}button:hover,.active{background:#234e80}button.primary{background:#1683ff;color:white;font-weight:650}button:disabled{opacity:.52}section{background:#0e1a2c;border:1px solid #233652;border-radius:16px;padding:18px;min-width:0}form{max-width:480px;margin:6vh auto}form input{width:100%;margin:5px 0 15px}h2{margin:4px 0 12px}#grid{display:grid;grid-template-columns:30% 1fr;gap:14px}#nav,#rows{max-height:64vh;overflow:auto;margin-top:12px}.item{display:flex;align-items:center;gap:5px;padding:8px 0;border-top:1px solid #22344d}.item button{padding:5px 8px}.grow{flex:1;min-width:0;overflow-wrap:anywhere}.grow small{display:block}.gold{color:#ffcb54}.dim{opacity:.55}#notice{color:#84d6ff;min-height:36px}#nav button{text-align:left}label{display:block}button:focus-visible{outline:2px solid #5ae1ff}@media(max-width:750px){#grid{display:block}#nav{max-height:23vh}main,header,section{padding:10px}.item{flex-wrap:wrap}.item .grow{min-width:120px}section{margin-bottom:10px}}
+*{box-sizing:border-box}body{margin:0;background:#09101c;color:#eef6ff;font:15px/1.5 system-ui}header,main{max-width:1260px;margin:auto;padding:20px}header,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{border-bottom:1px solid #26405a}strong{font-size:23px;letter-spacing:-1px;margin-right:auto}em{color:#52c7ff;font-style:normal}small,p{color:#abc0d9}button,input,select{color:inherit;background:#18273e;border:1px solid #2a405a;border-radius:9px;font:inherit;padding:9px 12px;max-width:100%}button{cursor:pointer}button:hover,.active{background:#234e80}.kind{gap:6px;margin:4px 0 10px}.kind button{flex:1}button.primary{background:#1683ff;color:white;font-weight:650}button:disabled{opacity:.52}section{background:#0e1a2c;border:1px solid #233652;border-radius:16px;padding:18px;min-width:0}form{max-width:480px;margin:6vh auto}form input{width:100%;margin:5px 0 15px}h2{margin:4px 0 12px}#grid{display:grid;grid-template-columns:30% 1fr;gap:14px}#nav,#rows{max-height:64vh;overflow:auto;margin-top:12px}.item{display:flex;align-items:center;gap:5px;padding:8px 0;border-top:1px solid #22344d}.item button{padding:5px 8px}.grow{flex:1;min-width:0;overflow-wrap:anywhere}.grow small{display:block}.gold{color:#ffcb54}.dim{opacity:.55}#notice{color:#84d6ff;min-height:36px}#nav button{text-align:left}label{display:block}button:focus-visible{outline:2px solid #5ae1ff}@media(max-width:750px){#grid{display:block}#nav{max-height:23vh}main,header,section{padding:10px}.item{flex-wrap:wrap}.item .grow{min-width:120px}section{margin-bottom:10px}}
 .lf-brand{display:inline-flex;align-items:center;gap:16px;margin-right:auto;max-width:100%;flex:none}
 .lf-brand svg{display:block;width:185px;height:auto;flex:none}
 .lf-brand span{border-left:1px solid #34465e;padding-left:16px;font:600 16px/26px system-ui;letter-spacing:.01em;color:#bed0e6}
@@ -146,9 +146,22 @@ function checkUrl(v){let u=new URL(v);if(!['http:','https:'].includes(u.protocol
 
 /* Playlists: the same structure as the apps — Playlist › Group › Channel. */
 function playlists(){
- let v=loginVal||{},out=[{id:'',name:v.name||'Playlist 1',host:host(v.base)}];
- (Array.isArray(v.extra)?v.extra:[]).forEach(x=>{if(x&&/^p\d+$/.test(x.id))out.push({id:x.id,name:x.name||x.id.toUpperCase(),host:host(x.base)})});
+ let v=loginVal||{},out=[{id:'',name:v.name||'Playlist 1',host:host(v.base)+' · Xtream Codes'}];
+ (Array.isArray(v.extra)?v.extra:[]).forEach(x=>{if(x&&/^p\d+$/.test(x.id))out.push({id:x.id,name:x.name||x.id.toUpperCase(),host:x.type==='m3u'?host(x.url)+' · M3U':host(x.base)+' · Xtream Codes'})});
  return out}
+/* An M3U link from an Xtream Codes provider (get.php or /playlist/user/pass/…) is stored as Xtream
+   Codes, so the apps also get its groups, logos and the provider's guide. */
+function xtreamFromM3u(u){
+ let m=/^(.*?)\/get\.php$/i.exec(u.pathname),q=u.searchParams;
+ if(m&&q.get('username')&&q.get('password'))return{base:u.origin+m[1],user:q.get('username'),pass:q.get('password')};
+ m=/^(.*?)\/playlist\/([^/]+)\/([^/]+)(?:\/[^/]*)?$/i.exec(u.pathname);
+ if(m)return{base:u.origin+m[1],user:decodeURIComponent(m[2]),pass:decodeURIComponent(m[3])};
+ return null}
+function m3uUrl(v){let u;try{u=new URL(v.trim())}catch(e){throw Error('Enter the full M3U address, starting with http:// or https://.')}
+ if(!['http:','https:'].includes(u.protocol)||u.username||u.password)throw Error('Enter the full M3U address, starting with http:// or https://.');
+ if(u.protocol==='http:'&&!confirm('The apps will load this playlist over unencrypted HTTP. Continue?'))return null;return u}
+function plKind(k){$('addpl').dataset.kind=k;['xt','m3'].forEach(x=>{let on=(x==='xt')===(k==='xtream');$('pl-'+x).hidden=!on;$('pl-'+x).querySelectorAll('input').forEach(i=>i.required=on)});
+ document.querySelectorAll('#addpl .kind button').forEach(b=>b.classList.toggle('active',b.dataset.k===k))}
 function host(b){try{return new URL(b).host}catch(e){return ''}}
 const plOf=k=>(/^(p\d+):/.exec(String(k))||[])[1]||'';
 function plName(id){let x=playlists().find(y=>y.id===id);return x?x.name:id}
@@ -157,12 +170,16 @@ function playlistsPanel(){
  let pl=playlists();
  $('tools').innerHTML=btn('Back','run(load)')+lockButtons();
  $('body').innerHTML='<section><h2>Playlists</h2><p>Every app shows these providers side by side. Changes reach the apps the next time they open or sync.</p>'+pl.map((x,i)=>'<div class=item><div class=grow><b>'+esc(x.name)+'</b><small>'+esc(x.host||'')+(i?'':' · first playlist')+'</small></div>'+btn('Rename','renamePl('+i+')')+(i?btn('Remove','removePl('+i+')'):btn('Edit login','credentials()'))+'</div>').join('')+
- '</section><form id=addpl><section><h2>Add playlist</h2><label>Name<input id=plname required maxlength=40 placeholder="e.g. Provider B"></label><label>Server including port<input required id=plurl type=url placeholder="https://provider.example:443"></label><label>Username<input id=pluser required autocomplete=off></label><label>Password<input required id=plpass type=password autocomplete=off></label><button class=primary>Add playlist</button><p>The login is checked by the apps when they load it. A wrong login shows “!” next to the playlist in the apps.</p></section></form>';
+ '</section><form id=addpl data-kind=xtream><section><h2>Add playlist</h2><div class="row kind">'+'<button type=button data-k=xtream class=active onclick="plKind(&quot;xtream&quot;)">Xtream Codes</button><button type=button data-k=m3u onclick="plKind(&quot;m3u&quot;)">M3U playlist</button></div><label>Name<input id=plname required maxlength=40 placeholder="e.g. Provider B"></label><div id=pl-xt><label>Server including port<input required id=plurl type=url placeholder="https://provider.example:443"></label><label>Username<input id=pluser required autocomplete=off></label><label>Password<input required id=plpass type=password autocomplete=off></label></div><div id=pl-m3 hidden><label>M3U address<input id=plm3u type=url autocomplete=off placeholder="https://provider.example/playlist.m3u"></label><p>A link from an Xtream Codes provider (…/get.php?username=…&amp;password=…) is added as Xtream Codes, with its groups, logos and guide. Any other M3U is loaded by the apps as it is: groups from group-title, logos from tvg-logo.</p></div><button class=primary>Add playlist</button><p>The login is checked by the apps when they load it. A wrong login shows “!” next to the playlist in the apps.</p></section></form>';
  notice('');
- $('addpl').onsubmit=e=>{e.preventDefault();run(async()=>{let u=checkUrl($('plurl').value);if(!u)return;let v=Object.assign({},loginVal),ex=Array.isArray(v.extra)?v.extra.slice():[];
+ $('addpl').onsubmit=e=>{e.preventDefault();run(async()=>{let kind=$('addpl').dataset.kind,entry,note='Playlist added · open an app to load it';
+  if(kind==='m3u'){let u=m3uUrl($('plm3u').value);if(!u)return;let x=xtreamFromM3u(u);
+   if(x){entry=x;note='Added as Xtream Codes (found in the M3U link) · open an app to load it'}else entry={type:'m3u',url:u.href}}
+  else{let u=checkUrl($('plurl').value);if(!u)return;entry={base:u.href,user:$('pluser').value.trim(),pass:$('plpass').value}}
+  let v=Object.assign({},loginVal),ex=Array.isArray(v.extra)?v.extra.slice():[];
   let n=Math.max(Number(v.nextId)||2,...ex.map(x=>+String(x.id).slice(1)+1).filter(Boolean));
-  ex.push({id:'p'+n,name:$('plname').value.trim()||('Playlist '+n),base:u.href,user:$('pluser').value.trim(),pass:$('plpass').value});v.extra=ex;v.nextId=n+1;
-  await saveLogin(v);$('addpl').reset();notice('Playlist added · open an app to load it');playlistsPanel()})}
+  ex.push(Object.assign({id:'p'+n,name:$('plname').value.trim()||('Playlist '+n)},entry));v.extra=ex;v.nextId=n+1;
+  await saveLogin(v);$('addpl').reset();notice(note);playlistsPanel()})}
 }
 async function saveLogin(v){let r=await vault.write('login',v,authRev);authRev=r.rev;loginVal=v;window.lfKeep={name:v.name,extra:v.extra,nextId:v.nextId}}
 function renamePl(i){let pl=playlists()[i],n=prompt('Playlist name',pl.name);if(n==null||!n.trim())return;run(async()=>{let v=Object.assign({},loginVal);if(!i)v.name=n.trim().slice(0,40);else v.extra=v.extra.map(x=>x.id===pl.id?Object.assign({},x,{name:n.trim().slice(0,40)}):x);await saveLogin(v);playlistsPanel()})}
