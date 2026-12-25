@@ -1,8 +1,41 @@
 {
  "v": 1,
- "rev": 202612251310,
+ "rev": 202612251145,
  "events": true,
  "logos": [
+  {
+   "n": "ELEVEN.*(?:UHD|4K|3840)",
+   "logo": "brand-eleven-sports-1-4k-uhd.png"
+  },
+  {
+   "g": "ᵁᴴᴰ|³⁸⁴⁰|⁴ᴷ",
+   "n": "ELEVEN",
+   "logo": "brand-eleven-sports-1-4k-uhd.png"
+  },
+  {
+   "g": "8K\\| SPORT ON AIR",
+   "n": "^(?:PL:\\s*)?ELEVEN\\s*$",
+   "logo": "brand-eleven-sports-1-4k-uhd.png"
+  },
+  {
+   "n": "^(?:[A-Z]{2}:\\s*)?V\\s*SPORT\\s*(?:ULTRA|UHD)",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/nordic/norway/v-sport-ultrahd-no.png"
+  },
+  {
+   "g": "ᵁᴸᵀᴿᴬ",
+   "n": "^(?:[A-Z]{2}:\\s*)?V\\s*SPORT\\s*(?:\\*MULTI[^*]*\\*)?\\s*$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/nordic/norway/v-sport-ultrahd-no.png"
+  },
+  {
+   "g": "^(?:Strong 8K · )?4K\\|",
+   "n": "^V\\s*SPORT\\s*$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/nordic/norway/v-sport-ultrahd-no.png"
+  },
+  {
+   "g": "SWEDEN ⱽᴵᴾ",
+   "n": "^(?:SE:\\s*)?V\\s*SPORT\\s*$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/nordic/norway/v-sport-ultrahd-no.png"
+  },
   {
    "n": "^(?:(?:4K|PL|US):\\s*)?ELEVEN(?:\\s+SPORTS?)?(?:\\s+(?:PL|ᴾᴸ))?(?:\\s+(?:UHD|ᵁᴴᴰ|HD|ᴴᴰ|3840P|³⁸⁴⁰ᴾ|4K))*\\s*$",
    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/international/eleven-sports-int.png"
