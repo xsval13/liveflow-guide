@@ -1,6 +1,6 @@
 {
  "v": 1,
- "rev": 202612251110,
+ "rev": 202612251140,
  "events": true,
  "logos": [
   {
@@ -25,6 +25,259 @@
    "g": "^4K\\|",
    "n": "^(?:4K:\\s*)?TNT\\s*SPORTS?(?:\\s*[ᵁᴴᴰ³⁸⁴⁰ᴾ]+)*\\s*(?:\\(EVENT\\))?\\s*$",
    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/tnt-sports-ultimate-uk.png"
+  },
+  {
+   "n": "^NZ:\\s*Sky\\s*Sports?\\s*1(?!\\d)",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/new-zealand/sky-sport-1-nz.png"
+  },
+  {
+   "n": "^NZ:\\s*Sky\\s*Sports?\\s*2(?!\\d)",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/new-zealand/sky-sport-2-nz.png"
+  },
+  {
+   "n": "^NZ:\\s*Sky\\s*Sports?\\s*3(?!\\d)",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/new-zealand/sky-sport-3-nz.png"
+  },
+  {
+   "n": "^NZ:\\s*Sky\\s*Sports?\\s*4(?!\\d)",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/new-zealand/sky-sport-4-nz.png"
+  },
+  {
+   "n": "^NZ:\\s*Sky\\s*Sports?\\s*5(?!\\d)",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/new-zealand/sky-sport-5-nz.png"
+  },
+  {
+   "n": "^NZ:\\s*Sky\\s*Sports?\\s*6(?!\\d)",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/new-zealand/sky-sport-6-nz.png"
+  },
+  {
+   "n": "^NZ:\\s*Sky\\s*Sports?\\s*7(?!\\d)",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/new-zealand/sky-sport-7-nz.png"
+  },
+  {
+   "n": "^NZ:\\s*Sky\\s*Sports?\\s*8(?!\\d)",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/new-zealand/sky-sport-8-nz.png"
+  },
+  {
+   "n": "^NZ:\\s*Sky\\s*Sports?\\s*9(?!\\d)",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/new-zealand/sky-sport-9-nz.png"
+  },
+  {
+   "n": "^NZ:\\s*Sky\\s*Sports?\\s*(?:10\\s*)?Select",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/new-zealand/sky-sport-select-nz.png"
+  },
+  {
+   "g": "^US\\|\\s*NHL TEAM",
+   "n": "\\bducks\\b",
+   "logo": "brand-nhl-ana.png"
+  },
+  {
+   "g": "^US\\|\\s*NHL TEAM",
+   "n": "\\bcoyotes\\b",
+   "logo": "brand-nhl-ari.png"
+  },
+  {
+   "g": "^US\\|\\s*NHL TEAM",
+   "n": "\\bbruins\\b",
+   "logo": "brand-nhl-bos.png"
+  },
+  {
+   "g": "^US\\|\\s*NHL TEAM",
+   "n": "\\bsabres\\b",
+   "logo": "brand-nhl-buf.png"
+  },
+  {
+   "g": "^US\\|\\s*NHL TEAM",
+   "n": "\\bflames\\b",
+   "logo": "brand-nhl-cgy.png"
+  },
+  {
+   "g": "^US\\|\\s*NHL TEAM",
+   "n": "\\bhurricanes\\b",
+   "logo": "brand-nhl-car.png"
+  },
+  {
+   "g": "^US\\|\\s*NHL TEAM",
+   "n": "\\bblackhawks\\b",
+   "logo": "brand-nhl-chi.png"
+  },
+  {
+   "g": "^US\\|\\s*NHL TEAM",
+   "n": "\\bavalanche\\b",
+   "logo": "brand-nhl-col.png"
+  },
+  {
+   "g": "^US\\|\\s*NHL TEAM",
+   "n": "\\bblue\\s+jackets\\b",
+   "logo": "brand-nhl-cbj.png"
+  },
+  {
+   "g": "^US\\|\\s*NHL TEAM",
+   "n": "\\bstars\\b",
+   "logo": "brand-nhl-dal.png"
+  },
+  {
+   "g": "^US\\|\\s*NHL TEAM",
+   "n": "\\bred\\s+wings\\b",
+   "logo": "brand-nhl-det.png"
+  },
+  {
+   "g": "^US\\|\\s*NHL TEAM",
+   "n": "\\boilers\\b",
+   "logo": "brand-nhl-edm.png"
+  },
+  {
+   "g": "^US\\|\\s*NHL TEAM",
+   "n": "\\bpanthers\\b",
+   "logo": "brand-nhl-fla.png"
+  },
+  {
+   "g": "^US\\|\\s*NHL TEAM",
+   "n": "\\bkings\\b",
+   "logo": "brand-nhl-lak.png"
+  },
+  {
+   "g": "^US\\|\\s*NHL TEAM",
+   "n": "\\bwild\\b",
+   "logo": "brand-nhl-min.png"
+  },
+  {
+   "g": "^US\\|\\s*NHL TEAM",
+   "n": "\\bcanadiens\\b",
+   "logo": "brand-nhl-mtl.png"
+  },
+  {
+   "g": "^US\\|\\s*NHL TEAM",
+   "n": "\\bpredators\\b",
+   "logo": "brand-nhl-nsh.png"
+  },
+  {
+   "g": "^US\\|\\s*NHL TEAM",
+   "n": "\\bdevils\\b",
+   "logo": "brand-nhl-njd.png"
+  },
+  {
+   "g": "^US\\|\\s*NHL TEAM",
+   "n": "\\bislanders\\b",
+   "logo": "brand-nhl-nyi.png"
+  },
+  {
+   "g": "^US\\|\\s*NHL TEAM",
+   "n": "\\brangers\\b",
+   "logo": "brand-nhl-nyr.png"
+  },
+  {
+   "g": "^US\\|\\s*NHL TEAM",
+   "n": "\\bsenators\\b",
+   "logo": "brand-nhl-ott.png"
+  },
+  {
+   "g": "^US\\|\\s*NHL TEAM",
+   "n": "\\bflyers\\b",
+   "logo": "brand-nhl-phi.png"
+  },
+  {
+   "g": "^US\\|\\s*NHL TEAM",
+   "n": "\\bpenguins\\b",
+   "logo": "brand-nhl-pit.png"
+  },
+  {
+   "g": "^US\\|\\s*NHL TEAM",
+   "n": "\\bsharks\\b",
+   "logo": "brand-nhl-sjs.png"
+  },
+  {
+   "g": "^US\\|\\s*NHL TEAM",
+   "n": "\\bkraken\\b",
+   "logo": "brand-nhl-sea.png"
+  },
+  {
+   "g": "^US\\|\\s*NHL TEAM",
+   "n": "\\bblues\\b",
+   "logo": "brand-nhl-stl.png"
+  },
+  {
+   "g": "^US\\|\\s*NHL TEAM",
+   "n": "\\blightning\\b",
+   "logo": "brand-nhl-tbl.png"
+  },
+  {
+   "g": "^US\\|\\s*NHL TEAM",
+   "n": "\\bmaple\\s+leafs\\b",
+   "logo": "brand-nhl-tor.png"
+  },
+  {
+   "g": "^US\\|\\s*NHL TEAM",
+   "n": "\\bcanucks\\b",
+   "logo": "brand-nhl-van.png"
+  },
+  {
+   "g": "^US\\|\\s*NHL TEAM",
+   "n": "\\bgolden\\s+knights\\b",
+   "logo": "brand-nhl-vgk.png"
+  },
+  {
+   "g": "^US\\|\\s*NHL TEAM",
+   "n": "\\bcapitals\\b",
+   "logo": "brand-nhl-wsh.png"
+  },
+  {
+   "g": "^US\\|\\s*NHL TEAM",
+   "n": "\\bjets\\b",
+   "logo": "brand-nhl-wpg.png"
+  },
+  {
+   "g": "^US\\|\\s*NHL TEAM",
+   "n": "\\bmammoth\\b",
+   "logo": "brand-nhl-uta.png"
+  },
+  {
+   "g": "^US\\|\\s*NHL TEAM",
+   "n": "\\butah\\b",
+   "logo": "brand-nhl-uta.png"
+  },
+  {
+   "g": "^US\\|\\s*(?:NHL (?:TEAM )?PPV|VIAPLAY NHL PPV|NHL REPLAY)",
+   "n": "\\w",
+   "skip": "NHL\\s*NETWORK|#{3}",
+   "logo": "brand-nhl-center-ice.png"
+  },
+  {
+   "n": "^UK:\\s*SKY\\s*SPORTS?\\s*(?:\\+|PLUS)(?!\\s*\\d)(?!\\s*EVENT)",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/sky-sports-plus-hz-uk.png"
+  },
+  {
+   "g": "^UK\\|",
+   "n": "^(?:UK|VIP):\\s*SKY\\s*SPORTS?\\s*[12]\\s*(?:⁴ᵏ|&)",
+   "logo": "brand-sky-sports-uhd-uk.png"
+  },
+  {
+   "g": "^4K\\|",
+   "n": "^(?:4K:\\s*)?SKY\\s*SPORTS?\\s+DARTS",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/sky-sports-darts-uk.png"
+  },
+  {
+   "g": "^4K\\|",
+   "n": "^(?:4K:\\s*)?SKY\\s*SPORTS?\\s+F1",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/sky-sports-f1-uk.png"
+  },
+  {
+   "g": "^4K\\|",
+   "n": "^(?:4K:\\s*)?SKY\\s*SPORTS?\\s+MAIN\\s+EVENTS?",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/sky-sports-main-event-uk.png"
+  },
+  {
+   "g": "^4K\\|",
+   "n": "^(?:4K:\\s*)?SKY\\s*SPORTS?(?:\\s*[ᵁᴴᴰ³⁸⁴⁰ᴾ]+)*\\s*\\((?:LIVE-)?EVENT\\)",
+   "logo": "brand-sky-sports-uhd-uk.png"
+  },
+  {
+   "n": "^UK:\\s*SKY\\s*SPORTS?\\s*CKRECKT",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/sky-sports-cricket-uk.png"
+  },
+  {
+   "n": "^UK:\\s*SKY\\s*SPORTS?\\s*PRIME\\s*LIGE",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/sky-sports-premier-league-uk.png"
   },
   {
    "n": "^PL:\\s*(?:\\[[A-Z]{2}\\]\\s*)?Eleven\\s*Sports?\\s*(?:1\\s*)?(?:4K|UHD)(?:\\s+(?:HD|FHD|SD|UHD|4K|HDR|HEVC|P50|P60|50FPS|60FPS))*\\s*$",
@@ -592,18 +845,6 @@
   {
    "n": "^FI: TV ?7\\b",
    "logo": "none"
-  },
-  {
-   "n": "^NZ: Sky Sports? 1\\b",
-   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/new-zealand/sky-sport-1-nz.png"
-  },
-  {
-   "n": "^NZ: Sky Sports? 2\\b",
-   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/new-zealand/sky-sport-2-nz.png"
-  },
-  {
-   "n": "^NZ: Sky Sports? 3\\b",
-   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/new-zealand/sky-sport-3-nz.png"
   },
   {
    "n": "^AU: Club$",
@@ -4299,5 +4540,8 @@
    "^(?:channel\\s*)?9\\s*rush\\s+(?:nsw|sydney|newcastle|lismore|act)$",
    "au:9rushsydney"
   ]
+ ],
+ "providerLast": [
+  "^[A-Z0-9]{2,5}\\s*\\|"
  ]
 }
