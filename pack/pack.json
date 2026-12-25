@@ -1,8 +1,17 @@
 {
  "v": 1,
- "rev": 202612231930,
+ "rev": 202612251100,
  "events": true,
  "logos": [
+  {
+   "n": "^UK:\\s*Sky\\s*Sports?\\s*[12]\\s+(?:UHD|4K)\\b",
+   "logo": "brand-sky-sports-uhd-uk.png"
+  },
+  {
+   "g": "^UK\\|\\s*(?:SPORT|NOW TV SPORT)\\b",
+   "n": "^(?:UK|NOW):\\s*SKY\\s*SPORTS?\\s*[12](?:\\s*(?:UHD|4K|[ᵁᴴᴰ³⁸⁴⁰ᴾ]+))*\\s*$",
+   "logo": "brand-sky-sports-uhd-uk.png"
+  },
   {
    "n": "^PL:\\s*(?:\\[[A-Z]{2}\\]\\s*)?Eleven\\s*Sports?\\s*(?:1\\s*)?(?:4K|UHD)(?:\\s+(?:HD|FHD|SD|UHD|4K|HDR|HEVC|P50|P60|50FPS|60FPS))*\\s*$",
    "logo": "brand-pl-eleven-sports-1-4k.png"
