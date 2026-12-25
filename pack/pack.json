@@ -1,8 +1,12 @@
 {
  "v": 1,
- "rev": 202612252145,
+ "rev": 202612252210,
  "events": true,
  "logos": [
+  {
+   "n": "^(?:CZ|SK):\\s*PRIMA\\s*SPORT(?:\\s+(?:HD|FHD|UHD|SD|4K|HEVC))*\\s*$",
+   "logo": "brand-prima-sport-cz.png"
+  },
   {
    "n": "^(?:(?:DE|AT|CH|WOW|SKYGO):\\s*)SKY\\s*SPORTS?\\s+NEWS(?![a-z0-9])",
    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/sky-sport/sky-sport-news-de.png"
