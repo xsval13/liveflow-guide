@@ -1,0 +1,386 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>LiveFlow • Manager</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/flow-black-v13-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/flow-black-v13-192.png">
+<link rel="apple-touch-icon" type="image/png" sizes="180x180" href="/icons/flow-black-v13-180.png">
+<link rel="manifest" href="/liveflow-v13.webmanifest">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#09101c;color:#eef6ff;font:15px/1.5 system-ui}header,main{max-width:1260px;margin:auto;padding:20px}header,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{border-bottom:1px solid #26405a}strong{font-size:23px;letter-spacing:-1px;margin-right:auto}em{color:#52c7ff;font-style:normal}small,p{color:#abc0d9}button,input,select{color:inherit;background:#18273e;border:1px solid #2a405a;border-radius:9px;font:inherit;padding:9px 12px;max-width:100%}button{cursor:pointer}button:hover,.active{background:#234e80}button.primary{background:#1683ff;color:white;font-weight:650}button:disabled{opacity:.52}section{background:#0e1a2c;border:1px solid #233652;border-radius:16px;padding:18px;min-width:0}form{max-width:480px;margin:6vh auto}form input{width:100%;margin:5px 0 15px}h2{margin:4px 0 12px}#grid{display:grid;grid-template-columns:30% 1fr;gap:14px}#nav,#rows{max-height:64vh;overflow:auto;margin-top:12px}.item{display:flex;align-items:center;gap:5px;padding:8px 0;border-top:1px solid #22344d}.item button{padding:5px 8px}.grow{flex:1;min-width:0;overflow-wrap:anywhere}.grow small{display:block}.gold{color:#ffcb54}.dim{opacity:.55}#notice{color:#84d6ff;min-height:36px}#nav button{text-align:left}label{display:block}button:focus-visible{outline:2px solid #5ae1ff}@media(max-width:750px){#grid{display:block}#nav{max-height:23vh}main,header,section{padding:10px}.item{flex-wrap:wrap}.item .grow{min-width:120px}section{margin-bottom:10px}}
+.lf-brand{display:inline-flex;align-items:center;gap:16px;margin-right:auto;max-width:100%;flex:none}
+.lf-brand svg{display:block;width:185px;height:auto;flex:none}
+.lf-brand span{border-left:1px solid #34465e;padding-left:16px;font:600 16px/26px system-ui;letter-spacing:.01em;color:#bed0e6}
+@media(max-width:600px){.lf-brand{gap:12px;padding:4px 0}.lf-brand svg{width:min(46vw,166px)}.lf-brand span{padding-left:12px;font-size:14px;line-height:22px}}
+
+#mapping{border:1px solid #335677;border-radius:20px;margin:auto;padding:20px;background:#0d192a;color:#f4f8ff;width:min(640px,96vw);max-width:96vw;max-height:94vh;max-height:94dvh;color-scheme:dark;box-shadow:0 12px 64px #010811ab}
+#mapping[open]{display:flex;flex-direction:column;gap:12px}
+#mapping::backdrop{background:#010710ce}
+.mapHead,.mapTabs,#mapSelected,#mapFilters,.mapBottom{display:flex;gap:10px;align-items:center}
+.mapHead small{color:#56dfe3;font-size:11px;font-weight:700;letter-spacing:1.6px}
+#mapName{font-size:20px;line-height:1.25;margin:3px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mapTabs button{flex:1;background:none;border:0;border-bottom:2px solid #22354c;border-radius:0;color:#9eb4cf}
+.mapTabs button[aria-pressed=true]{color:#66e8f4;border-bottom-color:#46dfe9;background:#11263a}
+#mapSelected{min-height:62px;padding:9px 12px;border-radius:10px;background:#15263d}
+#mapSelected small{display:block;white-space:pre-line}
+#mapAuto{padding:6px 9px;font-size:13px}
+#mapCountry{max-width:45%;min-width:0}#mapFind{flex:1;min-width:0}
+#mapSummary{color:#a7bfd9;font-size:13px}
+#mapResults{overflow:auto;overscroll-behavior:contain;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;min-height:64px;height:36vh;align-content:start}
+#mapResults button{display:flex;text-align:left;align-items:center;gap:10px;min-height:64px;padding:9px;font-size:14px;background:#112036;overflow-wrap:anywhere;line-height:1.3}
+#mapResults button:hover{background:#18334e}
+#mapResults button[aria-pressed=true],.item button.mapped{border-color:#28d6e8;color:#75eff7;background:#0b3145}
+#mapResults button small{display:block;font-size:12px;line-height:1.35;margin-top:3px}
+#mapResults img{width:54px;height:36px;object-fit:contain;flex:none}
+#mapResults .more{grid-column:1/-1;min-height:38px;justify-content:center}
+#mapResults button[aria-pressed=true]::after{content:"✓";margin-left:auto;color:#72f3e6;font-weight:700}
+.mapBottom{padding-top:12px;border-top:1px solid #28405f}
+.item button.mappingBtn{font-size:13px;white-space:nowrap}
+@media(max-width:750px){#rows .item>.grow{flex-basis:calc(100% - 44px)}#rows .item{row-gap:7px}#rows .item button{min-height:34px}}
+@media(max-width:520px){#mapping{padding:13px;gap:9px}#mapName{font-size:17px}#mapResults{grid-template-columns:minmax(0,1fr)}#mapping button,#mapCountry,#mapFind{font-size:14px;padding:8px}#mapAuto{font-size:12px}#mapSelected{padding:8px}.mapBottom small{font-size:12px}#mapHint{font-size:12px}}
+@media(max-height:520px){#mapping[open]{display:block}#mapping>div{margin-bottom:8px}#mapResults{height:44vh}}
+
+.lg{width:46px;height:30px;flex:none;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#40526b,#233044);border-radius:6px;overflow:hidden}
+.lg img{max-width:90%;max-height:86%;object-fit:contain}
+.plhead{margin-top:10px;border-top:1px solid #2d4766}.plhead button{font-weight:650;color:#9fe3ff;background:none;border:0;text-align:left;padding:8px 4px}.plhead i{font-style:normal;color:#7f9ab8;font-weight:400;font-size:13px}
+.num{color:#7f9ab8;font-variant-numeric:tabular-nums;display:inline-block;min-width:2.3em}
+.item.sel{background:#13304e}.item input[type=checkbox]{width:18px;height:18px;margin:0 3px;flex:none;accent-color:#1683ff}
+#gbar,#cbar{gap:6px;margin-top:8px}#gbar:empty,#cbar:empty{display:none}#gbar button,#cbar button{padding:5px 9px}
+label.check{display:flex;gap:8px;align-items:center;margin:0 0 14px}label.check input{width:auto;margin:0}
+.item .grow{cursor:default}
+</style>
+<header><div class="lf-brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 820 200" width="1640" height="400" role="img" aria-label="LiveFlow TV">
+<path fill="#00F3E2" d="M0 111V36C0 8 27-9 52 5L158 65C168 71 174 78 176 88C163 67 124 59 92 72C62 84 44 117 0 111Z"/>
+<path fill="#007AFF" d="M0 132C41 141 66 114 92 95C113 80 133 74 152 77C170 80 179 89 176 103C174 113 167 120 157 126L52 186C27 201 0 183 0 156Z"/>
+<g fill="#FFFFFF" fill-rule="evenodd">
+<path d="M227 54H247V110H276V127H227Z"/>
+<circle cx="292" cy="58.5" r="10.5"/>
+<path d="M282.5 74H301.5V127H282.5Z"/>
+<path d="M305 74H325L336 106L347 74H367L345 127H326Z"/>
+<path d="M421 105H383C384 112 389 115 396 115C402 115 406 113 410 109L420 119C414 126 406 129 395 129C377 129 364 118 364 101C364 85 376 72 393 72C411 72 423 84 421 105ZM383 95H403C402 89 398 86 393 86C388 86 384 89 383 95Z"/>
+<path d="M428 54H480V71H448V84H477V100H448V127H428Z"/>
+<path d="M486 50H505V127H486Z"/>
+<path d="M511 100.5C511 84 524 72 541 72S571 84 571 100.5S558 129 541 129S511 117 511 100.5ZM530 100.5C530 108 534.5 113 541 113S552 108 552 100.5S547.5 88 541 88S530 93 530 100.5Z"/>
+<path d="M571 74H590L598 104L607 74H623L632 104L640 74H659L641 127H624L615 100L606 127H589Z"/>
+</g>
+<path fill="#00F3E2" d="M674 54H734V71H714V127H694V71H674ZM735 54H757L774 101L791 54H812L783 127H764Z"/>
+</svg><span>Manager</span></div><div id=tools></div></header>
+<main><div id=notice role=status></div><div id=body></div></main>
+<dialog id="mapping" aria-labelledby="mapName">
+ <div class="mapHead"><div class="grow"><small>CHANNEL SETTINGS</small><h2 id="mapName"></h2></div><button id="mapClose" aria-label="Close">✕</button></div>
+ <div class="mapTabs"><button id="mapLogo">Logo</button><button id="mapGuide">TV guide (EPG)</button></div>
+ <div id="mapSelected"><div class="grow"><b id="mapValue"></b><small id="mapHint"></small></div><button id="mapAuto">Automatic</button></div>
+ <div id="mapFilters"><select id="mapCountry" aria-label="Country"></select><input id="mapFind" type="search" autocomplete="off" aria-label="Filter results"></div>
+ <div id="mapSummary" role="status"></div>
+ <div id="mapResults"></div>
+ <div class="mapBottom"><small class="grow">Apply, then choose Save to TV.</small><button id="mapCancel">Cancel</button><button class="primary" id="mapApply">Apply</button></div>
+</dialog>
+<script>function hex(b){return Array.from(new Uint8Array(b)).map(n=>('0'+n.toString(16)).slice(-2)).join('')}
+function box(code,base){
+ var enc=new TextEncoder(),dec=new TextDecoder(),sub=crypto.subtle;
+ if(!sub)throw Error('Web Crypto unavailable on this device');
+ var key=sub.importKey('raw',new Uint8Array(code.match(/../g).map(s=>parseInt(s,16))),'AES-GCM',false,['encrypt','decrypt']);
+ var token=sub.digest('SHA-256',enc.encode('LiveFlow auth '+code)).then(hex);
+ function run(slot,body){
+ return token.then(function(t){return new Promise(function(ok,no){
+ var x=new XMLHttpRequest();x.open('POST',base+'/v1/'+slot);x.setRequestHeader('Authorization','Bearer '+t);x.timeout=45000;
+ x.onload=function(){if(x.status===200){try{return ok(JSON.parse(x.responseText))}catch(e){}}no(Error(x.status===401?'Check pairing key':x.status===409?'Changes detected. Reload before saving.':'Sync error '+x.status))};
+ x.onerror=x.ontimeout=function(){no(Error('Cloud connection unavailable'))};x.send(JSON.stringify(body))
+ })})}
+ function params(slot,iv){return {name:'AES-GCM',iv:iv,additionalData:enc.encode('LiveFlow1/'+slot)}}
+ function read(slot,rev){return run(slot,{known:rev}).then(function(r){
+ if(!r.data)return r;
+ var buf=Uint8Array.from(atob(r.data),c=>c.charCodeAt(0));
+ return key.then(k=>sub.decrypt(params(slot,buf.slice(0,12)),k,buf.slice(12))).then(b=>({rev:r.rev,value:JSON.parse(dec.decode(b))}))
+ })}
+ function write(slot,value,rev){
+ var iv=crypto.getRandomValues(new Uint8Array(12));
+ return key.then(k=>sub.encrypt(params(slot,iv),k,enc.encode(JSON.stringify(value)))).then(function(b){
+ var bytes=new Uint8Array(b),out=String.fromCharCode.apply(null,iv);
+ for(var i=0;i<bytes.length;i+=8192)out+=String.fromCharCode.apply(null,bytes.subarray(i,i+8192));
+ return run(slot,{data:btoa(out),rev:rev})
+ })}
+ return {read:read,write:write}
+}
+function defaults(){return {fav:[],order:[],hidden:[],muted:[],groups:[],rank:[],labels:{},titles:{}}}
+function arrange(rows,order){let keys=new Map(order.map((k,i)=>[k,i]));return rows.map((r,i)=>[r,keys.has(r[0])?keys.get(r[0]):order.length+i]).sort((a,b)=>a[1]-b[1]).map(x=>x[0])}
+
+const $=id=>document.getElementById(id),notice=t=>$('notice').textContent=t,esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+let vault,authRev=0,rev=0,p,groups=[],list=[],view='all',dirty=false,limit=120,byId,groupNames,loginVal=null;
+let selC=new Set(),selG=new Set(),lastC=-1,lastG=-1,collapsed=new Set();
+function run(f){Promise.resolve().then(f).catch(e=>notice(e.message||'Unable to sync'))}
+function btn(label,action,cl='',title=''){return '<button class="'+cl+'" title="'+title+'" onclick="'+action+'">'+label+'</button>'}
+const KEY='lfManagerKey';
+function savedKey(){try{return localStorage.getItem(KEY)||''}catch(e){return ''}}
+function pairForm(){
+ $('body').innerHTML='<form id=pair><section><small>PERSONAL TV</small><h2>Pair your television</h2><p>Open LiveFlow on your TV and choose Pair with Cloudflare. Enter the private key shown on the TV.</p><input required autocomplete=off type=password id=code placeholder="32-character pairing key"><label class=check><input type=checkbox id=remember> Remember the key on this device</label><button class=primary>Open manager</button><p>Without “Remember” the key stays in this tab only. Remember it only on your own device.</p></section></form>';
+ $('pair').onsubmit=e=>{e.preventDefault();run(async()=>{let k=$('code').value.toLowerCase().replace(/[\s-]/g,'');if(!/^[a-f0-9]{32}$/.test(k))throw Error('Enter all 32 characters.');if($('remember').checked)try{localStorage.setItem(KEY,k)}catch(e){}openVault(k)})};
+}
+function openVault(k){vault=box(k,'');notice('Connecting…');return load()}
+function lock(){try{sessionStorage.setItem('lfManagerLocked','1')}catch(e){}location.reload()}
+function forget(){if(!confirm('Forget the pairing key on this device?'))return;try{localStorage.removeItem(KEY);sessionStorage.removeItem('lfManagerLocked')}catch(e){}location.reload()}
+function lockButtons(){return btn('Lock','lock()')+(savedKey()?btn('Forget device','forget()','','Remove the remembered pairing key from this device'):'')}
+(function(){let k=savedKey(),locked=false;try{locked=sessionStorage.getItem('lfManagerLocked')==='1'}catch(e){}
+ if(k&&!locked)run(()=>openVault(k));else{pairForm();if(k&&locked){$('code').value=k;$('remember').checked=true}}})();
+function tools(){ $('tools').innerHTML=btn('Playlists','if(!dirty||confirm(&quot;Discard unsaved changes?&quot;))playlistsPanel()')+btn('Reload','if(!dirty||confirm(&quot;Discard edits?&quot;))run(load)')+lockButtons()}
+async function load(){
+ let login=await vault.read('login');authRev=login.rev;loginVal=login.value||null;window.lfKeep=login.value?{name:login.value.name,extra:login.value.extra,nextId:login.value.nextId}:{};
+ $('tools').innerHTML=lockButtons();
+ if(!login.value)return credentials();
+ let cat=await vault.read('catalog'),pref=await vault.read('prefs');rev=pref.rev;p=pref.value||defaults();
+ if(!cat.value||cat.value.login!==authRev){
+ tools();
+ $('body').innerHTML='<section><h2>Waiting for the TV</h2><p>Keep LiveFlow open on a TV, phone or the web app. It will download the channel lists and send the encrypted catalogue. Check it for login errors.</p>'+btn('Check again','run(load)','primary')+btn('Playlists','playlistsPanel()')+'</section>';notice('Playlists saved');return}
+ notice('Opening encrypted catalogue…');groups=cat.value.groups;list=[];
+ for(let i=0;i<cat.value.count;i++){let part=await vault.read(cat.value.bank+i);if(part.value.tag!==cat.value.tag)throw Error('Catalogue changed. Reload.');list.push(...part.value.rows)}
+ byId=new Map(list.map(r=>[r[0],r]));groupNames=new Map(groups);dirty=false;view='all';selC.clear();selG.clear();
+ tools();
+ $('body').innerHTML='<div id=grid><section><h2>Groups</h2><div class=row><input id=gq class=grow placeholder="Find groups" oninput="nav()">'+btn('+ New','addGroup()')+'</div><div id=gbar class=row></div><div id=nav></div></section><section><div class=row><h2 class=grow id=heading></h2>'+btn('Save to TV','run(saveChanges)','primary')+'</div><div class=row id=actions></div><div class=row id=cbar></div><p><input id=q style="width:100%" placeholder="Search channels in this list" oninput="limit=120;rows()"></p><small>☐ Select (Ctrl / Shift + click for several) · ★ Favourite · ↑ ↓ Move · # Set position · + Add to group</small><div id=rows></div></section></div>';
+ notice(list.length.toLocaleString()+' channels · '+groups.length+' provider groups');draw();logoEngine()
+}
+function credentials(){
+ $('tools').innerHTML=btn('Back','run(load)')+lockButtons();
+ let pl=playlists();
+ $('body').innerHTML='<form id=login><section><h2>'+(pl.length>1?esc(pl[0].name)+' · first playlist':'Xtream Codes')+'</h2><p>Credentials are encrypted in your browser. The TV connects to your provider directly.</p><label>Server including port<input required id=url type=url placeholder="https://provider.example:443"></label><label>Username<input id=user required autocomplete=off></label><label>Password<input required id=pass type=password autocomplete=off></label><button class=primary>Save</button><p>Use HTTPS where available. Updating credentials restarts playback. Use the same subscription to keep channel IDs consistent.</p></section></form>';notice('');
+ $('login').onsubmit=e=>{e.preventDefault();run(async()=>{let u=checkUrl($('url').value);if(!u)return;
+ let r=await vault.write('login',Object.assign({},window.lfKeep||{},{base:u.href,user:$('user').value.trim(),pass:$('pass').value}),authRev);authRev=r.rev;$('login').reset();await load()})}
+}
+function checkUrl(v){let u=new URL(v);if(!['http:','https:'].includes(u.protocol)||u.username||u.password||u.search||u.hash)throw Error('Enter the provider base address only.');if(u.protocol==='http:'&&!confirm('The TV will send credentials to the provider over unencrypted HTTP. Continue?'))return null;return u}
+
+/* Playlists: the same structure as the apps — Playlist › Group › Channel. */
+function playlists(){
+ let v=loginVal||{},out=[{id:'',name:v.name||'Playlist 1',host:host(v.base)}];
+ (Array.isArray(v.extra)?v.extra:[]).forEach(x=>{if(x&&/^p\d+$/.test(x.id))out.push({id:x.id,name:x.name||x.id.toUpperCase(),host:host(x.base)})});
+ return out}
+function host(b){try{return new URL(b).host}catch(e){return ''}}
+const plOf=k=>(/^(p\d+):/.exec(String(k))||[])[1]||'';
+function plName(id){let x=playlists().find(y=>y.id===id);return x?x.name:id}
+function groupTitle(k){let t=p.titles[k]||groupNames.get(k)||k;if(!p.titles[k]&&playlists().length>1)t=String(t).replace(/^[^·]{1,60} · /,'');return t}
+function playlistsPanel(){
+ let pl=playlists();
+ $('tools').innerHTML=btn('Back','run(load)')+lockButtons();
+ $('body').innerHTML='<section><h2>Playlists</h2><p>Every app shows these providers side by side. Changes reach the apps the next time they open or sync.</p>'+pl.map((x,i)=>'<div class=item><div class=grow><b>'+esc(x.name)+'</b><small>'+esc(x.host||'')+(i?'':' · first playlist')+'</small></div>'+btn('Rename','renamePl('+i+')')+(i?btn('Remove','removePl('+i+')'):btn('Edit login','credentials()'))+'</div>').join('')+
+ '</section><form id=addpl><section><h2>Add playlist</h2><label>Name<input id=plname required maxlength=40 placeholder="e.g. Provider B"></label><label>Server including port<input required id=plurl type=url placeholder="https://provider.example:443"></label><label>Username<input id=pluser required autocomplete=off></label><label>Password<input required id=plpass type=password autocomplete=off></label><button class=primary>Add playlist</button><p>The login is checked by the apps when they load it. A wrong login shows “!” next to the playlist in the apps.</p></section></form>';
+ notice('');
+ $('addpl').onsubmit=e=>{e.preventDefault();run(async()=>{let u=checkUrl($('plurl').value);if(!u)return;let v=Object.assign({},loginVal),ex=Array.isArray(v.extra)?v.extra.slice():[];
+  let n=Math.max(Number(v.nextId)||2,...ex.map(x=>+String(x.id).slice(1)+1).filter(Boolean));
+  ex.push({id:'p'+n,name:$('plname').value.trim()||('Playlist '+n),base:u.href,user:$('pluser').value.trim(),pass:$('plpass').value});v.extra=ex;v.nextId=n+1;
+  await saveLogin(v);$('addpl').reset();notice('Playlist added · open an app to load it');playlistsPanel()})}
+}
+async function saveLogin(v){let r=await vault.write('login',v,authRev);authRev=r.rev;loginVal=v;window.lfKeep={name:v.name,extra:v.extra,nextId:v.nextId}}
+function renamePl(i){let pl=playlists()[i],n=prompt('Playlist name',pl.name);if(n==null||!n.trim())return;run(async()=>{let v=Object.assign({},loginVal);if(!i)v.name=n.trim().slice(0,40);else v.extra=v.extra.map(x=>x.id===pl.id?Object.assign({},x,{name:n.trim().slice(0,40)}):x);await saveLogin(v);playlistsPanel()})}
+function removePl(i){let pl=playlists()[i];if(!confirm('Remove playlist “'+pl.name+'”? Its channels disappear from all apps.'))return;run(async()=>{let v=Object.assign({},loginVal);v.extra=v.extra.filter(x=>x.id!==pl.id);await saveLogin(v);playlistsPanel()})}
+
+const title=k=>groupTitle(k), label=r=>p.labels[r[0]]||r[1],check=(x,q)=>String(x).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(q.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase());
+let menu=[],visible=[],ordered=[],custom,provider,ranked=[],plView=null,gpos=new Map();
+function nav(){
+ ranked=arrange(groups,p.rank);let pl=playlists(),many=pl.length>1,q=$('gq').value;gpos=new Map();
+ menu=[['all','All channels'],['fav','★ Favourites'],['hidden','Hidden channels'],['mapped','Logo & EPG edits'],...p.groups.map((g,i)=>['c'+i,'◆ '+g.name])];
+ let html=menu.map(([k,n],i)=>check(n,q)?'<div class=item>'+btn(esc(n),'select('+i+')','grow '+(k===view?'active':''))+'</div>':'').join('');
+ pl.forEach(x=>{
+  let mine=ranked.filter(([k])=>plOf(k)===x.id);if(!mine.length&&!many)return;
+  if(many){let c=collapsed.has(x.id);html+='<div class="plhead">'+btn((c?'▸ ':'▾ ')+esc(x.name)+' <i>'+mine.length+' groups</i>','togglePl(&quot;'+x.id+'&quot;)','grow')+'</div>';if(c)return;
+   let k='pl:'+x.id;menu.push([k,'All Playlist Channels · '+x.name]);if(check('All Playlist Channels',q))html+='<div class=item>'+btn('All Playlist Channels','select('+(menu.length-1)+')','grow '+(k===view?'active':''))+'</div>'}
+  mine.forEach(([k],j)=>{gpos.set(k,j+1);menu.push(['g:'+k,title(k)]);let n=(p.muted.includes(k)?'◌ ':'')+title(k);if(!check(n,q)&&!check(String(j+1),q))return;let i=menu.length-1,s=selG.has(k);
+   html+='<div class="item grp'+(s?' sel':'')+'"><input type=checkbox '+(s?'checked':'')+' onclick="pickG(event,'+i+')" aria-label="Select group"><button class="grow '+('g:'+k===view?'active':'')+'" onclick="openG(event,'+i+')"><span class=num>'+(j+1)+'.</span> '+esc(n)+'</button></div>'})
+ });
+ $('nav').innerHTML=html;gbar()
+}
+function togglePl(id){collapsed.has(id)?collapsed.delete(id):collapsed.add(id);nav()}
+const gkeys=()=>menu.map(m=>m[0]).filter(k=>k.startsWith('g:')).map(k=>k.slice(2));
+function pickG(e,i){e.stopPropagation();let k=menu[i][0].slice(2),all=gkeys(),n=all.indexOf(k);
+ if(e.shiftKey&&lastG>=0){let a=Math.min(lastG,n),b=Math.max(lastG,n);all.slice(a,b+1).forEach(x=>selG.add(x))}else selG.has(k)?selG.delete(k):selG.add(k);lastG=n;nav()}
+function openG(e,i){if(e.ctrlKey||e.metaKey||e.shiftKey)return pickG(e,i);select(i)}
+function gbar(){let n=selG.size;$('gbar').innerHTML=n?'<small class=grow>'+n+' group'+(n>1?'s':'')+' selected</small>'+btn('Hide','bulkG(1)')+btn('Show','bulkG(0)')+btn('Move to #','moveGroups()')+btn('Clear','selG.clear();lastG=-1;nav()'):''}
+function bulkG(hide){selG.forEach(k=>{let i=p.muted.indexOf(k);if(hide&&i<0)p.muted.push(k);if(!hide&&i>=0)p.muted.splice(i,1)});change()}
+function select(i){view=menu[i][0];$('q').value='';limit=120;selC.clear();lastC=-1;$('rows').scrollTop=0;draw()}
+function draw(){nav();custom=view[0]==='c'?p.groups[+view.slice(1)]:null;provider=view.startsWith('g:')?view.slice(2):null;plView=view.startsWith('pl:')?view.slice(3):null;
+ let h=menu.find(x=>x[0]===view)?.[1]||'Channels';if(provider!=null)h=(gpos.get(provider)?gpos.get(provider)+'. ':'')+h+(playlists().length>1?' · '+plName(plOf(provider)):'');
+ $('heading').textContent=h;
+ $('actions').innerHTML=custom?btn('Rename','renameGroup()')+btn('Delete group','removeGroup()'):provider!=null?btn('Rename','renameGroup()')+btn(p.muted.includes(provider)?'Show group':'Hide group','toggle(p.muted,provider)')+btn('Set group position','moveGroup()'):'';
+ rows()}
+function rows(){
+ let base=custom?custom.ids:view==='fav'?p.fav:null;
+ ordered=base?base.map(k=>byId.get(k)).filter(Boolean):arrange(list,p.order).filter(r=>provider!=null?r[2]===provider:plView!=null?plOf(r[0])===plView:view==='hidden'?p.hidden.includes(r[0]):view==='mapped'?!!p.stationMap?.[r[0]]:true);
+ visible=ordered.filter(r=>check(label(r),$('q').value)||check(r[1],$('q').value));
+ let many=playlists().length>1;
+ $('rows').innerHTML=visible.slice(0,limit).map((r,i)=>{let k=r[0],hidden=p.hidden.includes(k),fav=p.fav.includes(k),s=selC.has(k);
+ return '<div class="item ch'+(hidden?' dim':'')+(s?' sel':'')+'"><input type=checkbox '+(s?'checked':'')+' onclick="pickC(event,'+i+')" aria-label="Select channel"><span class=lg data-i="'+i+'"></span>'+btn(fav?'★':'☆','toggle(p.fav,visible['+i+'][0])',fav?'gold':'','Favourite')+'<div class=grow onclick="rowClick(event,'+i+')">'+esc(label(r))+'<small>'+esc(title(r[2]))+(many&&provider==null&&plView==null?' · '+esc(plName(plOf(r[0]))):'')+'</small></div>'+btn('↑','move('+i+',-1)','','Move up')+btn('↓','move('+i+',1)','','Move down')+btn('#','move('+i+',0)','','Set position')+mappingButton(k,i)+btn('✎','rename('+i+')','','Rename channel')+btn('+','assign('+i+')','','Add to custom group')+(custom?btn('−','toggle(custom.ids,visible['+i+'][0])','','Remove from group'):'')+btn(hidden?'Show':'Hide','toggle(p.hidden,visible['+i+'][0])')+'</div>'}).join('')+(visible.length>limit?btn('Show more','limit+=120;rows()'):'')+'<p>'+visible.length.toLocaleString()+' results</p>';
+ cbar();paintLogos()
+}
+function pickC(e,i){let k=visible[i][0];if(e.shiftKey&&lastC>=0){let a=Math.min(lastC,i),b=Math.max(lastC,i);visible.slice(a,b+1).forEach(r=>selC.add(r[0]))}else selC.has(k)?selC.delete(k):selC.add(k);lastC=i;rows()}
+function rowClick(e,i){if(e.ctrlKey||e.metaKey||e.shiftKey){e.preventDefault();pickC(e,i)}}
+function cbar(){let n=selC.size;$('cbar').innerHTML=n?'<small class=grow>'+n+' channel'+(n>1?'s':'')+' selected</small>'+btn('★','bulkC(&quot;fav&quot;,1)','','Add to favourites')+btn('☆','bulkC(&quot;fav&quot;,0)','','Remove from favourites')+btn('Hide','bulkC(&quot;hidden&quot;,1)')+btn('Show','bulkC(&quot;hidden&quot;,0)')+btn('+ Group','assignMany()')+(custom?btn('− Group','removeMany()'):'')+btn('Move to #','moveMany()')+btn('Select all','visible.forEach(r=>selC.add(r[0]));rows()')+btn('Clear','selC.clear();lastC=-1;rows()'):''}
+function bulkC(kind,on){let a=p[kind];selC.forEach(k=>{let i=a.indexOf(k);if(on&&i<0)a.push(k);if(!on&&i>=0)a.splice(i,1)});change()}
+function pickGroup(){if(!p.groups.length){let name=prompt('Create a group for these channels')?.trim();if(!name)return null;p.groups.push({name,ids:[]})}let j=p.groups.length===1?0:Number(prompt(p.groups.map((g,n)=>(n+1)+' · '+g.name).join('\n')+'\nGroup number'))-1;return p.groups[j]||null}
+function assignMany(){let g=pickGroup();if(!g)return;ordered.forEach(r=>{if(selC.has(r[0])&&!g.ids.includes(r[0]))g.ids.push(r[0])});change()}
+function removeMany(){custom.ids=custom.ids.filter(k=>!selC.has(k));selC.clear();change()}
+function setOrder(a){if(custom)custom.ids=a;else if(view==='fav')p.fav=a;else if(view!=='all'){let ids=new Set(a),x=0;p.order=arrange(list,p.order).map(r=>ids.has(r[0])?a[x++]:r[0])}else p.order=a}
+function moveMany(){let a=ordered.map(r=>r[0]),pick=a.filter(k=>selC.has(k)),rest=a.filter(k=>!selC.has(k)),j=Number(prompt('Move '+pick.length+' channels to position (1–'+(rest.length+1)+')'))-1;if(!(j>=0&&j<=rest.length))return;rest.splice(j,0,...pick);setOrder(rest);change()}
+function change(){dirty=true;notice('Unsaved changes · Save to TV when ready');draw()}
+function toggle(a,k){let i=a.indexOf(k);if(i<0)a.push(k);else a.splice(i,1);change()}
+function addGroup(){let n=prompt('New group name')?.trim();if(n){view='c'+p.groups.length;p.groups.push({name:n,ids:[]});$('gq').value='';change()}}
+function removeGroup(){if(confirm('Delete this group? Channels remain available.')){p.groups.splice(+view.slice(1),1);view='all';change()}}
+function renameGroup(){let n=prompt('Group name',custom?custom.name:title(provider))?.trim();if(n){if(custom)custom.name=n;else p.titles[provider]=n;change()}}
+function rename(i){let r=visible[i],n=prompt('Display name (empty restores original)',label(r));if(n!=null){p.labels[r[0]]=n.trim();change()}}
+function assign(i){let g=pickGroup();if(g&&!g.ids.includes(visible[i][0])){g.ids.push(visible[i][0]);change()}}
+/* Group positions count only inside the group's own playlist. */
+function placeInPlaylist(keys,j){let all=ranked.map(x=>x[0]),pl=plOf(keys[0]),mine=all.filter(k=>plOf(k)===pl),pick=mine.filter(k=>keys.includes(k)),rest=mine.filter(k=>!keys.includes(k));
+ if(!(j>=0&&j<=rest.length))return false;rest.splice(j,0,...pick);let x=0;p.rank=all.map(k=>plOf(k)===pl?rest[x++]:k);return true}
+function moveGroup(){let pl=plOf(provider),n=ranked.filter(([k])=>plOf(k)===pl).length,j=Number(prompt('Group position in '+plName(pl)+' (1–'+n+')',gpos.get(provider)||''))-1;if(placeInPlaylist([provider],j))change()}
+function moveGroups(){let keys=[...selG],pls=new Set(keys.map(plOf));if(pls.size>1)return notice('Select groups from one playlist to move them together.');let pl=plOf(keys[0]),n=ranked.filter(([k])=>plOf(k)===pl).length-keys.length+1,j=Number(prompt('Move '+keys.length+' groups to position in '+plName(pl)+' (1–'+n+')'))-1;if(placeInPlaylist(keys,j))change()}
+function move(i,d){let a=ordered.map(r=>r[0]),k=visible[i][0],n=a.indexOf(k),j=d?n+d:Number(prompt('Position in this list (1–'+a.length+')'))-1;if(!a[j])return;a.splice(n,1);a.splice(j,0,k);setOrder(a);change()}
+async function saveChanges(){if(!list.some(r=>!p.hidden.includes(r[0])&&!p.muted.includes(r[2])))throw Error('Keep at least one channel visible.');let snapshot=JSON.stringify(p);notice('Saving…');let r=await vault.write('prefs',p,rev);rev=r.rev;dirty=snapshot!==JSON.stringify(p);notice(dirty?'Newer edits still unsaved':'Saved · Open Sync on the TV to apply now')}
+
+/* Channel logos: the apps' own logo code, run in a frame next to this page. */
+let logoFrame=null,logoReady=false,logoCache=new Map();
+function logoEngine(){if(logoFrame)return;logoFrame=document.createElement('iframe');logoFrame.src='/app/logos.html';logoFrame.hidden=true;logoFrame.title='logos';document.body.append(logoFrame);
+ window.addEventListener('message',e=>{if(e.source===logoFrame.contentWindow&&e.data==='lf-logos-ready'){logoReady=true;logoCache.clear();paintLogos()}})}
+function logoFor(r){let pin=p.stationMap?.[r[0]]?.l,k=(pin||'')+'|'+r[1]+'|'+r[2];if(logoCache.has(k))return logoCache.get(k);let u='';
+ try{u=logoFrame.contentWindow.lfLogo(r[1],rawGroup(r[2]),pin||'')}catch(e){}logoCache.set(k,u);return u}
+function rawGroup(k){let g=String(groupNames.get(k)||'');return playlists().length>1?g.replace(/^[^·]{1,60} · /,''):g}
+function paintLogos(){if(!logoReady)return;document.querySelectorAll('#rows .lg[data-i]').forEach(el=>{let r=visible[+el.dataset.i];if(!r)return;let u=logoFor(r);el.replaceChildren();if(!u)return;let img=new Image();img.alt='';img.referrerPolicy='no-referrer';img.onerror=()=>img.remove();img.src=u;el.append(img)})}
+
+// Only public catalogue IDs reach the guide host. Channel assignments stay inside vault prefs.
+const guideRoot='https://raw.githubusercontent.com/xsval13/liveflow-guide/data/';
+const markRoot='https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/';
+let editing=null,requestNo=0,previewNo=0,publicLists=new Map();
+const normName=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\+/g,'plus').replace(/&/g,'and').replace(/[^a-z0-9]/g,'');
+const countryNames={int:'International',xx:'International',xn:'Nordic',xe:'Europe',xa:'Africa',xs:'Asia',xl:'Latin America',xm:'Middle East',xc:'Caribbean',uk:'United Kingdom',gb:'United Kingdom',us:'United States',cz:'Czechia',sk:'Slovakia'};
+const countryName=c=>{if(countryNames[c])return countryNames[c];try{return new Intl.DisplayNames(['en'],{type:'region'}).of(c.toUpperCase())}catch(e){return c.toUpperCase()}};
+function listJSON(url){
+ let item=publicLists.get(url);
+ if(item&&item.until>Date.now())return item.promise;
+ const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),14000);
+ const promise=fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',signal:ctrl.signal}).then(r=>{if(!r.ok)throw Error('Catalogue unavailable');return r.json()}).catch(e=>{publicLists.delete(url);throw e}).finally(()=>clearTimeout(timer));
+ if(publicLists.size>=16)publicLists.delete(publicLists.keys().next().value);
+ publicLists.set(url,{promise,until:Date.now()+1800000});return promise
+}
+function matchCountry(channel){
+ let s=channel[1],code=(s.match(/^\s*[\[|(]?\s*([a-z]{2,3})\s*[\]|):–-]/i)||[])[1];
+ if(code)return ({gb:'uk',can:'ca',usa:'us',cze:'cz',svk:'sk',ger:'de',pol:'pl',eng:'uk'})[code.toLowerCase()]||code.toLowerCase();
+ let name=String(groupNames.get(channel[2])||'').split(/\s+[-|]/)[0].toLowerCase();
+ return ({czech:'cz',czechia:'cz','czech republic':'cz',slovakia:'sk',canada:'ca','united kingdom':'uk','united states':'us',germany:'de',austria:'at',poland:'pl',hungary:'hu',sweden:'se',norway:'no',denmark:'dk',finland:'fi'})[name]||''
+}
+function hintName(name){
+ return name.replace(/^\s*[\[|(]?\s*[a-z]{2,3}\s*[\]|):–-]\s*/i,'').replace(/(\s+(?:HD|FHD|4K|SD|UHD|HEVC|P50|50FPS|60FPS|backup|Canada|N))+$/i,'').replace(/^sky sport /i,'Sky Sports ').replace(/^bein sport\b/i,'beIN Sports').replace(/^ct\s*:?\s*d[eé][cč]ko$/i,'ČT D').trim()
+}
+function mappingButton(k,i){
+ let pin=p.stationMap?.[k];
+ return btn('Logo &amp; EPG','editStation('+i+')','mappingBtn'+(pin?' mapped':''),'Choose channel logo and TV guide')
+}
+function editStation(i){
+ let ch=visible[i];if(!ch)return;
+ const choice={...p.stationMap?.[ch[0]]};
+ const country=matchCountry(ch);
+ editing={key:ch[0],value:choice,tab:'',ch,country,items:[],q:{logo:hintName(ch[1]),guide:hintName(ch[1])},cc:{logo:country==='uk'?'gb':country,guide:choice.g?.match(/^[a-z]{2,3}(?=[0-9a-f]{24}$)/)?.[0]||country}};
+ $('mapName').textContent=label(ch);$('mapping').showModal();selectTab(choice.g?'guide':'logo')
+}
+function closeStation(){requestNo++;previewNo++;editing=null;$('mapping').close()}
+$('mapClose').onclick=$('mapCancel').onclick=closeStation;
+$('mapping').oncancel=e=>{e.preventDefault();closeStation()};
+$('mapApply').onclick=()=>{
+ if(!editing)return;
+ let {key,value}=editing;let map=p.stationMap||(p.stationMap={});
+ if(value.g||value.l)map[key]=value;else delete map[key];
+ closeStation();change()
+};
+$('mapAuto').onclick=()=>{
+ const v=editing.value;
+ if(editing.tab==='guide'){delete v.g;delete v.n}else delete v.l;
+ selectionStatus();showMatches()
+};
+$('mapLogo').onclick=()=>selectTab('logo');
+$('mapGuide').onclick=()=>selectTab('guide');
+$('mapFind').oninput=()=>{editing.q[editing.tab]=$('mapFind').value;showMatches()};
+$('mapCountry').onchange=()=>{editing.cc[editing.tab]=$('mapCountry').value;loadOptions()};
+function describeGuide(name){
+ return name.replace(/^ctd$/,'ČT :D').replace(/^ctsport$/,'ČT SPORT').replace(/^ct(\d+)$/,'ČT $1').replace(/^novasport/,'NOVA SPORT ').replace(/^skysports/,'SKY SPORTS ').replace('mainevent','MAIN EVENT').replace(/^beinsports/,'beIN SPORTS ').replace(/([a-z])([0-9])/g,'$1 $2').replace(/-/g,' ').toUpperCase()
+}
+async function selectionStatus(){
+ const token=++previewNo,{tab,value}=editing,guide=tab==='guide',id=guide?value.g:value.l;
+ $('mapValue').textContent=id?(guide?value.n||id:describeGuide(id.split('/').pop().replace(/\.png$/,''))):'Automatic';
+ $('mapAuto').disabled=!id;
+ $('mapHint').textContent=guide?(id?'Loading preview…':'Choose a guide to override the provider.'): (id?'Selected in Manager.':'Use the TV’s local choice and automatic matching.');
+ if(!guide||!id||!/^[a-z]{2,3}[a-f0-9]{24}$/.test(id))return;
+ try{
+  let data=await listJSON(guideRoot+'ch/'+id+'.json');
+  if(token!==previewNo)return;
+  let time=Date.now()/1000,current=data.find(e=>e[0]<=time&&e[1]>time),next=data.find(e=>e[0]>= (current?current[1]:time));
+  const hh=t=>new Date(t*1000).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+  $('mapHint').textContent=(current?'Now · '+String(current[2]).slice(0,95):'No current listing')+(next?'\n'+hh(next[0])+' · '+String(next[2]).slice(0,95):'')
+ }catch(e){if(token===previewNo)$('mapHint').textContent='Preview unavailable. Check this guide before saving.'}
+}
+async function selectTab(tab){
+ editing.tab=tab;
+ for(const t of ['logo','guide'])$('map'+(t==='logo'?'Logo':'Guide')).setAttribute('aria-pressed',String(t===tab));
+ $('mapFind').placeholder=tab==='logo'?'Find a logo':'Find a station';
+ $('mapFind').value=editing.q[tab];selectionStatus();loadOptions()
+}
+function fillCountry(codes,logo){
+ let list=Array.from(new Set(codes)).filter(c=>/^[a-z]{2,3}$/.test(c)).sort((a,b)=>countryName(a).localeCompare(countryName(b)));
+ let sel=$('mapCountry');sel.replaceChildren();
+ sel.add(new Option(logo?'All countries':'All sports',logo?'':'sport'));
+ for(let c of list)sel.add(new Option(countryName(c),c));
+ let current=editing.cc[editing.tab];
+ sel.value=list.includes(current)?current:logo?'':'sport';
+ sel.disabled=false;return sel.value
+}
+async function loadOptions(){
+ const token=++requestNo,logo=editing.tab==='logo';
+ editing.items=null;$('mapResults').replaceChildren();$('mapCountry').disabled=true;$('mapSummary').textContent='Loading catalogue…';
+ try{
+  if(logo){
+   let data=await listJSON(guideRoot+'logos.json').catch(()=>listJSON('/station-logos-v15.json'));if(token!==requestNo)return;
+   const cc=fillCountry(data.map(a=>a[0]),true);
+   editing.items=data.filter(a=>!cc||cc===a[0]).flatMap(([country,dir,files])=>files.map(([name,file,local,full])=>({name,cc:country,id:full?dir+'/'+file:file,img:markRoot+dir+'/'+file,local})))
+  }else{
+   let meta=await listJSON(guideRoot+'guide.json');if(token!==requestNo)return;
+   const cc=fillCountry(meta.lands,false);
+   const rows=(await listJSON(guideRoot+(cc==='sport'?'sport':'idx/'+cc)+'.json')).ch;
+   if(token!==requestNo)return;
+   const found=new Map();
+   for(let row of rows){
+    let [name,country,id]=cc==='sport'?row:[row[0],cc,row[1]];
+    if(!/^[a-z]{2,3}[a-f0-9]{24}$/.test(id)||!name)continue;
+    if(!found.has(id))found.set(id,{name,id,cc:country,aliases:[]});
+    found.get(id).aliases.push(name)
+   }
+   editing.items=Array.from(found.values())
+  }
+  showMatches()
+ }catch(err){
+  if(token!==requestNo)return;
+  $('mapCountry').disabled=false;
+  $('mapSummary').textContent='Catalogue unavailable. Try again or keep the current selection.';
+  const retry=document.createElement('button');retry.textContent='Retry';retry.onclick=loadOptions;$('mapResults').replaceChildren(retry)
+ }
+}
+function showMatches(max=24){
+ if(!editing||!editing.items)return;
+ let {tab,value,items}=editing,q=normName(editing.q[tab]),logo=tab==='logo',list=$('mapResults');
+ const selected=logo?value.l:value.g;
+ let matches=[];
+ for(let item of items){
+  let names=item.aliases||[item.name],rank=3;
+  for(let n of names){const k=normName(n);rank=Math.min(rank,!q?1:k===q?0:k.startsWith(q)?1:k.includes(q)?2:3)}
+  if(rank<3)matches.push({item,rank})
+ }
+ matches.sort((a,b)=>a.rank-b.rank||Number(b.item.id===selected)-Number(a.item.id===selected)||a.item.name.localeCompare(b.item.name));
+ $('mapSummary').textContent=matches.length?matches.length.toLocaleString()+(logo?' logo':' guide')+(matches.length===1?'':'s')+' · '+(logo?'Select a logo':'Select to preview the schedule'):'No matches. Shorten the search or change country.';
+ let batch=document.createDocumentFragment();
+ for(let {item} of matches.slice(0,max)){
+  const b=document.createElement('button');b.setAttribute('aria-pressed',String(item.id===selected));
+  if(logo){
+   let img=new Image();img.loading='lazy';img.referrerPolicy='no-referrer';img.alt='';img.onerror=()=>img.remove();img.src=item.img;b.append(img)
+  }
+  const name=describeGuide(item.name),country=countryName(item.cc);
+  let wrap=document.createElement('span'),sub=document.createElement('small');wrap.textContent=name;sub.textContent=country+(item.local?' · Built in':'');wrap.append(sub);b.append(wrap);
+  b.onclick=()=>{
+   if(logo)value.l=item.id;else{value.g=item.id;value.n=name.slice(0,65)+' · '+country}
+   for(let other of list.querySelectorAll('button[aria-pressed]'))other.setAttribute('aria-pressed',String(other===b));
+   selectionStatus()
+  };
+  batch.append(b)
+ }
+ if(matches.length>max){let more=document.createElement('button');more.className='more';more.textContent='Show more';more.onclick=()=>{let pos=list.scrollTop;showMatches(max+24);list.scrollTop=pos};batch.append(more)}
+ list.replaceChildren(batch);list.scrollTop=0
+}
+</script>

@@ -1,0 +1,27 @@
+<!doctype html><meta charset=utf-8><title>logos</title>
+<script>var channels=[],live=false,streamIds=[];function nowFresh(){return null}function guideLookup(){return Promise.resolve()}</script>
+<script src="station-index.js"></script><script src="station-urls.js"></script><script src="logos.js"></script><script src="logo-names.js"></script><script src="logo-rules.js"></script><script src="pack.js"></script><script src="canon.js"></script>
+<script>
+// The apps' logo order without the provider's own icon: pins, pack rules and built-in brands,
+// station files, tv-logos, then the logo directory.
+var PIN_ROOT='https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/',pinPaths=null;
+function A(x){return !x?'':/^https?:/.test(x)?x:'/app/'+x}
+function pinUrl(f){
+ if(packFiles.has(f))return A('station-'+f);
+ if(f.indexOf('/')>0)return /^[a-z0-9-]+(\/[a-z0-9._+-]+)+\.png$/i.test(f)&&f.indexOf('..')<0?PIN_ROOT+f:'';
+ if(!pinPaths){pinPaths=Object.create(null);stationUrls.forEach(function(r){r[2].forEach(function(x){pinPaths[x[1]]=r[1]+'/'+x[1]})})}
+ return pinPaths[f]?PIN_ROOT+pinPaths[f]:''}
+function lfLogo(name,group,pin){
+ try{
+  if(pin){var u=pinUrl(pin);if(u)return u}
+  var cn=typeof lfCanon==='function'?lfCanon(name,group):name;
+  var b=brandLogo(name,group);if(b)return A(b);
+  if(typeof packBlocked==='function'&&packBlocked(name,group))return '';
+  var s=packFile(cn);if(s)return A('station-'+s);
+  var a=alternativeFile({name:cn});if(a)return A('station-'+a);
+  var nf=networkFile({name:cn});if(nf)return A(nf);
+  return window.LOGO_DB?A(logoFind(window.LOGO_DB,cn,group)):'';
+ }catch(e){return ''}}
+parent.postMessage('lf-logos-ready',location.origin);
+nameIndex().then(function(){parent.postMessage('lf-logos-ready',location.origin)},function(){});
+</script>
