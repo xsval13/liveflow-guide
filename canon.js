@@ -67,10 +67,21 @@ var LOGO_REAL = {};
     }
     return '';
   }
+  // Stalker-style providers send their channel icons squeezed into squares (".../logos/320/123.png").
+  // The same host keeps the logo in its real shape under ".../logos/original/123.png".
+  window.lfIconFix = function (u) { return typeof u === 'string' ? u.replace(/(\/stalker_portal\/misc\/logos\/)(?:\d{2,4})\//, '$1original/') : u; };
+  var iconWrapped = false;
+  function wrapIcon() {
+    if (iconWrapped || typeof iconUrl !== 'function') return;
+    iconWrapped = true; var i0 = iconUrl;
+    iconUrl = function (e) { return i0(lfIconFix(e)); };
+  }
+  if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('DOMContentLoaded', wrapIcon);
   if (typeof attachArt === 'function') {
     var art0 = attachArt;
     attachArt = function (e, t) {
       var self = this, args = arguments, ch, n, nm, g;
+      wrapIcon();
       try {
         var o = streamIds[t], h = logoHints[o]; ch = channels[t];
         if (h && ch && !h.lfRaw) { h.lfRaw = h.name || ''; h.name = lfCanon(h.lfRaw || ch[0], ch[2]); }
