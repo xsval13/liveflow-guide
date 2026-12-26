@@ -19,7 +19,11 @@ var lfPl = (function () {
     acc = acc || login0();
     return acc && Array.isArray(acc.extra)
       ? acc.extra.filter(function (x) {
-          return x && /^p\d+$/.test(x.id) && (isM3u(x) ? /^https?:\/\//i.test(x.url) : /^https?:\/\//i.test(x.base));
+          var ok = x && /^p\d+$/.test(x.id) && (isM3u(x) ? /^https?:\/\//i.test(x.url) : /^https?:\/\//i.test(x.base));
+          // Same clean-up the first provider gets in login(): no "/player_api.php", no trailing slash,
+          // so requests do not go to "//player_api.php".
+          if (ok && !isM3u(x)) x.base = x.base.replace(/\/(get|player_api|xmltv)\.php\/*$/i, "").replace(/\/+$/, "");
+          return ok;
         })
       : [];
   }
@@ -60,7 +64,7 @@ var lfPl = (function () {
     var x = extras(a).filter(function (y) {
       return y.id === p;
     })[0];
-    return x || a;
+    return x || null;
   }
   function nameOf(p) {
     var l = list().filter(function (x) {
@@ -73,6 +77,7 @@ var lfPl = (function () {
   var m3uUrls = {};
   function m3uOf(sid) {
     var a = accOf(sid);
+    if (!a) return "";
     return isM3u(a) ? m3uUrls[String(sid)] || "" : null;
   }
 
@@ -105,7 +110,7 @@ var lfPl = (function () {
     api = function (acc, action, o) {
       if (o && o.stream_id != null && pid(o.stream_id)) {
         var x = accOf(o.stream_id);
-        if (isM3u(x)) return Promise.resolve({ epg_listings: [] });
+        if (!x || isM3u(x)) return Promise.resolve({ epg_listings: [] });
         return providerApi.call(this, x, action, Object.assign({}, o, { stream_id: rid(o.stream_id) }));
       }
       return providerApi.apply(this, arguments);
@@ -219,9 +224,23 @@ var lfPl = (function () {
   if (typeof login === "function") {
     var firstLogin = login;
     login = function (acc) {
-      return firstLogin(acc).then(function (res) {
-        var xs = extras(acc);
+      var xs = extras(acc);
+      return firstLogin(acc).catch(function (e) {
+        // The first provider is down: still load the other playlists, with the same profile number
+        // login() gives, so this device keeps its settings.
+        if (!xs.length) throw e;
+        var o = 0;
+        for (var c of acc.base + "|" + acc.user) o = (Math.imul(31, o) + c.charCodeAt(0)) | 0;
+        logoHints = Object.create(null);
+        providerBits = Object.create(null);
+        providerFps = Object.create(null);
+        return { profile: o, list: [], groups: [], firstFailed: e };
+      }).then(function (res) {
         errors = {};
+        if (res.firstFailed) {
+          errors[""] = (res.firstFailed && res.firstFailed.message) || "Could not load";
+          delete res.firstFailed;
+        }
         if (!xs.length) return res;
         var H = logoHints,
           B = providerBits,
@@ -261,6 +280,8 @@ var lfPl = (function () {
         });
         return step.then(function () {
           var failed = Object.keys(errors);
+          if (failed.length === xs.length + (errors[""] ? 1 : 0) && errors[""]) throw Error(errors[""]);
+          res.partial = failed.length > 0;
           if (failed.length && typeof toast === "function")
             setTimeout(function () {
               toast(
@@ -278,10 +299,28 @@ var lfPl = (function () {
     };
   }
 
+  /* Fast start keeps only complete catalogues: after a failed playlist the next start loads afresh. */
+  function guardFast() {
+    if (typeof lfFast !== "object" || !lfFast || typeof lfFast.write !== "function" || lfFast.write.lfGuard) return;
+    var w = lfFast.write;
+    lfFast.write = function () {
+      if (Object.keys(errors).length) return;
+      return w.apply(this, arguments);
+    };
+    lfFast.write.lfGuard = true;
+  }
+  guardFast();
+  window.addEventListener("load", guardFast);
+
   /* Manager catalogue: group names carry the playlist name when there is more than one. */
   if (typeof publish === "function") {
     var plainPublish = publish;
     publish = function () {
+      // A playlist failed to load: the Manager keeps the last complete catalogue.
+      if (Object.keys(errors).length) {
+        if (arguments[0] === true && typeof toast === "function") toast("Not all playlists loaded · catalogue not refreshed", 3000);
+        return;
+      }
       if (!many() || typeof raw === "undefined" || !raw || !raw.groups) return plainPublish.apply(this, arguments);
       var keep = raw.groups;
       raw.groups = keep.map(function (g) {
@@ -497,8 +536,12 @@ var lfPl = (function () {
     });
     return {
       name: a.name || "",
+      // Every saved field is kept, so an M3U playlist keeps its type and address when another
+      // playlist is renamed, added or removed here.
       extra: extras(a).map(function (x) {
-        return { id: x.id, name: x.name || "", base: x.base, user: x.user, pass: x.pass };
+        var y = Object.assign({}, x);
+        y.name = x.name || "";
+        return y;
       }),
       nextId: Math.max(a.nextId || 2, nums.length ? Math.max.apply(null, nums) + 1 : 2)
     };
