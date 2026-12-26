@@ -142,10 +142,35 @@ var lfPl = (function () {
     var m = new RegExp("\\b" + k + '\\s*=\\s*"([^"]*)"', "i").exec(line) || new RegExp("\\b" + k + "\\s*=\\s*([^\\s,]+)", "i").exec(line);
     return m ? m[1].trim() : "";
   }
+  /* M3U channels have no ids of their own. Ids are made from the channel's
+     tvg-id (or name) and group, not its position, so favourites, recents and
+     chosen logos stay on the same channel when the provider adds channels. */
+  function hash36(s) {
+    var a = 2166136261, b = 2654435761;
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charCodeAt(i);
+      a = Math.imul(a ^ c, 16777619) >>> 0;
+      b = Math.imul(b ^ c, 2246822519) >>> 0;
+      b = (b << 13 | b >>> 19) >>> 0;
+    }
+    return a.toString(36) + b.toString(36);
+  }
+  function m3uKeys() {
+    var used = Object.create(null);
+    return function (tvg, name, group) {
+      var g = group.toLowerCase(), n = name.replace(/\s+/g, " ").trim().toLowerCase(),
+        tries = tvg ? ["t\n" + tvg.toLowerCase() + "\n" + g, "t\n" + tvg.toLowerCase() + "\n" + g + "\n" + n] : ["n\n" + n + "\n" + g];
+      for (var i = 0; i < tries.length; i++) if (!used[tries[i]]) { used[tries[i]] = 1; return "m" + hash36(tries[i]); }
+      var k = tries[tries.length - 1], x = 2;
+      while (used[k + "\n" + x]) x++;
+      used[k + "\n" + x] = 1;
+      return "m" + hash36(k + "\n" + x);
+    };
+  }
   /* Channels become [id, name, group id, logo] like an Xtream Codes catalogue. */
   function parseM3u(text) {
     var lines = String(text || "").replace(/^\uFEFF/, "").split(/\r?\n/),
-      list = [], groups = [], gid = {}, hints = Object.create(null), urls = [], info = null, grp = "";
+      list = [], groups = [], gid = {}, hints = Object.create(null), urls = [], info = null, grp = "", key = m3uKeys();
     if (!/^#EXTM3U/i.test((lines[0] || "").trim()) && !/#EXTINF/i.test(text)) throw Error("Not an M3U playlist");
     for (var i = 0; i < lines.length; i++) {
       var l = lines[i].trim();
@@ -163,8 +188,8 @@ var lfPl = (function () {
       var name = info.name || attr(info.line, "tvg-name") || "Channel " + (list.length + 1),
         g = attr(info.line, "group-title") || grp || "Other",
         logo = attr(info.line, "tvg-logo"),
-        id = String(list.length + 1);
-      if (!(g in gid)) { gid[g] = String(groups.length + 1); groups.push([gid[g], g]); }
+        id = key(attr(info.line, "tvg-id"), name, g);
+      if (!(g in gid)) { gid[g] = "g" + hash36(g); groups.push([gid[g], g]); }
       hints[id] = { icon: logo, epg: attr(info.line, "tvg-id"), name: name };
       list.push([id, name, gid[g], logo]);
       urls.push(l);
