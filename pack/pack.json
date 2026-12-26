@@ -1,8 +1,20 @@
 {
  "v": 1,
- "rev": 202612260110,
+ "rev": "202612261156",
  "events": true,
  "logos": [
+  {
+   "n": "^US:\\s*FOX\\s*Sports?\\s*HDR$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/fox-sports-us.png"
+  },
+  {
+   "n": "^US:\\s*CBS\\s*SPORTS(\\s*USA)?(\\s+HD)?$",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/cbs-sports-network-us.png"
+  },
+  {
+   "n": "^(?:[A-Z]{2}:\\s*)?beIN\\s*Sports?\\s*English\\s*1(?!\\d)",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/world-middle-east/bein-sports/bein-sports-1-english-mea.png"
+  },
   {
    "n": "^SK:\\s*(?:RTVS\\s*|STVR\\s*)?:?\\s*[SŠ]PORT(?:\\s+(?:HD|FHD|SD))*\\s*$",
    "logo": "station-rtvs-sport-sk.png"
@@ -5293,6 +5305,10 @@
   [
    "^Montenegro$",
    "me"
+  ],
+  [
+   "^Qatar$",
+   "qa"
   ]
  ],
  "guideNames": [
@@ -5635,6 +5651,21 @@
    "sk",
    "^:?\\s*[sš]port$",
    "cz:rtvssport"
+  ],
+  [
+   "us",
+   "^fox\\s*sports?\\s*1$",
+   "us:fs1"
+  ],
+  [
+   "us",
+   "^fox\\s*sports?\\s*2$",
+   "us:fs2"
+  ],
+  [
+   "qa",
+   "^bein\\s*sports?\\s*english\\s*1$",
+   "int:beinsports1englishdigitalmonoen"
   ]
  ],
  "providerLast": [
