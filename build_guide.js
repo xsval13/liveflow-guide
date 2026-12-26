@@ -15,7 +15,7 @@
 // The TV downloads guide.json, one country index, sometimes sport.json, and one channel file.
 //
 // Usage: node build_guide.js [folder with already downloaded *.xml.gz files] [folder with the previous output]
-const fs = require('fs'), zlib = require('zlib'), path = require('path'), L = require('./logo-names.js');
+const fs = require('fs'), zlib = require('zlib'), path = require('path'), L = require('./logo-names.js'), {fixShifts} = require('./fix_shifts.js');
 const {createHash} = require('node:crypto');
 const {execFileSync} = require('node:child_process');
 const {Readable} = require('node:stream');
@@ -31,6 +31,7 @@ const SPORT = /sport|sports|espn|bein|eurosport|dazn|arena|supersport|tnt sp|pre
 
 const BASE = 'https://epgshare01.online/epgshare01/';
 const local = process.argv[2], out = path.join(__dirname, 'out'), now = Date.now() / 1000;
+const shifts = {};
 const FROM = now - 10800, TO = now + 129600;
 
 // Both webOS guide readers accept only [a-z0-9]. Never derive a path from
@@ -53,7 +54,10 @@ function previousGuide() {
     : JSON.parse(fs.readFileSync(path.join(dir, 'index.json'), 'utf8')).ch;
   if (!Array.isArray(rows)) throw Error('Invalid previous index');
   const legacy = fs.existsSync(path.join(dir, 'index.json')) ? JSON.parse(fs.readFileSync(path.join(dir, 'index.json'), 'utf8')) : {};
-  return {dir, rows, legacy};
+  // Files moved by fix_shifts.js last time: their schedules are read back unmoved.
+  let shifts = {};
+  try { shifts = JSON.parse(fs.readFileSync(path.join(dir, 'shifts.json'), 'utf8')) || {}; } catch (e) {}
+  return {dir, rows, legacy, shifts};
 }
 
 // A new XML file can start at local midnight, hours after the refresh.
@@ -63,7 +67,8 @@ function fillLeadingGap(previous, file, list) {
   if (!previous || !list.length || list[0][0] <= now) return;
   const src = path.join(previous.dir, 'ch', file + '.json');
   if (!fs.existsSync(src)) return;
-  const old = JSON.parse(fs.readFileSync(src, 'utf8'));
+  const back = (previous.shifts && previous.shifts[file]) || 0;
+  const old = JSON.parse(fs.readFileSync(src, 'utf8')).map(p => [p[0] - back, p[1] - back, p[2]]);
   const prefix = [];
   let cursor = now;
   for (const [s,e,t] of old) {
@@ -101,6 +106,7 @@ function migrate(previous, rows, available, wanted) {
       const list = JSON.parse(fs.readFileSync(from, 'utf8')).filter(p => usableListing(p[0], p[1], p[2]));
       if (!list.some(p => p[1] > now)) continue;
       fs.writeFileSync(path.join(out, 'ch', file + '.json'), JSON.stringify(list));
+      if (previous.shifts && previous.shifts[file]) shifts[file] = previous.shifts[file];
       keep.add(file); retained.add(land);
     }
     rows.push(row);
@@ -139,6 +145,10 @@ function expand(s) {
 function callSign(s) {
   const m = /^([KW][A-Z]{2,3})(?:[- ](?:DT\d?|TV|CD|LD|LP|D\d?|HD))?$/.exec(s.trim());
   return m ? m[1].toLowerCase() : '';
+}
+
+function isTimeshift(n) {
+  return /\+\s?\d{1,2}(?:\s*(?:hd|sd|fhd|uhd|h|tv))?\s*$/i.test(String(n).trim()) && !/\b(?:canal|movistar|m|dazn|sport|sports)\s?\+\s\d/i.test(String(n));
 }
 
 function landOf(name) {
@@ -287,6 +297,10 @@ async function fileList() {
       const list = progs.get(id), c = chans.get(id);
       if (!c || !list.some(p => p[1] > now)) continue;
       const raw = c.concat([id.replace(/\.[a-z0-9_]{2,12}$/i, '').replace(/\./g, ' ')]);
+      // Timeshift feeds ("Film4+1", "Channel.4+1.uk", "Prima +2") run hours behind the channel.
+      // Their names reduce to the channel's key, so they would take its place. The apps never
+      // ask for a guide for +1 channels, so they are left out.
+      if (raw.some(isTimeshift)) continue;
       const sport = sportFile || raw.some(n => SPORT.test(n));
       if (!full && !sport) continue;
       // Nordic listings mix countries and say which: "Eurosport 1 Denmark (DK,da-DK)".
@@ -324,7 +338,13 @@ async function fileList() {
     console.log(name, '→', rowLandLabel(name, land, sportFile), chans.size, 'channels,', progs.size, 'with programmes,', kept, 'kept');
   }
   if (!files) throw Error('No current schedules. Keeping the last published guide.');
+  // Copies of one channel that disagree by whole hours: the outvoted copy has a wrong UTC offset.
+  for (const x of fixShifts(out, rows.map(r => [r[0], r[1], r[2]]))) {
+    shifts[x.file] = x.hours * 3600;
+    console.log('  moved', x.land, x.keys, (x.hours > 0 ? '+' : '') + x.hours, 'h, votes', x.votes);
+  }
   const legacyUntil = migrate(previous, rows, available, wanted);
+  fs.writeFileSync(path.join(out, 'shifts.json'), JSON.stringify(shifts));
 
   const lands = {}, sport = [];
   for (const r of rows) {

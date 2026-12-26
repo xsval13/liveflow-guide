@@ -10,7 +10,7 @@ const {spawnSync} = require('node:child_process');
 function fixture(t) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'guide-test-'));
   t.after(() => fs.rmSync(dir, {recursive:true, force:true}));
-  for (const file of ['build_guide.js', 'logo-names.js'])
+  for (const file of ['build_guide.js', 'fix_shifts.js', 'logo-names.js'])
     fs.copyFileSync(path.join(__dirname, file), path.join(dir, file));
   const ts = delta => new Date(Date.now()+delta).toISOString().slice(0,19).replace(/\D/g,'')+' +0000';
   function build(name, sources, old, fails = false) {
