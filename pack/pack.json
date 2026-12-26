@@ -1,6 +1,6 @@
 {
  "v": 1,
- "rev": "202612261157",
+ "rev": "202612261521",
  "events": true,
  "logos": [
   {
@@ -5258,7 +5258,10 @@
   "us/worldharvest": "us:worldharvesttelevision"
  },
  "prefer": [
-  "^UK: TNT Sports? Ultimate"
+  "^UK: TNT Sports? Ultimate",
+  "^(?:UK|NOW|IE):\\s*TNT\\s*Sports?\\b",
+  "^(?:UK|NOW|IE):\\s*Sky\\s*Sports?\\s+(?![12]\\b)\\S",
+  "^(?:UK|IE):\\s*Premier\\s*Sports?\\b"
  ],
  "lands": [
   [
