@@ -241,7 +241,7 @@ var lfPl = (function () {
           errors[""] = (res.firstFailed && res.firstFailed.message) || "Could not load";
           delete res.firstFailed;
         }
-        if (!xs.length) return res;
+        if (!xs.length) { setTimeout(report, 4000); return res; }
         var H = logoHints,
           B = providerBits,
           F = providerFps;
@@ -282,6 +282,7 @@ var lfPl = (function () {
           var failed = Object.keys(errors);
           if (failed.length === xs.length + (errors[""] ? 1 : 0) && errors[""]) throw Error(errors[""]);
           res.partial = failed.length > 0;
+          setTimeout(report, 4000);
           if (failed.length && typeof toast === "function")
             setTimeout(function () {
               toast(
@@ -297,6 +298,59 @@ var lfPl = (function () {
         });
       });
     };
+  }
+
+  /* Status for the Manager. The catalogue carries when and by which app it was last confirmed
+     complete and how many channels each playlist had. A playlist that fails to load is noted on the catalogue
+     (its channel list stays as it was) and the note goes once everything loads again. */
+  function appLabel() {
+    var re = /((?:LG|Samsung|Web|Android) \d+\.\d+\.\d+)/, m = re.exec(document.title || "");
+    if (!m && typeof connect === "function") m = re.exec(String(connect));
+    return m ? m[1] : "LiveFlow";
+  }
+  function plCounts() {
+    var n = Object.create(null);
+    (typeof streamIds !== "undefined" ? streamIds : []).forEach(function (id) { var k = pid(id) || ""; n[k] = (n[k] || 0) + 1; });
+    return list().map(function (x) { return { id: x.id, name: x.name, n: n[x.id] || 0 }; });
+  }
+  function cloudVault() {
+    return typeof vault === "object" && vault && typeof vault.write === "function" && typeof cloudOn !== "undefined" && cloudOn ? vault : null;
+  }
+  function stamp() {
+    var v = cloudVault();
+    if (!v || v.lfStamp) return;
+    var w = v.write;
+    v.write = function (slot, val, r) {
+      if (slot === "catalog" && val && typeof val === "object" && val.bank && !val.issue)
+        val = Object.assign({}, val, { at: Date.now(), by: appLabel(), pls: plCounts() });
+      return w.call(this, slot, val, r);
+    };
+    v.lfStamp = true;
+  }
+  var lastIssue = "";
+  function report() {
+    var v = cloudVault();
+    if (!v) return;
+    stamp();
+    var failed = Object.keys(errors), sig = failed.sort().join(",");
+    if (failed.length && sig === lastIssue) return;
+    v.read("catalog").then(function (c) {
+      if (!c || !c.value || !c.value.bank) return;
+      var meta = Object.assign({}, c.value);
+      if (failed.length) {
+        if (meta.issue && meta.issue.sig === sig && Date.now() - meta.issue.at < 18e5) { lastIssue = sig; return; }
+        meta.issue = {
+          at: Date.now(), by: appLabel(), sig: sig,
+          failed: failed.map(function (id) { return { id: id, name: nameOf(id), msg: String(errors[id] || "").slice(0, 120) }; })
+        };
+      } else {
+        // Everything loaded: the catalogue is confirmed complete now (at most every 6 hours).
+        if (!meta.issue && meta.at && Date.now() - meta.at < 216e5) return;
+        delete meta.issue;
+        delete meta.lfKeep;
+      }
+      return v.write("catalog", meta, c.rev).then(function () { lastIssue = sig; });
+    }).catch(function () {});
   }
 
   /* Fast start keeps only complete catalogues: after a failed playlist the next start loads afresh. */
@@ -316,6 +370,7 @@ var lfPl = (function () {
   if (typeof publish === "function") {
     var plainPublish = publish;
     publish = function () {
+      stamp();
       // A playlist failed to load: the Manager keeps the last complete catalogue.
       if (Object.keys(errors).length) {
         if (arguments[0] === true && typeof toast === "function") toast("Not all playlists loaded · catalogue not refreshed", 3000);
@@ -701,7 +756,13 @@ var lfPl = (function () {
       var r = plainSettings.apply(this, arguments);
       try {
         if (typeof live !== "undefined" && live && m.open && !$("plSettings")) {
-          var first = m.querySelector("button:not(.chip)") || m.querySelector("button");
+          // Before the first full-width row button, not into a row of small choices.
+          var all = m.querySelectorAll("button:not(.chip)"), first = null;
+          for (var i = 0; i < all.length && !first; i++) {
+            var pw = all[i].parentNode && all[i].parentNode.clientWidth;
+            if (pw && all[i].offsetWidth >= pw * 0.8 && !/close/i.test(all[i].textContent)) first = all[i];
+          }
+          first = first || m.querySelector("button:not(.chip)") || m.querySelector("button");
           var b = document.createElement("button");
           b.id = "plSettings";
           b.setAttribute("onclick", "lfPl.menu()");

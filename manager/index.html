@@ -43,7 +43,7 @@
 .num{color:#7f9ab8;font-variant-numeric:tabular-nums;display:inline-block;min-width:2.3em}
 .item.sel{background:#13304e}.item input[type=checkbox]{width:18px;height:18px;margin:0 3px;flex:none;accent-color:#1683ff}
 #gbar,#cbar{gap:6px;margin-top:8px}#gbar:empty,#cbar:empty{display:none}#gbar button,#cbar button{padding:5px 9px}
-label.check{display:flex;gap:8px;align-items:center;margin:0 0 14px}label.check input{width:auto;margin:0}
+label.check{display:flex;gap:8px;align-items:center;margin:0 0 14px}label.check input{width:auto;margin:0}#body>section+section{margin-top:14px}#cbar>small,#gbar>small{min-width:max-content}@media(pointer:coarse){input[type=checkbox],.item input[type=checkbox]{width:24px;height:24px}}@media(hover:none){button:hover:not(.active):not(.primary){background:#18273e}button.primary:hover{background:#1683ff}}h3{margin:18px 0 6px;font-size:16px}.good{color:#7ee2a0}.bad{color:#ff9d8a}p.bad,p.good{margin:6px 0}.item .good,.item .bad{font-size:14px;white-space:nowrap}input[type=file]{width:100%;margin:6px 0 10px}
 .item .grow{cursor:default}
 </style>
 <header><div class="lf-brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 820 200" width="1640" height="400" role="img" aria-label="LiveFlow TV">
@@ -119,7 +119,7 @@ function forget(){if(!confirm('Forget the pairing key on this device?'))return;t
 function lockButtons(){return btn('Lock','lock()')+(savedKey()?btn('Forget device','forget()','','Remove the remembered pairing key from this device'):'')}
 (function(){let k=savedKey(),locked=false;try{locked=sessionStorage.getItem('lfManagerLocked')==='1'}catch(e){}
  if(k&&!locked)run(()=>openVault(k));else{pairForm();if(k&&locked){$('code').value=k;$('remember').checked=true}}})();
-function tools(){ $('tools').innerHTML=btn('Playlists','if(!dirty||confirm(&quot;Discard unsaved changes?&quot;))playlistsPanel()')+btn('Reload','if(!dirty||confirm(&quot;Discard edits?&quot;))run(load)')+lockButtons()}
+function tools(){ $('tools').innerHTML=btn('Playlists','if(!dirty||confirm(&quot;Discard unsaved changes?&quot;))playlistsPanel()')+btn('Status','if(!dirty||confirm(&quot;Discard unsaved changes?&quot;))statusPanel()')+btn('Backup','backupPanel()')+btn('Reload','if(!dirty||confirm(&quot;Discard edits?&quot;))run(load)')+lockButtons()}
 async function load(){
  let login=await vault.read('login');authRev=login.rev;loginVal=login.value||null;window.lfKeep=login.value?{name:login.value.name,extra:login.value.extra,nextId:login.value.nextId}:{};
  $('tools').innerHTML=lockButtons();
@@ -261,6 +261,92 @@ function isHome(k){if(homeMemo.has(k))return homeMemo.get(k);let r=byId.get(k),n
  let v=l==='cz'||l==='sk';homeMemo.set(k,v);return v}
 function rawGroup(k){let g=String(groupNames.get(k)||'');return playlists().length>1?g.replace(/^[^·]{1,60} · /,''):g}
 function paintLogos(){if(!logoReady)return;document.querySelectorAll('#rows .lg[data-i]').forEach(el=>{let r=visible[+el.dataset.i];if(!r)return;let u=logoFor(r);el.replaceChildren();if(!u)return;let img=new Image();img.alt='';img.referrerPolicy='no-referrer';img.onerror=()=>img.remove();img.src=u;el.append(img)})}
+
+/* Status: what the apps last reported, and how fresh the guide is. */
+function ago(t){if(!t)return 'unknown';let m=Math.round((Date.now()-t)/60000);if(m<2)return 'just now';if(m<90)return m+' min ago';let h=Math.round(m/60);if(h<36)return h+' h ago';return Math.round(h/24)+' days ago'}
+function when(t){try{return new Date(t).toLocaleString([], {day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})}catch(e){return ''}}
+function statusPanel(){
+ run(async()=>{
+  $('tools').innerHTML=btn('Back','run(load)')+lockButtons();
+  $('body').innerHTML='<section><h2>Status</h2><p>Loading…</p></section>';
+  let cat=await vault.read('catalog'),m=cat.value||{},pls=playlists(),counts=new Map((m.pls||[]).map(x=>[x.id,x.n]));
+  if(!m.pls&&list.length){let n=new Map();list.forEach(r=>{let k=plOf(r[0]);n.set(k,(n.get(k)||0)+1)});pls.forEach(x=>counts.set(x.id,n.get(x.id)||0))}
+  let failed=new Map(((m.issue&&m.issue.failed)||[]).map(x=>[x.id,x]));
+  let rowsH=pls.map(x=>{let f=failed.get(x.id),n=counts.get(x.id);
+   return '<div class=item><div class=grow><b>'+esc(x.name)+'</b><small>'+(n!=null?n.toLocaleString()+' channels in the catalogue':'channels not counted yet')+'</small></div>'+
+    (f?'<span class=bad>Did not load'+(f.msg?' · '+esc(f.msg):'')+'</span>':'<span class=good>OK</span>')+'</div>'}).join('');
+  let issue=m.issue?'<p class=bad>At '+when(m.issue.at)+' ('+ago(m.issue.at)+') '+esc(m.issue.by||'an app')+' could not load '+m.issue.failed.map(x=>'<b>'+esc(x.name)+'</b>').join(', ')+'. The apps and this Manager keep the last complete channel list until it loads again.</p>':
+   '<p class=good>The last load had every playlist.</p>';
+  let made=m.at?'Last complete load: <b>'+when(m.at)+'</b> ('+ago(m.at)+')'+(m.by?' by '+esc(m.by):''):'Last complete load: not reported yet (an app updated after 27 Dec reports it)';
+  let guide='Checking…';
+  $('body').innerHTML='<section><h2>Status</h2><h3>Playlists</h3>'+issue+rowsH+'<p><small>'+made+' · '+list.length.toLocaleString()+' channels in total</small></p>'+
+   '<h3>TV guide</h3><p id=gstat>'+guide+'</p>'+
+   '<h3>Backup</h3><p id=bstat></p>'+btn('Back up or restore…','backupPanel()')+'</section>';
+  let lb=Number(localStorage.getItem('lfLastBackup'))||0;$('bstat').innerHTML=lb?'Last backup downloaded on this device: <b>'+when(lb)+'</b> ('+ago(lb)+')':'No backup downloaded on this device yet.';
+  try{
+   let r=await fetch('https://raw.githubusercontent.com/xsval13/liveflow-guide/data/guide.json?t='+Math.floor(Date.now()/6e5),{cache:'no-store'});
+   let g=await r.json(),t=(g.built||0)*1000,old=Date.now()-t>18*36e5;
+   $('gstat').innerHTML=(old?'<span class=bad>':'<span class=good>')+'Guide built '+when(t)+' ('+ago(t)+')</span> · '+(g.lands?g.lands.length:'?')+' countries'+(old?' · it normally rebuilds every few hours, so the build may be failing':'');
+  }catch(e){$('gstat').textContent='Could not reach the guide ('+(e.message||e)+').'}
+  notice('');
+ })
+}
+
+/* Backup: favourites, groups, hidden channels, names, logo choices and recents, optionally the
+   playlists with their logins. A plain JSON file the user keeps; restore writes it back. */
+let undoBackup=null;
+async function backupData(withLogin){
+ let pref=await vault.read('prefs'),rec=await vault.read('recent'),d={app:'LiveFlow',kind:'backup',v:1,created:new Date().toISOString(),prefs:pref.value||null,recent:rec.value||null};
+ if(withLogin){let l=await vault.read('login');d.login=l.value||null}
+ return d;
+}
+function download(d){
+ let a=document.createElement('a'),day=d.created.slice(0,10);
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,1)],{type:'application/json'}));
+ a.download='LiveFlow-backup-'+day+(d.login?'-with-logins':'')+'.json';document.body.appendChild(a);a.click();
+ setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);
+}
+function summary(d){
+ let p=d.prefs||{},n=(a)=>Array.isArray(a)?a.length:0,pl=d.login?1+n(d.login.extra):0;
+ return [n(p.fav)+' favourites',n(p.groups)+' own groups',n(p.hidden)+' hidden channels',n(p.muted)+' hidden groups',Object.keys(p.labels||{}).length+' renamed channels',Object.keys(p.stationMap||{}).length+' chosen logos',(d.recent&&n(d.recent.list))+' recent channels'].concat(pl?[pl+' playlists with logins']:[]).join(' · ');
+}
+function backupPanel(){
+ if(dirty&&!confirm('Discard unsaved changes?'))return;
+ $('tools').innerHTML=btn('Back','run(load)')+btn('Status','statusPanel()')+lockButtons();
+ $('body').innerHTML='<section><h2>Back up</h2><p>Saves favourites, your groups, hidden channels and groups, renamed channels, chosen logos and recent channels to a file on this device.</p>'+
+  '<label class=check><input type=checkbox id=bklogin> Also include the playlists and their logins. The file then contains your provider passwords, so keep it private.</label>'+
+  btn('Download backup','run(doBackup)','primary')+'</section>'+
+  '<section><h2>Restore</h2><p>Choose a backup file. You see what it contains before anything changes.</p><input type=file id=bkfile accept=".json,application/json"><div id=bkinfo></div>'+
+  (undoBackup?'<p>'+btn('Undo the last restore','run(undoRestore)')+'</p>':'')+'</section>';
+ $('bkfile').onchange=()=>{let f=$('bkfile').files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{showRestore(JSON.parse(r.result))}catch(e){$('bkinfo').innerHTML='<p class=bad>This is not a LiveFlow backup.</p>'}};r.readAsText(f)};
+ notice('');
+}
+async function doBackup(){let d=await backupData($('bklogin').checked);download(d);try{localStorage.setItem('lfLastBackup',String(Date.now()))}catch(e){}notice('Backup downloaded · '+summary(d))}
+let pending=null;
+function showRestore(d){
+ if(!d||d.app!=='LiveFlow'||d.kind!=='backup'||d.v!==1||!d.prefs||typeof d.prefs!=='object'||!Array.isArray(d.prefs.fav)){$('bkinfo').innerHTML='<p class=bad>This is not a LiveFlow backup.</p>';return}
+ pending=d;
+ $('bkinfo').innerHTML='<p>Backup from <b>'+when(Date.parse(d.created))+'</b>: '+summary(d)+'.</p>'+
+  (d.login?'<label class=check><input type=checkbox id=bkpl> Also replace the playlists and logins with the ones in this file</label>':'')+
+  '<p>'+btn('Restore this backup','run(doRestore)','primary')+'</p><p><small>The apps pick it up the next time they open or sync. You can undo it from this page.</small></p>';
+}
+async function doRestore(){
+ let d=pending;if(!d)return;
+ if(!confirm('Replace the current favourites, groups and other settings with this backup?'))return;
+ let withPl=!!(d.login&&$('bkpl')&&$('bkpl').checked);
+ undoBackup=await backupData(withPl);
+ let pref=await vault.read('prefs');await vault.write('prefs',Object.assign(defaults(),d.prefs),pref.rev);
+ if(d.recent){let rec=await vault.read('recent');await vault.write('recent',d.recent,rec.rev)}
+ if(withPl){let l=await vault.read('login');let r=await vault.write('login',d.login,l.rev);authRev=r.rev;loginVal=d.login}
+ notice('Backup restored · '+summary(d));pending=null;await load();
+}
+async function undoRestore(){
+ let d=undoBackup;if(!d||!confirm('Put back the settings from before the last restore?'))return;
+ let pref=await vault.read('prefs');await vault.write('prefs',d.prefs||defaults(),pref.rev);
+ if(d.recent){let rec=await vault.read('recent');await vault.write('recent',d.recent,rec.rev)}
+ if(d.login){let l=await vault.read('login');let r=await vault.write('login',d.login,l.rev);authRev=r.rev;loginVal=d.login}
+ undoBackup=null;notice('Restore undone');await load();
+}
 
 // Only public catalogue IDs reach the guide host. Channel assignments stay inside vault prefs.
 const guideRoot='https://raw.githubusercontent.com/xsval13/liveflow-guide/data/';
