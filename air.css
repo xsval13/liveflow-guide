@@ -112,3 +112,6 @@ body.lfTouch.full #modal.lfSub:not(.lfGlass) button{border-radius:9px}
 body.full:not(.lfTouch) #modal.lfSub:not(.lfGlass)>.row:first-child h2{font-size:1.17vw;line-height:1.2;margin:0}
 body.full:not(.lfTouch) #modal.lfSub:not(.lfGlass)>.row:first-child button{font-size:1.1vw;min-height:2.4vw;padding:.38vw .95vw}
 body.full:not(.lfTouch) #modal.lfSub:not(.lfGlass)>button,body.full:not(.lfTouch) #modal.lfSub:not(.lfGlass) .strip button{font-size:1.07vw;min-height:2.7vw;padding:.52vw .85vw}
+.lfSummary .lfTitle .lfWhen{font-size:.62em;font-weight:600;letter-spacing:0;color:#e3edf8;margin-right:.75em;font-variant-numeric:tabular-nums;vertical-align:.12em}
+body.lfTouch.full.controls #lfRibbon.lfAbove{padding-bottom:6px}
+body.lfTouch.full.controls #hud.lfOn{background:linear-gradient(to bottom,rgba(0,0,0,.5),transparent 30%),linear-gradient(rgba(2,7,17,.91),rgba(2,7,17,.91)) left bottom/100% var(--lfGap,0px) no-repeat}

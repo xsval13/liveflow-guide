@@ -53,6 +53,9 @@
     ref.name=element('div','lfStation',line);
     ref.clock=element('div','lfTime',line);
     ref.title=element('div','lfTitle',box);
+    // The programme's time stands before its title, as it does for NEXT.
+    ref.when=element('span','lfWhen',ref.title);
+    ref.text=element('span','lfText',ref.title);
     ref.rail=element('div','lfRail',box);
     ref.bar=element('div','lfPart',ref.rail);
     ref.next=element('div','lfNext',box);
@@ -67,8 +70,11 @@
     write(ref.signal,on?'LIVE':String(status || '').split(' · ')[0].slice(0,28));
     ref.signal.classList.toggle('isLive',on);
     write(ref.name,name);
-    write(ref.clock,has ? fmt(item[0])+' – '+fmt(item[1]) : fmt(t));
-    write(ref.title,showTitle?String(item[2]):'');
+    var span=has ? fmt(item[0])+' – '+fmt(item[1]) : '';
+    write(ref.clock,showTitle ? '' : has ? span : fmt(t));
+    ref.clock.hidden=showTitle;
+    write(ref.when,showTitle?span:'');
+    write(ref.text,showTitle?String(item[2]):'');
     ref.title.hidden=!showTitle;
     ref.rail.hidden=!has;
     ref.bar.style.width=(has ? Math.min(100,Math.max(0,100*(t-item[0])/(item[1]-item[0]))) : 0)+'%';
@@ -99,6 +105,18 @@
     var show=on && (Date.now()<until || controls || (web && body.classList.contains('lfShow')));
     if (!show) {hide();return;}
     paint(summary);if(phone)by('hud').classList.add('lfOn');strip.classList.add('lfShown');
+    place(controls);
+  }
+  // Phones: with the player buttons shown, the programme panel sits right above them instead of
+  // reaching over them (their height differs by screen and orientation, so it is measured).
+  function place(controls) {
+    var bar = controls && by('hud') && by('hud').lastElementChild, top = 0;
+    if (bar) { var r = bar.getBoundingClientRect(); if (r.height) top = r.top; }
+    var gap = top ? Math.max(0, Math.round(window.innerHeight - top)) + 'px' : '';
+    if (strip.style.bottom !== gap) strip.style.bottom = gap;
+    strip.classList.toggle('lfAbove', !!gap);
+    // The band under the panel, behind the buttons, keeps the panel's shade so there is no edge.
+    if (by('hud')) by('hud').style.setProperty('--lfGap', gap || '0px');
   }
   function refresh(){queued=false;mark();sync(true);}
   function schedule(){if(!queued){queued=true;requestAnimationFrame(refresh);}}
@@ -134,6 +152,7 @@
     btns=btns.filter(function(b){
       if(/^\s*channel logo/i.test(b.textContent)){b.parentNode.removeChild(b);return false;}
       if(/^\s*channel format/i.test(b.textContent))b.textContent='Video format';
+      if(/^\s*measure fps/i.test(b.textContent))b.textContent='Measure FPS & bitrate';
       return true;
     });
     if(btns.length<2)return;
@@ -166,6 +185,24 @@
     }
     return result;
   };
+  // Full-screen nearby channels: every arrow press redraws the list, which used to put each logo
+  // back to its initials until the picture loaded again. Logos already shown are moved over.
+  if(typeof showNearby==='function'){
+    var near0=showNearby;
+    showNearby=function(){
+      var box=document.getElementById('nearby'),keep={};
+      if(box)Array.prototype.forEach.call(box.querySelectorAll('[data-near]'),function(b){
+        var L=b.querySelector('.logo');
+        if(L&&!L.hasAttribute('data-art'))keep[b.getAttribute('data-near')]=L;
+      });
+      var r=near0.apply(this,arguments);
+      if(box)Array.prototype.forEach.call(box.querySelectorAll('[data-near]'),function(b){
+        var old=keep[b.getAttribute('data-near')],L=b.querySelector('.logo');
+        if(old&&L&&old!==L)L.parentNode.replaceChild(old,L);
+      });
+      return r;
+    };
+  }
   // Every other menu over the full-screen picture (Audio tracks, Video format, the guide…)
   // wears the same see-through panel as Stream info.
   if(typeof popup==='function'){
