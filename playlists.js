@@ -271,12 +271,17 @@ var lfPl = (function () {
         t.catch(function () {});
         return;
       }
-      ["get_live_streams", "get_live_categories"].forEach(function (action) {
-        var copy = { base: x.base, user: x.user, pass: x.pass };
-        var q = (early[earlyKey(copy, action)] = api(copy, action));
-        if (q && q.catch) q.catch(function () {});
-      });
+      // Only the big channel list, and one request per account: providers that allow one
+      // connection per account refuse a second request running at the same time.
+      var copy = { base: x.base, user: x.user, pass: x.pass }, k = earlyKey(copy, "get_live_streams");
+      if (early[k] || sameAccount(copy, loading)) return;
+      var q = (early[k] = api(copy, "get_live_streams"));
+      if (q && q.catch) q.catch(function () {});
     });
+  }
+  function sameAccount(a, b) {
+    return !!(a && b && String(a.user) === String(b.user) &&
+      String(a.base || "").replace(/\/+$/, "").toLowerCase() === String(b.base || "").replace(/\/+$/, "").toLowerCase());
   }
 
   /* Catalogue: load the first provider as before, then every extra provider in turn. */
@@ -849,9 +854,21 @@ var lfPl = (function () {
   if (typeof api === "function") {
     var lateApi = api;
     api = function (acc, action, o) {
-      if (!o && acc && (action === "get_live_streams" || action === "get_live_categories")) {
+      if (!o && acc && action === "get_live_streams") {
         var k = earlyKey(acc, action), q = early[k];
         if (q) { delete early[k]; return q; }
+      }
+      // A refused or empty group list would leave every channel of that playlist in an unnamed
+      // "Other" group: ask once more after a moment.
+      if (!o && acc && action === "get_live_categories") {
+        var self = this, args = arguments;
+        var again = function () {
+          return new Promise(function (ok) { setTimeout(ok, 1500); }).then(function () { return lateApi.apply(self, args); });
+        };
+        return lateApi.apply(this, arguments).then(function (r) {
+          var n = Array.isArray(r) ? r.length : r && typeof r === "object" ? Object.keys(r).length : 0;
+          return n ? r : again().catch(function () { return r; });
+        }, again);
       }
       return lateApi.apply(this, arguments);
     };
