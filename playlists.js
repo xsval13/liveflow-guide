@@ -117,6 +117,39 @@ var lfPl = (function () {
     };
   }
 
+  /* Catch-up: Xtream Codes lists say per channel whether the provider keeps an archive
+     (tv_archive) and for how many days. Counted on every load, per playlist, for the Manager. */
+  var archive = Object.create(null);
+  function norm(b) { return String(b || "").replace(/\/(get|player_api|xmltv)\.php\/*$/i, "").replace(/\/+$/, "").toLowerCase(); }
+  function plOfAccount(acc) {
+    var a = login0();
+    if (!a || !acc) return null;
+    if (norm(acc.base) === norm(a.base) && String(acc.user) === String(a.user)) return "";
+    var x = extras(a).filter(function (y) { return !isM3u(y) && norm(y.base) === norm(acc.base) && String(y.user) === String(acc.user); })[0];
+    return x ? x.id : null;
+  }
+  if (typeof api === "function") {
+    var countedApi = api;
+    api = function (acc, action) {
+      var p = countedApi.apply(this, arguments);
+      if (action === "get_live_streams" && p && typeof p.then === "function") {
+        var who = plOfAccount(acc);
+        p.then(function (t) {
+          if (who === null) return;
+          var rows = t && (t.streams || t), n = 0, total = 0, days = Object.create(null);
+          rows = Array.isArray(rows) ? rows : rows && typeof rows === "object" ? Object.keys(rows).map(function (k) { return rows[k]; }) : [];
+          rows.forEach(function (r) {
+            if (!r || r.stream_id == null) return;
+            total++;
+            if (String(r.tv_archive) === "1") { n++; var d = String(r.tv_archive_duration || "?"); days[d] = (days[d] || 0) + 1; }
+          });
+          if (total) archive[who] = { n: n, days: days };
+        }, function () {});
+      }
+      return p;
+    };
+  }
+
   /* Reading an M3U file. The web app passes requests through its relay (lfFetchText); the TV and
      phone apps fetch the provider directly, as they do for Xtream Codes. */
   function fetchText(url) {
@@ -311,7 +344,11 @@ var lfPl = (function () {
   function plCounts() {
     var n = Object.create(null);
     (typeof streamIds !== "undefined" ? streamIds : []).forEach(function (id) { var k = pid(id) || ""; n[k] = (n[k] || 0) + 1; });
-    return list().map(function (x) { return { id: x.id, name: x.name, n: n[x.id] || 0 }; });
+    return list().map(function (x) {
+      var o = { id: x.id, name: x.name, n: n[x.id] || 0 }, a = archive[x.id];
+      if (a) { o.arc = a.n; o.arcDays = a.days; }
+      return o;
+    });
   }
   function cloudVault() {
     return typeof vault === "object" && vault && typeof vault.write === "function" && typeof cloudOn !== "undefined" && cloudOn ? vault : null;
@@ -345,7 +382,9 @@ var lfPl = (function () {
         };
       } else {
         // Everything loaded: the catalogue is confirmed complete now (at most every 6 hours).
-        if (!meta.issue && meta.at && Date.now() - meta.at < 216e5) return;
+        // (sooner when the catalogue has no catch-up counts yet and this load has them)
+        var newArc = Object.keys(archive).length && (meta.pls || []).some(function (x) { return x && x.arc == null && archive[x.id]; });
+        if (!meta.issue && meta.at && Date.now() - meta.at < 216e5 && !newArc) return;
         delete meta.issue;
         delete meta.lfKeep;
       }
@@ -790,6 +829,7 @@ var lfPl = (function () {
     removeNow: removeNow,
     addForm: addForm,
     decorate: decorate,
+    archive: function () { return archive; },
     errors: function () {
       return errors;
     }

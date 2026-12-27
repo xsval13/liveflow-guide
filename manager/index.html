@@ -272,8 +272,11 @@ function statusPanel(){
   let cat=await vault.read('catalog'),m=cat.value||{},pls=playlists(),counts=new Map((m.pls||[]).map(x=>[x.id,x.n]));
   if(!m.pls&&list.length){let n=new Map();list.forEach(r=>{let k=plOf(r[0]);n.set(k,(n.get(k)||0)+1)});pls.forEach(x=>counts.set(x.id,n.get(x.id)||0))}
   let failed=new Map(((m.issue&&m.issue.failed)||[]).map(x=>[x.id,x]));
+  let arcs=new Map((m.pls||[]).map(x=>[x.id,x]));
+  let arcText=x=>{let a=arcs.get(x.id);if(/· M3U$/.test(x.host||''))return 'catch-up: not listed in M3U playlists';if(!a||a.arc==null)return 'catch-up: not reported yet';if(!a.arc)return 'catch-up: none';
+   let d=Object.entries(a.arcDays||{}).sort((p,q)=>(+p[0]||0)-(+q[0]||0)).map(([k,v])=>v.toLocaleString()+' × '+k+(k==='1'?' day':' days')).join(', ');return 'catch-up: '+a.arc.toLocaleString()+' channels'+(d?' ('+d+')':'')};
   let rowsH=pls.map(x=>{let f=failed.get(x.id),n=counts.get(x.id);
-   return '<div class=item><div class=grow><b>'+esc(x.name)+'</b><small>'+(n!=null?n.toLocaleString()+' channels in the catalogue':'channels not counted yet')+'</small></div>'+
+   return '<div class=item><div class=grow><b>'+esc(x.name)+'</b><small>'+(n!=null?n.toLocaleString()+' channels in the catalogue':'channels not counted yet')+' · '+esc(arcText(x))+'</small></div>'+
     (f?'<span class=bad>Did not load'+(f.msg?' · '+esc(f.msg):'')+'</span>':'<span class=good>OK</span>')+'</div>'}).join('');
   let issue=m.issue?'<p class=bad>At '+when(m.issue.at)+' ('+ago(m.issue.at)+') '+esc(m.issue.by||'an app')+' could not load '+m.issue.failed.map(x=>'<b>'+esc(x.name)+'</b>').join(', ')+'. The apps and this Manager keep the last complete channel list until it loads again.</p>':
    '<p class=good>The last load had every playlist.</p>';
