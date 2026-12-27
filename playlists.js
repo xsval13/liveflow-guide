@@ -240,8 +240,9 @@ var lfPl = (function () {
     if (!list.length) throw Error("No channels in the M3U playlist");
     return { list: list, groups: groups, hints: hints, urls: urls };
   }
-  function loadM3u(x) {
-    return fetchText(x.url).then(function (text) {
+  function loadM3u(x, pre) {
+    if (pre) delete early[x.url];
+    return (pre || fetchText(x.url)).then(function (text) {
       var r = parseM3u(text), P = x.id + ":";
       Object.keys(m3uUrls).forEach(function (k) {
         if (k.indexOf(P) === 0) delete m3uUrls[k];
@@ -257,12 +258,34 @@ var lfPl = (function () {
   }
   window.lfParseM3u = parseM3u;
 
+  /* Start-up: the playlists used to download one after another, so a TV with three large
+     playlists waited for the sum of the downloads. All downloads now start at once; each playlist
+     is still read and added in the same order as before. */
+  var early = Object.create(null);
+  function earlyKey(x, action) { return x.base + "|" + x.user + "|" + x.pass + "|" + action; }
+  function prefetch(xs) {
+    early = Object.create(null);
+    xs.forEach(function (x) {
+      if (isM3u(x)) {
+        var t = (early[x.url] = fetchText(x.url));
+        t.catch(function () {});
+        return;
+      }
+      ["get_live_streams", "get_live_categories"].forEach(function (action) {
+        var copy = { base: x.base, user: x.user, pass: x.pass };
+        var q = (early[earlyKey(copy, action)] = api(copy, action));
+        if (q && q.catch) q.catch(function () {});
+      });
+    });
+  }
+
   /* Catalogue: load the first provider as before, then every extra provider in turn. */
   if (typeof login === "function") {
     var firstLogin = login;
     login = function (acc) {
       var xs = extras(acc);
       loading = acc;
+      prefetch(xs);
       return firstLogin(acc).catch(function (e) {
         // The first provider is down: still load the other playlists, with the same profile number
         // login() gives, so this device keeps its settings.
@@ -287,7 +310,7 @@ var lfPl = (function () {
         xs.forEach(function (x) {
           step = step.then(function () {
             var copy = { base: x.base, user: x.user, pass: x.pass };
-            return (isM3u(x) ? loadM3u(x) : firstLogin(copy))
+            return (isM3u(x) ? loadM3u(x, early[x.url]) : firstLogin(copy))
               .then(function (r) {
                 var P = x.id + ":";
                 Object.keys(logoHints).forEach(function (k) {
@@ -821,6 +844,18 @@ var lfPl = (function () {
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", watchLists);
   else watchLists();
+
+  /* Hands the downloads started early to the normal loading, once each. */
+  if (typeof api === "function") {
+    var lateApi = api;
+    api = function (acc, action, o) {
+      if (!o && acc && (action === "get_live_streams" || action === "get_live_categories")) {
+        var k = earlyKey(acc, action), q = early[k];
+        if (q) { delete early[k]; return q; }
+      }
+      return lateApi.apply(this, arguments);
+    };
+  }
 
   return {
     list: list,
