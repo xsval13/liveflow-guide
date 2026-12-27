@@ -52,14 +52,16 @@
     ref.signal=element('div','lfSignal',line);
     ref.name=element('div','lfStation',line);
     ref.clock=element('div','lfTime',line);
+    // NOW and NEXT read as under the preview: label, start – end, title.
     ref.title=element('div','lfTitle',box);
-    // The programme's time stands before its title, as it does for NEXT.
+    element('span','lfNowKey',ref.title).textContent='NOW';
     ref.when=element('span','lfWhen',ref.title);
     ref.text=element('span','lfText',ref.title);
     ref.rail=element('div','lfRail',box);
     ref.bar=element('div','lfPart',ref.rail);
     ref.next=element('div','lfNext',box);
     element('div','lfNextKey',ref.next).textContent='NEXT';
+    ref.nextWhen=element('div','lfNextWhen',ref.next);
     ref.follow=element('div','lfFollow',ref.next);
     box.lf=ref;return box;
   }
@@ -79,7 +81,10 @@
     ref.rail.hidden=!has;
     ref.bar.style.width=(has ? Math.min(100,Math.max(0,100*(t-item[0])/(item[1]-item[0]))) : 0)+'%';
     ref.next.hidden=!(after && after[2]);
-    if (after) write(ref.follow,fmt(after[0])+'   '+after[2]);
+    if (after) {
+      write(ref.nextWhen,fmt(after[0])+(after[1]>after[0]?' – '+fmt(after[1]):''));
+      write(ref.follow,String(after[2]));
+    }
     box.classList.toggle('lfNoTitle',!showTitle);
   }
   var summary=build(strip);
