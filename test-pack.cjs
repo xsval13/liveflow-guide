@@ -38,14 +38,16 @@ test('guide variants retain Live, market and direction while sharing logo rules'
   assert.match(c.brandLogo('PL: Canal+ Live 2 HD',''),/\/canal-plus-fr\.png$/);
   assert.match(c.brandLogo('NZ: ESPN FHD  ',''),/\/espn-au\.png$/);
 });
-test('Ultimate always skips provider, other stations still request it',async()=>{
+test('Listed stations skip the provider guide, other stations still request it',async()=>{
   const c=app();
+  // UK sports channels use the LiveFlow guide since providers sent them with shifted times.
+  const skip=n=>/Ultimate|TNT|Sky Sports Main/.test(n);
   for(const enabled of [false,true]){
     c.extraGuide=enabled;
-    for(const name of ['UK: TNT Sport Ultimate 4K','UK: TNT Sports Ultimate 4K (B)','UK: TNT Sport 1 HD']){
+    for(const name of ['UK: TNT Sport Ultimate 4K','UK: TNT Sports Ultimate 4K (B)','UK: TNT Sport 1 HD','UK: Sky Sports Main Event','UK: BBC One HD','DE: Sky Sport 1 HD']){
       c.channels=[[name]];
       const x=await c.api({},'get_short_epg',{stream_id:1});
-      assert.equal(x.epg_listings.length,name.includes('Ultimate')?0:1);
+      assert.equal(x.epg_listings.length,skip(name)?0:1,name);
     }
   }
   assert(c.goodName('This Is TNT Sports Ultimate'));
