@@ -175,8 +175,9 @@
   var oldStats=stats;
   stats=function(){
     var result=oldStats.apply(this,arguments);
-    if(live && full && modal.open && by('streamstats')) {
-      hide();until=0;
+    // The same panel opens from the preview as over the full-screen picture.
+    if(modal.open && by('streamstats') && channels[id]) {
+      if(full){hide();until=0;}
       var name=modal.querySelector('.streamName');
       if(name && !modal.querySelector('.lfSummary')) {
         modal.classList.add('lfGlass');
@@ -242,6 +243,7 @@
     var state=String(id)+'/'+active()+'/'+full;
     if(last!==state){last=state;schedule();}
     else if(full && (modal.open || strip.classList.contains('lfShown')))sync(true);
+    if(!full && modal.open){var own=modal.querySelector('.lfSummary');if(own&&own.lf)paint(own);}
   },350);
   schedule();
 })();

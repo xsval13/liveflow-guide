@@ -26,21 +26,21 @@ body.full #lfRibbon.lfShown{opacity:1;visibility:visible;transition:opacity .22s
 .lfSummary .lfNext{margin-top:.52em;font-size:.99em;color:#d6e0ed}
 .lfSummary .lfNextKey{color:#78dbf5}
 .lfSummary .lfFollow{white-space:pre}
-body.full #modal.lfGlass{position:fixed;top:auto;bottom:3.6vh;left:0;right:0;max-height:88vh;width:80vw;max-width:92vw;height:auto;margin:0 auto;padding:1.2vw 1.7vw 1.4vw;background:linear-gradient(130deg,rgba(9,21,38,.96),rgba(7,15,29,.9));border:1px solid rgba(183,225,255,.21);border-radius:1.14vw;box-shadow:0 1.1vw 3vw rgba(0,0,0,.27);text-align:left;overflow-y:auto;overflow-x:hidden;color:#f5faff}
+body #modal.lfGlass.lfGlass{position:fixed;top:auto;bottom:3.6vh;left:0;right:0;max-height:88vh;width:80vw;max-width:92vw;height:auto;margin:0 auto;padding:1.2vw 1.7vw 1.4vw;background:linear-gradient(130deg,rgba(9,21,38,.96),rgba(7,15,29,.9));border:1px solid rgba(183,225,255,.21);border-radius:1.14vw;box-shadow:0 1.1vw 3vw rgba(0,0,0,.27);text-align:left;overflow-y:auto;overflow-x:hidden;color:#f5faff}
 body.full #modal.lfGlass::backdrop{background:linear-gradient(to bottom,rgba(0,5,12,0) 0%,rgba(0,5,12,.06) 34%,rgba(0,5,12,.48) 100%)}
-body.full #modal.lfGlass>.row:first-child{display:flex;align-items:center;margin:0 0 .82vw;padding:0 0 .7vw;border-bottom:1px solid rgba(218,236,255,.14)}
-body.full #modal.lfGlass>.row:first-child h2{flex:1;font-size:1.17vw;font-weight:600;color:#c5d5e7;line-height:1.2;margin:0}
-body.full #modal.lfGlass>.row:first-child button{flex:none;width:auto;font-size:1.1vw;min-height:2.4vw;padding:.38vw .95vw;margin:0 0 0 .6vw}
-body.full #modal.lfGlass .streamName{display:none}
-body.full #modal.lfGlass .lfSummary{font-size:1.05vw;margin-bottom:.84em}
-body.full #modal.lfGlass .lfTitle{font-size:1.44em}
-body.full #modal.lfGlass .lfRail{margin:.58em 0}
-body.full #modal.lfGlass #playstate{display:none}
-body.full #modal.lfGlass #streamstats{margin:.46vw 0 .36vw;padding:0}
-body.full #modal.lfGlass #streamstats .chip{display:inline-block;color:#d9ebff;font-size:.99vw;font-weight:500;line-height:1.4;background:rgba(125,179,232,.15);border:0;border-radius:.38vw;padding:.21vw .55vw;margin:0 .35vw .24vw 0}
-body.full #modal.lfGlass #vreport,body.full #modal.lfGlass #tvmedia{display:block;font-size:.95vw;color:#b6c8dc;line-height:1.32;margin:.34vw 0;overflow-wrap:break-word}
-body.full #modal.lfGlass .lfActions>button{display:inline-flex;vertical-align:middle;align-items:center;justify-content:center;text-align:center;width:auto;height:auto;min-height:2.7vw;margin:.4vw .53vw .08vw 0;padding:.52vw .85vw;background:rgba(72,107,148,.33);border:1px solid rgba(194,222,255,.18);border-radius:.55vw;color:#f2f7ff;font-size:1.07vw;line-height:1.22}
-body.full #modal.lfGlass button:focus,body.full #modal.lfGlass button:hover{background:#145999;outline:.15vw solid #78e2ff;outline-offset:-1px}
+body #modal.lfGlass.lfGlass>.row:first-child{display:flex;align-items:center;margin:0 0 .82vw;padding:0 0 .7vw;border-bottom:1px solid rgba(218,236,255,.14)}
+body #modal.lfGlass.lfGlass>.row:first-child h2{flex:1;font-size:1.17vw;font-weight:600;color:#c5d5e7;line-height:1.2;margin:0}
+body #modal.lfGlass.lfGlass>.row:first-child button{flex:none;width:auto;font-size:1.1vw;min-height:2.4vw;padding:.38vw .95vw;margin:0 0 0 .6vw}
+body #modal.lfGlass.lfGlass .streamName{display:none}
+body #modal.lfGlass.lfGlass .lfSummary{font-size:1.05vw;margin-bottom:.84em}
+body #modal.lfGlass.lfGlass .lfTitle{font-size:1.44em}
+body #modal.lfGlass.lfGlass .lfRail{margin:.58em 0}
+body #modal.lfGlass.lfGlass #playstate{display:none}
+body #modal.lfGlass.lfGlass #streamstats{margin:.46vw 0 .36vw;padding:0}
+body #modal.lfGlass.lfGlass #streamstats .chip{display:inline-block;color:#d9ebff;font-size:.99vw;font-weight:500;line-height:1.4;background:rgba(125,179,232,.15);border:0;border-radius:.38vw;padding:.21vw .55vw;margin:0 .35vw .24vw 0}
+body #modal.lfGlass.lfGlass #vreport,body #modal.lfGlass.lfGlass #tvmedia{display:block;font-size:.95vw;color:#b6c8dc;line-height:1.32;margin:.34vw 0;overflow-wrap:break-word}
+body #modal.lfGlass.lfGlass .lfActions>button{display:inline-flex;vertical-align:middle;align-items:center;justify-content:center;text-align:center;width:auto;height:auto;min-height:2.7vw;margin:.4vw .53vw .08vw 0;padding:.52vw .85vw;background:rgba(72,107,148,.33);border:1px solid rgba(194,222,255,.18);border-radius:.55vw;color:#f2f7ff;font-size:1.07vw;line-height:1.22}
+body #modal.lfGlass.lfGlass button:focus,body #modal.lfGlass.lfGlass button:hover{background:#145999;outline:.15vw solid #78e2ff;outline-offset:-1px}
 body.full.lfShow #lfRibbon{padding-bottom:calc(6vh + 58px)}
 body.lfTouch #lfRibbon{padding:10vh 5vw 10vh}
 body.lfTouch.full.controls #lfRibbon{padding-bottom:calc(40px + min(10vw,50px));z-index:4}
@@ -50,13 +50,13 @@ body.lfTouch #lfRibbon .lfRail{margin:.48em 0}
 body.lfTouch #hud{z-index:6}
 body.lfTouch #hud.lfOn #hudName{visibility:hidden}
 body.lfTouch.full.controls #hud.lfOn{background:linear-gradient(to bottom,rgba(0,0,0,.5),transparent 30%)}
-body.lfTouch.full #modal.lfGlass{width:88vw;max-height:calc(100vh - 68px);bottom:34px;padding:13px 18px;border-radius:16px}
-body.lfTouch.full #modal.lfGlass>.row:first-child{gap:4px;padding-bottom:7px;margin-bottom:8px}
-body.lfTouch.full #modal.lfGlass>.row:first-child h2{font-size:15px}
-body.lfTouch.full #modal.lfGlass>.row:first-child button,body.lfTouch.full #modal.lfGlass .lfActions>button{font-size:14px;min-height:39px;padding:7px 12px;border-radius:9px;margin:3px 4px 2px 0}
-body.lfTouch.full #modal.lfGlass .lfSummary{font-size:14px}
-body.lfTouch.full #modal.lfGlass #streamstats .chip,body.lfTouch.full #modal.lfGlass #vreport,body.lfTouch.full #modal.lfGlass #tvmedia{font-size:12px}
-body.lfTouch.full #modal.lfGlass #streamstats .chip{padding:3px 6px;border-radius:5px}
+body.lfTouch #modal.lfGlass.lfGlass{width:88vw;max-height:calc(100vh - 68px);bottom:34px;padding:13px 18px;border-radius:16px}
+body.lfTouch #modal.lfGlass.lfGlass>.row:first-child{gap:4px;padding-bottom:7px;margin-bottom:8px}
+body.lfTouch #modal.lfGlass.lfGlass>.row:first-child h2{font-size:15px}
+body.lfTouch #modal.lfGlass.lfGlass>.row:first-child button,body.lfTouch #modal.lfGlass.lfGlass .lfActions>button{font-size:14px;min-height:39px;padding:7px 12px;border-radius:9px;margin:3px 4px 2px 0}
+body.lfTouch #modal.lfGlass.lfGlass .lfSummary{font-size:14px}
+body.lfTouch #modal.lfGlass.lfGlass #streamstats .chip,body.lfTouch #modal.lfGlass.lfGlass #vreport,body.lfTouch #modal.lfGlass.lfGlass #tvmedia{font-size:12px}
+body.lfTouch #modal.lfGlass.lfGlass #streamstats .chip{padding:3px 6px;border-radius:5px}
 @media(max-width:900px){body.full.lfShow #lfRibbon{padding-bottom:calc(6vh + 86px)}body:not(.lfTouch) #lfRibbon .lfSummary{font-size:14px}}
 @media(max-height:330px){body.lfTouch.full.controls #lfRibbon .lfNext{display:none}body.lfTouch.full.controls #lfRibbon{padding-top:2vh}}
 @media(prefers-reduced-motion:reduce){body [data-lf-current] lf-meter u{animation:none;height:50%}body [data-lf-current] lf-meter u:nth-child(2){height:96%}body [data-lf-current] lf-meter u:nth-child(3){height:67%}#lfRibbon,#lfRibbon .lfSummary{transition:none!important}}
@@ -70,29 +70,29 @@ body:not(.lfTouch) [data-lf-current] lf-meter u:nth-child(4){height:82%}
 
 /* Stream info over the picture: Close stays alone at the top right, every other action
    (Stop playback included) sits in even rows, as full as each other. */
-body.full #modal.lfGlass .lfActions{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:.3vw -.25em .2vw}
-body.full #modal.lfGlass .lfActions>button{display:-webkit-flex;display:flex;-webkit-box-sizing:border-box;box-sizing:border-box;margin:.25em;white-space:normal;min-width:0;-webkit-flex:none;flex:none}
-body.lfTouch.full #modal.lfGlass .lfActions{margin:4px -.25em 2px}
-body.lfTouch.full #modal.lfGlass .lfActions>button{margin:.25em}
+body #modal.lfGlass.lfGlass .lfActions{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:.3vw -.25em .2vw}
+body #modal.lfGlass.lfGlass .lfActions>button{display:-webkit-flex;display:flex;-webkit-box-sizing:border-box;box-sizing:border-box;margin:.25em;white-space:normal;min-width:0;-webkit-flex:none;flex:none}
+body.lfTouch #modal.lfGlass.lfGlass .lfActions{margin:4px -.25em 2px}
+body.lfTouch #modal.lfGlass.lfGlass .lfActions>button{margin:.25em}
 /* The programme summary opens the full guide for this channel, like the preview's schedule. */
-body.full #modal.lfGlass .lfSummary[role=button]{cursor:pointer;border-radius:.6vw;padding:.45vw .6vw;margin-left:-.6vw;margin-right:-.6vw;width:auto;outline:none}
-body.full #modal.lfGlass .lfSummary[role=button]:focus,body.full #modal.lfGlass .lfSummary[role=button]:hover{background:rgba(20,89,153,.55);box-shadow:inset 0 0 0 .15vw #78e2ff}
-body.full #modal.lfGlass .lfSummary .lfMore{display:block;margin-top:.45em;font-size:.82em;color:#78dbf5;letter-spacing:.02em}
-body.lfTouch.full #modal.lfGlass .lfSummary[role=button]{padding:8px 10px;margin-left:-10px;margin-right:-10px;border-radius:10px}
+body #modal.lfGlass.lfGlass .lfSummary[role=button]{cursor:pointer;border-radius:.6vw;padding:.45vw .6vw;margin-left:-.6vw;margin-right:-.6vw;width:auto;outline:none}
+body #modal.lfGlass.lfGlass .lfSummary[role=button]:focus,body #modal.lfGlass.lfGlass .lfSummary[role=button]:hover{background:rgba(20,89,153,.55);box-shadow:inset 0 0 0 .15vw #78e2ff}
+body #modal.lfGlass.lfGlass .lfSummary .lfMore{display:block;margin-top:.45em;font-size:.82em;color:#78dbf5;letter-spacing:.02em}
+body.lfTouch #modal.lfGlass.lfGlass .lfSummary[role=button]{padding:8px 10px;margin-left:-10px;margin-right:-10px;border-radius:10px}
 /* Phone on its side: the whole Stream info fits without scrolling. */
 @media(max-height:480px){
- body.lfTouch.full #modal.lfGlass{bottom:8px;max-height:calc(100vh - 16px);padding:9px 16px 10px}
- body.lfTouch.full #modal.lfGlass>.row:first-child{padding-bottom:4px;margin-bottom:4px}
- body.lfTouch.full #modal.lfGlass>.row:first-child button{min-height:32px;padding:4px 12px}
- body.lfTouch.full #modal.lfGlass .lfSummary{font-size:13px;padding:5px 10px;margin-bottom:4px}
- body.lfTouch.full #modal.lfGlass .lfTitle{font-size:1.25em}
- body.lfTouch.full #modal.lfGlass .lfTitle .lfNowKey{font-size:.616em}
- body.lfTouch.full #modal.lfGlass .lfRail{margin:.35em 0}
- body.lfTouch.full #modal.lfGlass .lfSummary .lfMore{margin-top:.2em}
- body.lfTouch.full #modal.lfGlass #streamstats{margin:2px 0}
- body.lfTouch.full #modal.lfGlass #vreport,body.lfTouch.full #modal.lfGlass #tvmedia{display:none}
- body.lfTouch.full #modal.lfGlass .lfActions{margin:3px -.25em 0}
- body.lfTouch.full #modal.lfGlass .lfActions>button{min-height:34px;padding:4px 8px;font-size:13px}
+ body.lfTouch #modal.lfGlass.lfGlass{bottom:8px;max-height:calc(100vh - 16px);padding:9px 16px 10px}
+ body.lfTouch #modal.lfGlass.lfGlass>.row:first-child{padding-bottom:4px;margin-bottom:4px}
+ body.lfTouch #modal.lfGlass.lfGlass>.row:first-child button{min-height:32px;padding:4px 12px}
+ body.lfTouch #modal.lfGlass.lfGlass .lfSummary{font-size:13px;padding:5px 10px;margin-bottom:4px}
+ body.lfTouch #modal.lfGlass.lfGlass .lfTitle{font-size:1.25em}
+ body.lfTouch #modal.lfGlass.lfGlass .lfTitle .lfNowKey{font-size:.616em}
+ body.lfTouch #modal.lfGlass.lfGlass .lfRail{margin:.35em 0}
+ body.lfTouch #modal.lfGlass.lfGlass .lfSummary .lfMore{margin-top:.2em}
+ body.lfTouch #modal.lfGlass.lfGlass #streamstats{margin:2px 0}
+ body.lfTouch #modal.lfGlass.lfGlass #vreport,body.lfTouch #modal.lfGlass.lfGlass #tvmedia{display:none}
+ body.lfTouch #modal.lfGlass.lfGlass .lfActions{margin:3px -.25em 0}
+ body.lfTouch #modal.lfGlass.lfGlass .lfActions>button{min-height:34px;padding:4px 8px;font-size:13px}
 }
 
 /* Full screen: menus never darken the picture. */
@@ -121,7 +121,7 @@ body.full:not(.lfTouch) #modal.lfSub:not(.lfGlass)>button,body.full:not(.lfTouch
 .lfSummary .lfNextWhen{flex:none;margin-right:1em;font-variant-numeric:tabular-nums;color:#e3edf8}
 .lfSummary .lfNextKey{min-width:2.9em}
 .lfSummary .lfTitle .lfNowKey{min-width:2.9em}
-body.full #modal.lfGlass .lfTitle .lfNowKey{font-size:.535em}
+body #modal.lfGlass.lfGlass .lfTitle .lfNowKey{font-size:.535em}
 body.lfTouch #lfRibbon .lfTitle .lfNowKey{font-size:.575em}
 /* Full screen: the remote's keys are listed under Remote, not over the picture. */
 body.full #keys{display:none!important}
