@@ -93,3 +93,22 @@ body.lfTouch.full #modal.lfGlass .lfSummary[role=button]{padding:8px 10px;margin
  body.lfTouch.full #modal.lfGlass .lfActions{margin:3px -.25em 0}
  body.lfTouch.full #modal.lfGlass .lfActions>button{min-height:34px;padding:4px 8px;font-size:13px}
 }
+
+/* Full screen: menus never darken the picture. */
+body.full dialog::backdrop,body.full #modal.lfGlass::backdrop{background:transparent!important}
+/* Menus opened over the full-screen picture look like Stream info. */
+body.full #modal.lfSub:not(.lfGlass){background:linear-gradient(130deg,rgba(9,21,38,.96),rgba(7,15,29,.9));border:1px solid rgba(183,225,255,.21);box-shadow:0 1.1vw 3vw rgba(0,0,0,.27);color:#f5f9ff}
+body.full:not(.lfTouch) #modal.lfSub:not(.lfGlass){border-radius:1.14vw;padding:1.2vw 1.7vw 1.4vw}
+body.full #modal.lfSub:not(.lfGlass)>.row:first-child{border-bottom:1px solid rgba(218,236,255,.14);padding-bottom:.6em;margin-bottom:.7em}
+body.full #modal.lfSub:not(.lfGlass)>.row:first-child h2{color:#c5d5e7;font-weight:600}
+body.full #modal.lfSub:not(.lfGlass) button{background:rgba(72,107,148,.33);border:1px solid rgba(194,222,255,.18);color:#f2f7ff}
+body.full:not(.lfTouch) #modal.lfSub:not(.lfGlass) button{border-radius:.55vw}
+body.full dialog#modal.lfSub:not(.lfGlass) button.on{background:rgba(72,107,148,.33);color:#64f4d2;border-color:rgba(69,239,208,.55)}
+body.full dialog#modal.lfSub:not(.lfGlass) button.on:focus{background:#145999}
+body.full #modal.lfSub:not(.lfGlass) button:focus,body.full #modal.lfSub:not(.lfGlass) button:hover{background:#145999;outline:.15vw solid #78e2ff;outline-offset:-1px}
+body.full #modal.lfSub:not(.lfGlass) p,body.full #modal.lfSub:not(.lfGlass) small{color:#b6c8dc}
+body.lfTouch.full #modal.lfSub:not(.lfGlass){border-radius:16px}
+body.lfTouch.full #modal.lfSub:not(.lfGlass) button{border-radius:9px}
+body.full:not(.lfTouch) #modal.lfSub:not(.lfGlass)>.row:first-child h2{font-size:1.17vw;line-height:1.2;margin:0}
+body.full:not(.lfTouch) #modal.lfSub:not(.lfGlass)>.row:first-child button{font-size:1.1vw;min-height:2.4vw;padding:.38vw .95vw}
+body.full:not(.lfTouch) #modal.lfSub:not(.lfGlass)>button,body.full:not(.lfTouch) #modal.lfSub:not(.lfGlass) .strip button{font-size:1.07vw;min-height:2.7vw;padding:.52vw .85vw}

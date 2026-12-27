@@ -108,7 +108,21 @@
     var more=document.createElement('div');more.className='lfMore';more.textContent=phone?'Tap for the full guide':'OK · full guide';box.appendChild(more);
     var open=function(ev){if(ev){ev.preventDefault();ev.stopPropagation();}if(typeof guide==='function')guide();};
     box.addEventListener('click',open);
-    box.addEventListener('keydown',function(ev){if(ev.keyCode===13||ev.key==='Enter'){if(ev.stopImmediatePropagation)ev.stopImmediatePropagation();open(ev);}});
+    // The remote's OK acts when the key is let go (remote.js), so the guide must open on that
+    // release and swallow it. Opened on the press, the release would hit the guide's Close.
+    var pending=0;
+    box.addEventListener('keydown',function(ev){
+      if(ev.keyCode!==13&&ev.key!=='Enter')return;
+      ev.preventDefault();if(ev.stopImmediatePropagation)ev.stopImmediatePropagation();
+      if(ev.repeat||pending)return;
+      pending=setTimeout(function(){pending=0;open();},800);
+    });
+    window.addEventListener('keyup',function(ev){
+      if(!pending||(ev.keyCode!==13&&ev.key!=='Enter'))return;
+      clearTimeout(pending);pending=0;
+      ev.preventDefault();if(ev.stopImmediatePropagation)ev.stopImmediatePropagation();
+      open();
+    },true);
   }
   // Close alone at the top right; Stop playback joins the other actions; rows of equal length.
   function arrange(){
@@ -116,6 +130,12 @@
     if(head)Array.prototype.forEach.call(head.querySelectorAll('button'),function(b){if(!/close/i.test(b.textContent)&&/stop|play/i.test(b.textContent))stop=b;});
     Array.prototype.forEach.call(modal.children,function(c){if(c.tagName==='BUTTON')btns.push(c);});
     if(stop){stop.classList.add('chip');btns.push(stop);}
+    // Channel logo is not used from here; the format button is just "Video format".
+    btns=btns.filter(function(b){
+      if(/^\s*channel logo/i.test(b.textContent)){b.parentNode.removeChild(b);return false;}
+      if(/^\s*channel format/i.test(b.textContent))b.textContent='Video format';
+      return true;
+    });
     if(btns.length<2)return;
     var wrap=document.createElement('div');wrap.className='lfActions';
     modal.insertBefore(wrap,btns[0].parentNode===modal?btns[0]:null);
@@ -146,6 +166,17 @@
     }
     return result;
   };
+  // Every other menu over the full-screen picture (Audio tracks, Video format, the guide…)
+  // wears the same see-through panel as Stream info.
+  if(typeof popup==='function'){
+    var basePopup=popup;
+    popup=function(title){
+      if(title==='Channel format')arguments[0]='Video format';
+      var r=basePopup.apply(this,arguments);
+      if(full)modal.classList.add('lfSub');
+      return r;
+    };
+  }
   if(typeof setStatus==='function'){
     var baseStatus=setStatus;
     setStatus=function(){var r=baseStatus.apply(this,arguments);schedule();return r;};
