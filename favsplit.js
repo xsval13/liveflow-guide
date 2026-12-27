@@ -40,15 +40,36 @@
     var t = libraryTitle(1);
     return t.indexOf(">" + names[1] + "<") >= 0 ? t.replace(">" + names[1] + "<", ">" + esc(names[e]) + "<") : esc(names[e]);
   }
+  function drawNav() {
+    var nav = document.getElementById("nav");
+    if (!nav) return;
+    nav.innerHTML = [0, gHome, gOther, 2].map(function (e) {
+      return btn((e === gHome || e === gOther ? title(e) : libraryTitle(e)) + "<i>" + ids(e).length + "</i>", "selectGroup(" + e + ")", e === group ? "on" : "");
+    }).join("");
+  }
+  /* The combined list (group 1) is never shown on its own: the Favourites tab on phones, a
+     restored last group or any other way in opens the split list used last. */
+  var LAST = "lfFavLast";
+  function lastSplit() {
+    ensure();
+    var v = "";
+    try { v = localStorage.getItem(LAST) || ""; } catch (e) {}
+    return v === "other" ? gOther : gHome;
+  }
+  if (typeof selectGroup === "function") {
+    var select0 = selectGroup;
+    selectGroup = function (e) {
+      if (e === 1) e = lastSplit();
+      if (e === gHome || e === gOther) try { localStorage.setItem(LAST, e === gOther ? "other" : "home"); } catch (x) {}
+      return select0.call(this, e);
+    };
+  }
   var render0 = render;
   render = function () {
     ensure();
-    var out = render0.apply(this, arguments), nav = document.getElementById("nav");
-    if (nav) {
-      nav.innerHTML = [0, gHome, gOther, 2].map(function (e) {
-        return btn((e === gHome || e === gOther ? title(e) : libraryTitle(e)) + "<i>" + ids(e).length + "</i>", "selectGroup(" + e + ")", e === group ? "on" : "");
-      }).join("");
-    }
+    if (group === 1) group = lastSplit();
+    var out = render0.apply(this, arguments);
+    drawNav();
     var cats = document.getElementById("cats");
     if (cats) [gHome, gOther].forEach(function (e) {
       var b = cats.querySelector('[onclick="selectGroup(' + e + ')"]');
@@ -84,6 +105,8 @@
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", watch);
   else watch();
+  /* The first screen was drawn before this module loaded: split its menu too. */
+  try { ensure(); drawNav(); } catch (e) {}
 
   window.lfFavSplit = { isHome: isHome, groups: function () { ensure(); return [gHome, gOther]; } };
 })();
