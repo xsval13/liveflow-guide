@@ -1,6 +1,6 @@
 {
  "v": 1,
- "rev": "202612270535",
+ "rev": "202612271906",
  "events": true,
  "logos": [
   {
@@ -5262,7 +5262,7 @@
  "prefer": [
   "^UK: TNT Sports? Ultimate",
   "^(?:UK|NOW|IE):\\s*TNT\\s*Sports?\\b",
-  "^(?:UK|NOW|IE):\\s*Sky\\s*Sports?\\s+(?![12]\\b)\\S",
+  "^(?:UK|NOW|IE):\\s*Sky\\s*Sports?\\s+\\S",
   "^(?:UK|IE):\\s*Premier\\s*Sports?\\b"
  ],
  "lands": [
