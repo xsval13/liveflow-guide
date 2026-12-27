@@ -1,0 +1,62 @@
+/* Playback mark is inline so it cannot cover logos or the favourite button. */
+body [data-lf-current] lf-meter{display:inline-flex!important;vertical-align:-.08em;align-items:flex-end;justify-content:space-between;width:1em;height:.91em;margin:0 .52em 0 0;padding:0;pointer-events:none;color:#61f3d9}
+body [data-lf-current] lf-meter u{display:block;width:16%;height:100%;border-radius:1em;background:currentColor;transform-origin:50% 100%;animation:lfWave 1.05s ease-in-out infinite alternate}
+body [data-lf-current] lf-meter u:nth-child(2){animation-delay:-.76s;animation-duration:.73s}
+body [data-lf-current] lf-meter u:nth-child(3){animation-delay:-.36s;animation-duration:.93s}
+body [data-lf-current] lf-meter u:nth-child(4){animation-delay:-.61s;animation-duration:1.16s}
+@keyframes lfWave{0%{transform:scaleY(.28)}34%{transform:scaleY(.88)}60%{transform:scaleY(.47)}100%{transform:scaleY(1)}}
+body.lfTouch .channelEntry .entryLive{display:none!important}
+#lfRibbon{position:fixed;z-index:11;bottom:0;left:0;right:0;pointer-events:none;visibility:hidden;opacity:0;transition:opacity .24s ease,visibility 0s linear .25s;padding:9vh 4.6vw 5.3vh;background:linear-gradient(to bottom,rgba(3,8,17,0),rgba(3,9,20,.62) 35%,rgba(2,7,17,.91) 100%)}
+body.full #lfRibbon.lfShown{opacity:1;visibility:visible;transition:opacity .22s ease}
+#lfRibbon .lfSummary{transform:translateY(.32em);transition:transform .23s ease}
+#lfRibbon.lfShown .lfSummary{transform:none}
+#lfRibbon .lfSummary,body #modal .lfSummary{display:block;width:100%;color:#fff;font-size:1.18vw;font-weight:400;text-align:left;line-height:1.28;text-shadow:0 1px 5px rgba(0,0,0,.64);min-width:0}
+.lfSummary [hidden]{display:none!important}
+.lfSummary .lfIntro,.lfSummary .lfNext{display:flex;align-items:center}
+.lfSummary .lfSignal,.lfSummary .lfNextKey{font-size:.77em;font-weight:700;letter-spacing:.1em;flex:none;margin-right:1em;color:#baccdf}
+.lfSummary .lfSignal.isLive{color:#64f4d2}
+.lfSummary .lfSignal.isLive:before{content:"";display:inline-block;width:.56em;height:.56em;border-radius:50%;background:#48e8ca;vertical-align:.09em;margin-right:.56em}
+.lfSummary .lfStation,.lfSummary .lfTitle,.lfSummary .lfFollow{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.lfSummary .lfStation{color:#f1f7ff;font-size:1.08em;font-weight:600}
+.lfSummary .lfTime{white-space:nowrap;color:#e3edf8;margin-left:auto;padding-left:1em;font-size:.95em;font-variant-numeric:tabular-nums}
+.lfSummary .lfTitle,.lfSummary.lfNoTitle .lfStation{margin:.16em 0 0;letter-spacing:-.02em;font-size:1.72em;font-weight:650;line-height:1.26}
+.lfSummary.lfNoTitle .lfStation{font-size:1.39em;margin:0}
+.lfSummary .lfRail{height:.22em;min-height:3px;border-radius:1em;background:rgba(207,227,251,.29);overflow:hidden;margin:.78em 0 .64em}
+.lfSummary .lfPart{height:100%;border-radius:inherit;background:linear-gradient(90deg,#3394ff,#45efd0)}
+.lfSummary .lfNext{margin-top:.52em;font-size:.99em;color:#d6e0ed}
+.lfSummary .lfNextKey{color:#78dbf5}
+.lfSummary .lfFollow{white-space:pre}
+body.full #modal.lfGlass{position:fixed;top:auto;bottom:3.6vh;left:0;right:0;max-height:88vh;width:80vw;max-width:92vw;height:auto;margin:0 auto;padding:1.2vw 1.7vw 1.4vw;background:linear-gradient(130deg,rgba(9,21,38,.96),rgba(7,15,29,.9));border:1px solid rgba(183,225,255,.21);border-radius:1.14vw;box-shadow:0 1.1vw 3vw rgba(0,0,0,.27);text-align:left;overflow-y:auto;overflow-x:hidden;color:#f5faff}
+body.full #modal.lfGlass::backdrop{background:linear-gradient(to bottom,rgba(0,5,12,0) 0%,rgba(0,5,12,.06) 34%,rgba(0,5,12,.48) 100%)}
+body.full #modal.lfGlass>.row:first-child{display:flex;align-items:center;margin:0 0 .82vw;padding:0 0 .7vw;border-bottom:1px solid rgba(218,236,255,.14)}
+body.full #modal.lfGlass>.row:first-child h2{flex:1;font-size:1.17vw;font-weight:600;color:#c5d5e7;line-height:1.2;margin:0}
+body.full #modal.lfGlass>.row:first-child button{flex:none;width:auto;font-size:1.1vw;min-height:2.4vw;padding:.38vw .95vw;margin:0 0 0 .6vw}
+body.full #modal.lfGlass .streamName{display:none}
+body.full #modal.lfGlass .lfSummary{font-size:1.05vw;margin-bottom:.84em}
+body.full #modal.lfGlass .lfTitle{font-size:1.44em}
+body.full #modal.lfGlass .lfRail{margin:.58em 0}
+body.full #modal.lfGlass #playstate{display:none}
+body.full #modal.lfGlass #streamstats{margin:.46vw 0 .36vw;padding:0}
+body.full #modal.lfGlass #streamstats .chip{display:inline-block;color:#d9ebff;font-size:.99vw;font-weight:500;line-height:1.4;background:rgba(125,179,232,.15);border:0;border-radius:.38vw;padding:.21vw .55vw;margin:0 .35vw .24vw 0}
+body.full #modal.lfGlass #vreport,body.full #modal.lfGlass #tvmedia{display:block;font-size:.95vw;color:#b6c8dc;line-height:1.32;margin:.34vw 0;overflow-wrap:break-word}
+body.full #modal.lfGlass>button.chip{display:inline-flex;vertical-align:middle;align-items:center;justify-content:center;text-align:center;width:auto;height:auto;min-height:2.7vw;margin:.4vw .53vw .08vw 0;padding:.52vw .85vw;background:rgba(72,107,148,.33);border:1px solid rgba(194,222,255,.18);border-radius:.55vw;color:#f2f7ff;font-size:1.07vw;line-height:1.22}
+body.full #modal.lfGlass button:focus,body.full #modal.lfGlass button:hover{background:#145999;outline:.15vw solid #78e2ff;outline-offset:-1px}
+body.full.lfShow #lfRibbon{padding-bottom:calc(6vh + 58px)}
+body.lfTouch #lfRibbon{padding:10vh 5vw 10vh}
+body.lfTouch.full.controls #lfRibbon{padding-bottom:calc(40px + min(10vw,50px));z-index:4}
+body.lfTouch #lfRibbon .lfSummary{font-size:clamp(13px,1.9vw,19px)}
+body.lfTouch #lfRibbon .lfTitle{font-size:1.34em}
+body.lfTouch #lfRibbon .lfRail{margin:.48em 0}
+body.lfTouch #hud{z-index:6}
+body.lfTouch #hud.lfOn #hudName{visibility:hidden}
+body.lfTouch.full.controls #hud.lfOn{background:linear-gradient(to bottom,rgba(0,0,0,.5),transparent 30%)}
+body.lfTouch.full #modal.lfGlass{width:88vw;max-height:calc(100vh - 68px);bottom:34px;padding:13px 18px;border-radius:16px}
+body.lfTouch.full #modal.lfGlass>.row:first-child{gap:4px;padding-bottom:7px;margin-bottom:8px}
+body.lfTouch.full #modal.lfGlass>.row:first-child h2{font-size:15px}
+body.lfTouch.full #modal.lfGlass>.row:first-child button,body.lfTouch.full #modal.lfGlass>button.chip{font-size:14px;min-height:39px;padding:7px 12px;border-radius:9px;margin:3px 4px 2px 0}
+body.lfTouch.full #modal.lfGlass .lfSummary{font-size:14px}
+body.lfTouch.full #modal.lfGlass #streamstats .chip,body.lfTouch.full #modal.lfGlass #vreport,body.lfTouch.full #modal.lfGlass #tvmedia{font-size:12px}
+body.lfTouch.full #modal.lfGlass #streamstats .chip{padding:3px 6px;border-radius:5px}
+@media(max-width:900px){body.full.lfShow #lfRibbon{padding-bottom:calc(6vh + 86px)}body:not(.lfTouch) #lfRibbon .lfSummary{font-size:14px}}
+@media(max-height:330px){body.lfTouch.full.controls #lfRibbon .lfNext{display:none}body.lfTouch.full.controls #lfRibbon{padding-top:2vh}}
+@media(prefers-reduced-motion:reduce){body [data-lf-current] lf-meter u{animation:none;height:50%}body [data-lf-current] lf-meter u:nth-child(2){height:96%}body [data-lf-current] lf-meter u:nth-child(3){height:67%}#lfRibbon,#lfRibbon .lfSummary{transition:none!important}}
