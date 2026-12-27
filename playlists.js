@@ -119,10 +119,14 @@ var lfPl = (function () {
 
   /* Catch-up: Xtream Codes lists say per channel whether the provider keeps an archive
      (tv_archive) and for how many days. Counted on every load, per playlist, for the Manager. */
-  var archive = Object.create(null);
+  var archive = Object.create(null), loading = null;
+  // Counts last seen, kept on this device, so a fast start from the saved catalogue still reports them.
+  try { var keptArc = JSON.parse(localStorage.getItem("lfArchive") || "{}"); for (var ka in keptArc) archive[ka] = keptArc[ka]; } catch (e) {}
+  function keepArchive() { try { localStorage.setItem("lfArchive", JSON.stringify(archive)); } catch (e) {} }
   function norm(b) { return String(b || "").replace(/\/(get|player_api|xmltv)\.php\/*$/i, "").replace(/\/+$/, "").toLowerCase(); }
   function plOfAccount(acc) {
-    var a = login0();
+    // While the apps load, the login being loaded is not yet the app's account.
+    var a = loading || login0();
     if (!a || !acc) return null;
     if (norm(acc.base) === norm(a.base) && String(acc.user) === String(a.user)) return "";
     var x = extras(a).filter(function (y) { return !isM3u(y) && norm(y.base) === norm(acc.base) && String(y.user) === String(acc.user); })[0];
@@ -143,7 +147,7 @@ var lfPl = (function () {
             total++;
             if (String(r.tv_archive) === "1") { n++; var d = String(r.tv_archive_duration || "?"); days[d] = (days[d] || 0) + 1; }
           });
-          if (total) archive[who] = { n: n, days: days };
+          if (total) { archive[who] = { n: n, days: days, base: norm(acc.base) }; keepArchive(); }
         }, function () {});
       }
       return p;
@@ -258,6 +262,7 @@ var lfPl = (function () {
     var firstLogin = login;
     login = function (acc) {
       var xs = extras(acc);
+      loading = acc;
       return firstLogin(acc).catch(function (e) {
         // The first provider is down: still load the other playlists, with the same profile number
         // login() gives, so this device keeps its settings.
@@ -346,7 +351,7 @@ var lfPl = (function () {
     (typeof streamIds !== "undefined" ? streamIds : []).forEach(function (id) { var k = pid(id) || ""; n[k] = (n[k] || 0) + 1; });
     return list().map(function (x) {
       var o = { id: x.id, name: x.name, n: n[x.id] || 0 }, a = archive[x.id];
-      if (a) { o.arc = a.n; o.arcDays = a.days; }
+      if (a && (!a.base || a.base === norm(x.base))) { o.arc = a.n; o.arcDays = a.days; }
       return o;
     });
   }
