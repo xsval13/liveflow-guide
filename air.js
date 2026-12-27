@@ -128,7 +128,7 @@
   // The summary in Stream info opens the full guide of this channel (as the preview's schedule does).
   function openable(box){
     box.setAttribute('role','button');box.setAttribute('tabindex','0');box.setAttribute('aria-label','Open the full TV guide');
-    var more=document.createElement('div');more.className='lfMore';more.textContent=phone?'Tap for the full guide':'OK · full guide';box.appendChild(more);
+    // No hint line: OK (or a tap) on the programme still opens the full guide.
     var open=function(ev){if(ev){ev.preventDefault();ev.stopPropagation();}if(typeof guide==='function')guide();};
     box.addEventListener('click',open);
     // The remote's OK acts when the key is let go (remote.js), so the guide must open on that
