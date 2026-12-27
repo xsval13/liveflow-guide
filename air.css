@@ -69,11 +69,11 @@ body:not(.lfTouch) [data-lf-current] lf-meter u:nth-child(3){height:67%}
 body:not(.lfTouch) [data-lf-current] lf-meter u:nth-child(4){height:82%}
 
 /* Stream info over the picture: Close stays alone at the top right, every other action
-   (Stop playback included) sits in an even grid, rows as full as each other. */
-body.full #modal.lfGlass .lfActions{display:grid;gap:.5vw;margin:.55vw 0 .2vw}
-body.full #modal.lfGlass .lfActions>button{display:flex;width:100%;margin:0;white-space:normal;min-width:0}
-body.lfTouch.full #modal.lfGlass .lfActions{gap:6px;margin:6px 0 2px}
-body.lfTouch.full #modal.lfGlass .lfActions>button{margin:0}
+   (Stop playback included) sits in even rows, as full as each other. */
+body.full #modal.lfGlass .lfActions{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:.3vw -.25em .2vw}
+body.full #modal.lfGlass .lfActions>button{display:-webkit-flex;display:flex;-webkit-box-sizing:border-box;box-sizing:border-box;margin:.25em;white-space:normal;min-width:0;-webkit-flex:none;flex:none}
+body.lfTouch.full #modal.lfGlass .lfActions{margin:4px -.25em 2px}
+body.lfTouch.full #modal.lfGlass .lfActions>button{margin:.25em}
 /* The programme summary opens the full guide for this channel, like the preview's schedule. */
 body.full #modal.lfGlass .lfSummary[role=button]{cursor:pointer;border-radius:.6vw;padding:.45vw .6vw;margin-left:-.6vw;margin-right:-.6vw;width:auto;outline:none}
 body.full #modal.lfGlass .lfSummary[role=button]:focus,body.full #modal.lfGlass .lfSummary[role=button]:hover{background:rgba(20,89,153,.55);box-shadow:inset 0 0 0 .15vw #78e2ff}
@@ -90,6 +90,6 @@ body.lfTouch.full #modal.lfGlass .lfSummary[role=button]{padding:8px 10px;margin
  body.lfTouch.full #modal.lfGlass .lfSummary .lfMore{margin-top:.2em}
  body.lfTouch.full #modal.lfGlass #streamstats{margin:2px 0}
  body.lfTouch.full #modal.lfGlass #vreport,body.lfTouch.full #modal.lfGlass #tvmedia{display:none}
- body.lfTouch.full #modal.lfGlass .lfActions{gap:5px;margin:4px 0 0}
+ body.lfTouch.full #modal.lfGlass .lfActions{margin:3px -.25em 0}
  body.lfTouch.full #modal.lfGlass .lfActions>button{min-height:34px;padding:4px 8px;font-size:13px}
 }

@@ -120,11 +120,11 @@
     var wrap=document.createElement('div');wrap.className='lfActions';
     modal.insertBefore(wrap,btns[0].parentNode===modal?btns[0]:null);
     btns.forEach(function(b){wrap.appendChild(b);});
-    var n=btns.length,per=window.innerWidth<640?2:4,rows=Math.ceil(n/per),sizes=[],i;
+    // Rows as full as each other (7 buttons: 4 + 3). Flexbox with fixed widths and margins only:
+    // the LG C8 browser (Chromium 53) has neither CSS grid nor gap.
+    var n=btns.length,per=window.innerWidth<640?2:4,rows=Math.ceil(n/per),sizes=[],i,k=0;
     for(i=0;i<rows;i++)sizes.push(Math.floor(n/rows)+(i<n%rows?1:0));
-    var gcd=function(x,y){return y?gcd(y,x%y):x;},L=sizes.reduce(function(a,b){return a*b/gcd(a,b);},1),k=0;
-    wrap.style.gridTemplateColumns='repeat('+L+',minmax(0,1fr))';
-    sizes.forEach(function(s){for(var j=0;j<s;j++,k++)btns[k].style.gridColumn='span '+(L/s);});
+    sizes.forEach(function(s){for(var j=0;j<s;j++,k++){btns[k].style.width='calc('+(100/s)+'% - 0.5em)';}});
     if(!modal.contains(document.activeElement)||document.activeElement===stop||document.activeElement===document.body)btns[0].focus();
   }
   // Let the original Info dialog keep all original controls, focus and key handlers.
