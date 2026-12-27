@@ -39,7 +39,7 @@ body.full #modal.lfGlass #playstate{display:none}
 body.full #modal.lfGlass #streamstats{margin:.46vw 0 .36vw;padding:0}
 body.full #modal.lfGlass #streamstats .chip{display:inline-block;color:#d9ebff;font-size:.99vw;font-weight:500;line-height:1.4;background:rgba(125,179,232,.15);border:0;border-radius:.38vw;padding:.21vw .55vw;margin:0 .35vw .24vw 0}
 body.full #modal.lfGlass #vreport,body.full #modal.lfGlass #tvmedia{display:block;font-size:.95vw;color:#b6c8dc;line-height:1.32;margin:.34vw 0;overflow-wrap:break-word}
-body.full #modal.lfGlass>button.chip{display:inline-flex;vertical-align:middle;align-items:center;justify-content:center;text-align:center;width:auto;height:auto;min-height:2.7vw;margin:.4vw .53vw .08vw 0;padding:.52vw .85vw;background:rgba(72,107,148,.33);border:1px solid rgba(194,222,255,.18);border-radius:.55vw;color:#f2f7ff;font-size:1.07vw;line-height:1.22}
+body.full #modal.lfGlass .lfActions>button{display:inline-flex;vertical-align:middle;align-items:center;justify-content:center;text-align:center;width:auto;height:auto;min-height:2.7vw;margin:.4vw .53vw .08vw 0;padding:.52vw .85vw;background:rgba(72,107,148,.33);border:1px solid rgba(194,222,255,.18);border-radius:.55vw;color:#f2f7ff;font-size:1.07vw;line-height:1.22}
 body.full #modal.lfGlass button:focus,body.full #modal.lfGlass button:hover{background:#145999;outline:.15vw solid #78e2ff;outline-offset:-1px}
 body.full.lfShow #lfRibbon{padding-bottom:calc(6vh + 58px)}
 body.lfTouch #lfRibbon{padding:10vh 5vw 10vh}
@@ -53,10 +53,43 @@ body.lfTouch.full.controls #hud.lfOn{background:linear-gradient(to bottom,rgba(0
 body.lfTouch.full #modal.lfGlass{width:88vw;max-height:calc(100vh - 68px);bottom:34px;padding:13px 18px;border-radius:16px}
 body.lfTouch.full #modal.lfGlass>.row:first-child{gap:4px;padding-bottom:7px;margin-bottom:8px}
 body.lfTouch.full #modal.lfGlass>.row:first-child h2{font-size:15px}
-body.lfTouch.full #modal.lfGlass>.row:first-child button,body.lfTouch.full #modal.lfGlass>button.chip{font-size:14px;min-height:39px;padding:7px 12px;border-radius:9px;margin:3px 4px 2px 0}
+body.lfTouch.full #modal.lfGlass>.row:first-child button,body.lfTouch.full #modal.lfGlass .lfActions>button{font-size:14px;min-height:39px;padding:7px 12px;border-radius:9px;margin:3px 4px 2px 0}
 body.lfTouch.full #modal.lfGlass .lfSummary{font-size:14px}
 body.lfTouch.full #modal.lfGlass #streamstats .chip,body.lfTouch.full #modal.lfGlass #vreport,body.lfTouch.full #modal.lfGlass #tvmedia{font-size:12px}
 body.lfTouch.full #modal.lfGlass #streamstats .chip{padding:3px 6px;border-radius:5px}
 @media(max-width:900px){body.full.lfShow #lfRibbon{padding-bottom:calc(6vh + 86px)}body:not(.lfTouch) #lfRibbon .lfSummary{font-size:14px}}
 @media(max-height:330px){body.lfTouch.full.controls #lfRibbon .lfNext{display:none}body.lfTouch.full.controls #lfRibbon{padding-top:2vh}}
 @media(prefers-reduced-motion:reduce){body [data-lf-current] lf-meter u{animation:none;height:50%}body [data-lf-current] lf-meter u:nth-child(2){height:96%}body [data-lf-current] lf-meter u:nth-child(3){height:67%}#lfRibbon,#lfRibbon .lfSummary{transition:none!important}}
+
+/* TVs: the playback mark stays still. A running animation re-styled the list on every frame,
+   which the LG C8 and Samsung processors feel while scrolling. Phones keep the animation. */
+body:not(.lfTouch) [data-lf-current] lf-meter u{animation:none;height:50%}
+body:not(.lfTouch) [data-lf-current] lf-meter u:nth-child(2){height:96%}
+body:not(.lfTouch) [data-lf-current] lf-meter u:nth-child(3){height:67%}
+body:not(.lfTouch) [data-lf-current] lf-meter u:nth-child(4){height:82%}
+
+/* Stream info over the picture: Close stays alone at the top right, every other action
+   (Stop playback included) sits in an even grid, rows as full as each other. */
+body.full #modal.lfGlass .lfActions{display:grid;gap:.5vw;margin:.55vw 0 .2vw}
+body.full #modal.lfGlass .lfActions>button{display:flex;width:100%;margin:0;white-space:normal;min-width:0}
+body.lfTouch.full #modal.lfGlass .lfActions{gap:6px;margin:6px 0 2px}
+body.lfTouch.full #modal.lfGlass .lfActions>button{margin:0}
+/* The programme summary opens the full guide for this channel, like the preview's schedule. */
+body.full #modal.lfGlass .lfSummary[role=button]{cursor:pointer;border-radius:.6vw;padding:.45vw .6vw;margin-left:-.6vw;margin-right:-.6vw;width:auto;outline:none}
+body.full #modal.lfGlass .lfSummary[role=button]:focus,body.full #modal.lfGlass .lfSummary[role=button]:hover{background:rgba(20,89,153,.55);box-shadow:inset 0 0 0 .15vw #78e2ff}
+body.full #modal.lfGlass .lfSummary .lfMore{display:block;margin-top:.45em;font-size:.82em;color:#78dbf5;letter-spacing:.02em}
+body.lfTouch.full #modal.lfGlass .lfSummary[role=button]{padding:8px 10px;margin-left:-10px;margin-right:-10px;border-radius:10px}
+/* Phone on its side: the whole Stream info fits without scrolling. */
+@media(max-height:480px){
+ body.lfTouch.full #modal.lfGlass{bottom:8px;max-height:calc(100vh - 16px);padding:9px 16px 10px}
+ body.lfTouch.full #modal.lfGlass>.row:first-child{padding-bottom:4px;margin-bottom:4px}
+ body.lfTouch.full #modal.lfGlass>.row:first-child button{min-height:32px;padding:4px 12px}
+ body.lfTouch.full #modal.lfGlass .lfSummary{font-size:13px;padding:5px 10px;margin-bottom:4px}
+ body.lfTouch.full #modal.lfGlass .lfTitle{font-size:1.25em}
+ body.lfTouch.full #modal.lfGlass .lfRail{margin:.35em 0}
+ body.lfTouch.full #modal.lfGlass .lfSummary .lfMore{margin-top:.2em}
+ body.lfTouch.full #modal.lfGlass #streamstats{margin:2px 0}
+ body.lfTouch.full #modal.lfGlass #vreport,body.lfTouch.full #modal.lfGlass #tvmedia{display:none}
+ body.lfTouch.full #modal.lfGlass .lfActions{gap:5px;margin:4px 0 0}
+ body.lfTouch.full #modal.lfGlass .lfActions>button{min-height:34px;padding:4px 8px;font-size:13px}
+}

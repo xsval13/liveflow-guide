@@ -102,6 +102,31 @@
   }
   function refresh(){queued=false;mark();sync(true);}
   function schedule(){if(!queued){queued=true;requestAnimationFrame(refresh);}}
+  // The summary in Stream info opens the full guide of this channel (as the preview's schedule does).
+  function openable(box){
+    box.setAttribute('role','button');box.setAttribute('tabindex','0');box.setAttribute('aria-label','Open the full TV guide');
+    var more=document.createElement('div');more.className='lfMore';more.textContent=phone?'Tap for the full guide':'OK · full guide';box.appendChild(more);
+    var open=function(ev){if(ev){ev.preventDefault();ev.stopPropagation();}if(typeof guide==='function')guide();};
+    box.addEventListener('click',open);
+    box.addEventListener('keydown',function(ev){if(ev.keyCode===13||ev.key==='Enter'){if(ev.stopImmediatePropagation)ev.stopImmediatePropagation();open(ev);}});
+  }
+  // Close alone at the top right; Stop playback joins the other actions; rows of equal length.
+  function arrange(){
+    var head=modal.querySelector('.row'),stop=null,btns=[];
+    if(head)Array.prototype.forEach.call(head.querySelectorAll('button'),function(b){if(!/close/i.test(b.textContent)&&/stop|play/i.test(b.textContent))stop=b;});
+    Array.prototype.forEach.call(modal.children,function(c){if(c.tagName==='BUTTON')btns.push(c);});
+    if(stop){stop.classList.add('chip');btns.push(stop);}
+    if(btns.length<2)return;
+    var wrap=document.createElement('div');wrap.className='lfActions';
+    modal.insertBefore(wrap,btns[0].parentNode===modal?btns[0]:null);
+    btns.forEach(function(b){wrap.appendChild(b);});
+    var n=btns.length,per=window.innerWidth<640?2:4,rows=Math.ceil(n/per),sizes=[],i;
+    for(i=0;i<rows;i++)sizes.push(Math.floor(n/rows)+(i<n%rows?1:0));
+    var gcd=function(x,y){return y?gcd(y,x%y):x;},L=sizes.reduce(function(a,b){return a*b/gcd(a,b);},1),k=0;
+    wrap.style.gridTemplateColumns='repeat('+L+',minmax(0,1fr))';
+    sizes.forEach(function(s){for(var j=0;j<s;j++,k++)btns[k].style.gridColumn='span '+(L/s);});
+    if(!modal.contains(document.activeElement)||document.activeElement===stop||document.activeElement===document.body)btns[0].focus();
+  }
   // Let the original Info dialog keep all original controls, focus and key handlers.
   var oldStats=stats;
   stats=function(){
@@ -114,6 +139,8 @@
         var box=build(modal);
         modal.insertBefore(box,name);
         paint(box);
+        openable(box);
+        arrange();
         modal.scrollTop=0;
       }
     }
@@ -144,4 +171,53 @@
     else if(full && (modal.open || strip.classList.contains('lfShown')))sync(true);
   },350);
   schedule();
+})();
+
+/* Stream info over the picture lays its buttons out in rows. The remote's arrows follow that
+   layout: left and right within a row, up and down to the row above or below. */
+(function () {
+  'use strict';
+  var modal = document.getElementById('modal');
+  if (!modal) return;
+  var DIR = { 37: 'l', 38: 'u', 39: 'r', 40: 'd', ArrowLeft: 'l', ArrowUp: 'u', ArrowRight: 'r', ArrowDown: 'd' };
+  function boxOf(e) { var r = e.getBoundingClientRect(); return { e: e, x: r.left + r.width / 2, y: r.top + r.height / 2, h: r.height }; }
+  function targets() {
+    return Array.prototype.filter.call(modal.querySelectorAll('button,[tabindex="0"]'), function (e) {
+      return !e.disabled && e.offsetParent !== null && e.getBoundingClientRect().width > 0;
+    }).map(boxOf);
+  }
+  function pick(dir, from, all) {
+    var row = Math.max(from.h / 2, 6), best = null, score = Infinity;
+    if (dir === 'l' || dir === 'r') {
+      all.forEach(function (b) {
+        if (b.e === from.e || Math.abs(b.y - from.y) > row) return;
+        var dx = dir === 'r' ? b.x - from.x : from.x - b.x;
+        if (dx > 1 && dx < score) { score = dx; best = b; }
+      });
+      return best;
+    }
+    var next = null;
+    all.forEach(function (b) {
+      var dy = dir === 'd' ? b.y - from.y : from.y - b.y;
+      if (b.e !== from.e && dy > row && (next === null || dy < next)) next = dy;
+    });
+    if (next === null) return null;
+    all.forEach(function (b) {
+      var dy = dir === 'd' ? b.y - from.y : from.y - b.y;
+      if (b.e === from.e || Math.abs(dy - next) > row) return;
+      var dx = Math.abs(b.x - from.x);
+      if (dx < score) { score = dx; best = b; }
+    });
+    return best;
+  }
+  window.addEventListener('keydown', function (ev) {
+    if (!modal.open || !modal.classList.contains('lfGlass')) return;
+    var dir = DIR[ev.key] || DIR[ev.keyCode], cur = document.activeElement;
+    if (!dir || !cur || !modal.contains(cur) || /^(INPUT|SELECT|TEXTAREA)$/.test(cur.tagName)) return;
+    var to = pick(dir, boxOf(cur), targets());
+    if (!to) return;
+    ev.preventDefault();
+    ev.stopImmediatePropagation();
+    to.e.focus();
+  }, true);
 })();
