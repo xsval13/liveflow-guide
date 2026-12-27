@@ -11,7 +11,7 @@ const data = path.resolve(process.env.GUIDE || path.join(root, '../data'));
 const pack = JSON.parse(fs.readFileSync(path.join(base,'pack.json')));
 const meta = JSON.parse(fs.readFileSync(path.join(data,'guide.json')));
 const read = f => JSON.parse(fs.readFileSync(path.join(data,f+'.json')));
-const targets = new Set(), logos = new Set(), indexes = new Map(), missing = [];
+const targets = new Set(), logos = new Set(), indexes = new Map(), missing = [], stale = [];
 let gaps = 0, generic = 0;
 function regex(s) {
   assert(typeof s === 'string' && s.length && s.length <= 300, 'Invalid pattern');
@@ -58,6 +58,9 @@ for (const ref of targets) {
       gaps++;
       continue;
     }
+    // The source stopped listing this channel. The apps then show no schedule for it, which is not
+    // a broken pack: report it, do not fail. It works again by itself if the source brings it back.
+    if (!hits.length) { stale.push(ref); continue; }
     assert.equal(hits.length,1);
     const id = hits[0][1];
     assert.match(id,/^[a-z0-9]+$/);
@@ -75,7 +78,13 @@ for (const ref of targets) {
     }
   } catch { missing.push(ref); }
 }
-console.log(targets.size,'guide targets,', gaps,'without a complete pair at build time,',generic,'generic schedules');
+console.log(targets.size,'guide targets,', gaps,'without a complete pair at build time,',generic,'generic schedules,',stale.length,'no longer in the guide data');
+if (stale.length) {
+  const users = ref => Object.entries(pack.guide).filter(([,v])=>v===ref).map(([k])=>k).concat((pack.guideNames||[]).filter(r=>r[2]===ref).map(r=>r[0]+' '+r[1]));
+  const lines = stale.map(ref => '- `'+ref+'` used by '+users(ref).map(u=>'`'+u+'`').join(', '));
+  console.warn('::warning::'+stale.length+' guide target(s) no longer published: '+stale.join(', '));
+  if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, '### Guide targets the sources no longer list\n\nThese pack entries show no schedule until the source lists the channel again or the entry is removed.\n\n'+lines.join('\n')+'\n');
+}
 // GitHub's raw file host sometimes times out or rate-limits a burst of requests. Only a file that is
 // really gone (404) or not a valid PNG fails the check; one that stays unreachable after several tries
 // is reported as a warning, so a short outage on GitHub's side doesn't fail the run.

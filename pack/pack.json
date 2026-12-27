@@ -1,6 +1,6 @@
 {
  "v": 1,
- "rev": "202612261521",
+ "rev": "202612270535",
  "events": true,
  "logos": [
   {
@@ -5255,7 +5255,9 @@
   "us/jewishlifetelevision": "us:jewishlife",
   "us/livingfaith": "us:livingfaithnetwork",
   "us/nrbtv": "us:nrb",
-  "us/worldharvest": "us:worldharvesttelevision"
+  "us/worldharvest": "us:worldharvesttelevision",
+  "us/cbssportsusa": "us:cbssportsnetwork",
+  "us/cbssports": "us:cbssportsnetwork"
  },
  "prefer": [
   "^UK: TNT Sports? Ultimate",
