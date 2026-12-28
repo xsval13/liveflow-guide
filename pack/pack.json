@@ -1,8 +1,16 @@
 {
  "v": 1,
- "rev": "202612281049",
+ "rev": "202612281100",
  "events": true,
  "logos": [
+  {
+   "n": "^(?:[A-Z&]{2,6}:\\s*)?(?:CBS\\s*SPORTS?\\s*)?G[AO]LAZO\\b",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/united-states/cbs-sports-golazo-network-us.png"
+  },
+  {
+   "n": "^(?:[A-Z&]{2,6}:\\s*)?CBS\\s*SPORTS?(?!\\s*(?:HQ|G[AO]LAZO))\\b",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/united-states/cbs-sports-network-us.png"
+  },
   {
    "n": "^(?:[A-Z&]{2,6}:\\s*)?(?:\\(GT\\)\\s*)?MSG\\s*SPORTS\\s*ZONE\\b",
    "logo": "brand-us-msg-sportszone.png"
@@ -26,10 +34,6 @@
   {
    "n": "^US:\\s*FOX\\s*Sports?\\s*HDR$",
    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/fox-sports-us.png"
-  },
-  {
-   "n": "^US:\\s*CBS\\s*SPORTS(\\s*USA)?(\\s+HD)?$",
-   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/cbs-sports-network-us.png"
   },
   {
    "n": "^(?:[A-Z]{2}:\\s*)?beIN\\s*Sports?\\s*English\\s*1(?!\\d)",
