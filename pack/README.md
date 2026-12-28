@@ -22,6 +22,7 @@ kept on the device. Changes here reach the apps without a new version.
 
 PNG exports used by older TV clients come from [picons/picons](https://github.com/picons/picons/tree/768df8e7b65cb2fb69bebf6d7c8bc9915b1429b9/build-source/logos). Original channel marks belong to their respective owners.
 
+- `logos/brand-uk-sky-sports-1-2-uhd.png` from the Sky Sports UHD logo Lubo supplied (Sky Sports 1 and 2)
 - `logos/brand-us-msg-sportszone.png` from MSG Networks' SportsZone logo (press image, recoloured white for dark tiles)
 - `logos/brand-pl-eleven-sports-1-4k.png` from `elevensports14k-thiwunuchu.default.svg`
 - `logos/brand-pl-eleven-sports-1.png` from `elevensports1-thiwunuchu.default.svg`

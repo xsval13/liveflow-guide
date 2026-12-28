@@ -1,6 +1,6 @@
 {
  "v": 1,
- "rev": "202612281100",
+ "rev": "202612281103",
  "events": true,
  "logos": [
   {
@@ -426,7 +426,7 @@
   },
   {
    "n": "^UK:\\s*SKY\\s*SPORTS?\\s*[12]\\s*$",
-   "logo": "brand-sky-sports-uhd-uk.png"
+   "logo": "brand-uk-sky-sports-1-2-uhd.png"
   },
   {
    "n": "^(?:[A-Z]{2}:\\s*)?HUB\\s*SPORTS?\\s*1(?!\\d)",
@@ -619,12 +619,12 @@
   },
   {
    "n": "^UK:\\s*Sky\\s*Sports?\\s*[12]\\s+(?:UHD|4K)\\b",
-   "logo": "brand-sky-sports-uhd-uk.png"
+   "logo": "brand-uk-sky-sports-1-2-uhd.png"
   },
   {
    "g": "^UK\\|\\s*(?:SPORT|NOW TV SPORT)\\b",
    "n": "^(?:UK|NOW):\\s*SKY\\s*SPORTS?\\s*[12](?:\\s*(?:UHD|4K|[ᵁᴴᴰ³⁸⁴⁰ᴾ]+))*\\s*$",
-   "logo": "brand-sky-sports-uhd-uk.png"
+   "logo": "brand-uk-sky-sports-1-2-uhd.png"
   },
   {
    "n": "^(?:UK|VIP):\\s*TNT\\s*SPORTS?\\s*(?:ULTIMATE|UHD|4K)\\b",
@@ -1107,7 +1107,7 @@
   {
    "g": "^UK\\|",
    "n": "^(?:UK|VIP):\\s*SKY\\s*SPORTS?\\s*[12]\\s*(?:⁴ᵏ|&)",
-   "logo": "brand-sky-sports-uhd-uk.png"
+   "logo": "brand-uk-sky-sports-1-2-uhd.png"
   },
   {
    "g": "^4K\\|",
