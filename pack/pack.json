@@ -1,8 +1,28 @@
 {
  "v": 1,
- "rev": "202612271906",
+ "rev": "202612281049",
  "events": true,
  "logos": [
+  {
+   "n": "^(?:[A-Z&]{2,6}:\\s*)?(?:\\(GT\\)\\s*)?MSG\\s*SPORTS\\s*ZONE\\b",
+   "logo": "brand-us-msg-sportszone.png"
+  },
+  {
+   "n": "^(?:[A-Z&]{2,6}:\\s*)?(?:\\(GT\\)\\s*)?(?:MSG\\s*SPORTSNET|MSGSN)\\b",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/united-states/msgsn-us.png"
+  },
+  {
+   "n": "^(?:[A-Z&]{2,6}:\\s*)?(?:\\(GT\\)\\s*)?MSG\\s*(?:PLUS|\\+)(?!\\s*2)",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/united-states/msg-plus-us.png"
+  },
+  {
+   "n": "^(?:[A-Z&]{2,6}:\\s*)?(?:\\(GT\\)\\s*)?MSG\\s*2\\b",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/united-states/msg-2-us.png"
+  },
+  {
+   "n": "^(?:[A-Z&]{2,6}:\\s*)?(?:\\(GT\\)\\s*)?MSG(?:\\s|$)",
+   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/united-states/msg-us.png"
+  },
   {
    "n": "^US:\\s*FOX\\s*Sports?\\s*HDR$",
    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/fox-sports-us.png"
@@ -3107,10 +3127,6 @@
   {
    "n": "^(?:US:\\s+ABC\\s+\\(WMAR\\)|US:\\s+ABC\\s+\\(WPLG\\)|US:\\s+ABC\\s+\\(WPVI\\)|US:\\s+ABC\\s+HD\\s+\\[NEW\\s+YORK\\])$",
    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/united-states/abc-us.png"
-  },
-  {
-   "n": "^(?:US:\\s+\\(GT\\)\\s+MSG\\s+\\(Zone1\\)|US:\\s+\\(GT\\)\\s+MSG\\s+\\(Zone2\\)|US:\\s+\\(GT\\)\\s+MSG\\s+\\(Zone3\\))$",
-   "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/d32e347bb7c4c640dceec23957802ad9182f58a6/countries/united-states/msg-us.png"
   },
   {
    "n": "^(?:US:\\s+NHL\\s+NETWORK)$",
