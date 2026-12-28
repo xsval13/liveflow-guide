@@ -248,8 +248,9 @@
   schedule();
 })();
 
-/* Stream info over the picture lays its buttons out in rows. The remote's arrows follow that
-   layout: left and right within a row, up and down to the row above or below. */
+/* Every menu: the remote's arrows follow what is on screen. Left and right move within a row,
+   up and down to the row above or below, and an arrow with nothing in its direction does
+   nothing (it used to step to the next item, so up and down also walked along a row). */
 (function () {
   'use strict';
   var modal = document.getElementById('modal');
@@ -286,13 +287,15 @@
     return best;
   }
   window.addEventListener('keydown', function (ev) {
-    if (!modal.open || !modal.classList.contains('lfGlass')) return;
+    if (!modal.open || document.body.classList.contains('lfTouch')) return;
     var dir = DIR[ev.key] || DIR[ev.keyCode], cur = document.activeElement;
     if (!dir || !cur || !modal.contains(cur) || /^(INPUT|SELECT|TEXTAREA)$/.test(cur.tagName)) return;
-    var to = pick(dir, boxOf(cur), targets());
-    if (!to) return;
+    var all = targets();
+    if (!all.length) return;
+    var to = pick(dir, boxOf(cur), all);
     ev.preventDefault();
     ev.stopImmediatePropagation();
+    if (!to) return;
     to.e.focus();
   }, true);
 })();
