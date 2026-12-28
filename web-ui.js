@@ -108,3 +108,26 @@
   };
   try { hints(); details(); } catch (e) {}
 })();
+
+// Stream info on the web: the TV panel is sized to the screen width, so on a large monitor it is
+// scaled down to what a 1400-pixel-wide screen shows (the Text size setting still applies).
+(function () {
+  var html = document.documentElement;
+  html.classList.add('lfWeb');
+  function scale() { html.style.setProperty('--lfWebScale', Math.min(1, 1400 / Math.max(1, window.innerWidth)).toFixed(3)); }
+  scale(); window.addEventListener('resize', scale);
+  // The web player measures FPS and bitrate from the stream packets all the time; the button
+  // starts a fresh reading and reports it.
+  window.lfWebMeasure = function () {
+    if (typeof video === 'undefined' || !video) { toast('Start the channel first', 1800); return; }
+    toast('Measuring FPS & bitrate…', 2600);
+    var at = id;
+    setTimeout(function () {
+      if (at !== id) return;
+      var box = document.createElement('div'); box.innerHTML = LF.metrics();
+      var parts = Array.prototype.map.call(box.querySelectorAll('.chip'), function (c) { return c.textContent; })
+        .filter(function (t) { return /fps|Mbps/i.test(t); });
+      toast(parts.length ? 'Measured · ' + parts.join(' · ') : 'Measurement unavailable for this stream', 4200);
+    }, 3000);
+  };
+})();

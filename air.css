@@ -127,3 +127,6 @@ body.lfTouch #lfRibbon .lfTitle .lfNowKey{font-size:.575em}
 body.full #keys{display:none!important}
 body.lfTouch.full.controls #lfRibbon.lfAbove{padding-bottom:6px}
 body.lfTouch.full.controls #hud.lfOn{background:linear-gradient(to bottom,rgba(0,0,0,.5),transparent 30%),linear-gradient(rgba(2,7,17,.91),rgba(2,7,17,.91)) left bottom/100% var(--lfGap,0px) no-repeat}
+/* Web: the panels use screen-width units; on large monitors they are scaled down (web-ui.js). */
+html.lfWeb body #modal.lfGlass.lfGlass{transform:scale(calc(var(--lfWebScale,1) * var(--k,1)));transform-origin:50% 100%}
+html.lfWeb body.full #modal.lfSub:not(.lfGlass){transform:scale(calc(var(--lfWebScale,1) * var(--k,1)));transform-origin:50% 50%}
