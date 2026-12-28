@@ -257,6 +257,11 @@ var lfPl = (function () {
     });
   }
   window.lfParseM3u = parseM3u;
+  /* The format a channel plays in when none was chosen for it: M3U playlists give their own
+     addresses, mostly HLS with no MPEG-TS version, so they start as HLS; Xtream stays MPEG-TS. */
+  window.lfDefRoute = function (sid) {
+    try { return isM3u(accOf(sid)) ? "HLS" : "MPEG-TS"; } catch (e) { return "MPEG-TS"; }
+  };
 
   /* Start-up: the playlists used to download one after another, so a TV with three large
      playlists waited for the sum of the downloads. All downloads now start at once; each playlist
