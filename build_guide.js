@@ -198,23 +198,25 @@ async function sznJson(p) {
     await new Promise(r => setTimeout(r, 2000 * (t + 1)));
   }
 }
+// HAL sends a single item as an object instead of a one-item list (seen since 30 Dec 2026).
+const hal = x => Array.isArray(x) ? x : x && typeof x === 'object' ? [x] : [];
 function pragueDay(sec) { return new Date(sec * 1000).toLocaleDateString('sv-SE', {timeZone: 'Europe/Prague'}); }
 let sznEvents = 0;
 async function seznam(rows, seen, ids, available) {
   if (local && !process.env.SEZNAM) return 0;
   const types = await sznJson('channel_types');
-  const idList = [...new Set(types._embedded['tv:channel_type'].flatMap(t => t.channels))].sort((a, b) => a - b);
+  const idList = [...new Set(hal(types._embedded['tv:channel_type']).flatMap(t => hal(t.channels)))].sort((a, b) => a - b);
   const names = new Map(), lists = new Map();
   const days = [...new Set([now - 10800, now, now + 86400, now + 129600].map(pragueDay))];
   for (let i = 0; i < idList.length; i += 25) {
     const part = idList.slice(i, i + 25);
     for (const day of days) {
       const d = await sznJson('schedules?channel_ids=' + part.join('%2C') + '&day=' + day);
-      for (const s of (d._embedded || {})['tv:schedule'] || []) {
-        const id = +(/\/schedule\/(\d+)/.exec(s._links.self.href) || [])[1];
+      for (const s of hal((d._embedded || {})['tv:schedule'])) {
+        const id = +(/\/schedule\/(\d+)/.exec(((s._links || {}).self || {}).href || '') || [])[1];
         if (!id) continue;
         const list = lists.get(id) || [];
-        for (const p of (s._embedded || {})['tv:programme'] || []) {
+        for (const p of hal((s._embedded || {})['tv:programme'])) {
           if (!p.name || !(p.time_to > p.time_from) || p.time_to < FROM || p.time_from > TO) continue;
           list.push([p.time_from, p.time_to, String(p.name).slice(0, 200)]);
         }
