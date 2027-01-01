@@ -1,6 +1,6 @@
 {
  "v": 1,
- "rev": "202612281103",
+ "rev": "202701011557",
  "events": true,
  "logos": [
   {
@@ -5277,13 +5277,18 @@
   "us/nrbtv": "us:nrb",
   "us/worldharvest": "us:worldharvesttelevision",
   "us/cbssportsusa": "us:cbssportsnetwork",
-  "us/cbssports": "us:cbssportsnetwork"
+  "us/cbssports": "us:cbssportsnetwork",
+  "cz/eurosport1czechia": "cz:eurosport1",
+  "cz/eurosport2czechia": "cz:eurosport2",
+  "sk/eurosport1czechia": "cz:eurosport1",
+  "sk/eurosport2czechia": "cz:eurosport2"
  },
  "prefer": [
   "^UK: TNT Sports? Ultimate",
   "^(?:UK|NOW|IE):\\s*TNT\\s*Sports?\\b",
   "^(?:UK|NOW|IE):\\s*Sky\\s*Sports?\\s+\\S",
-  "^(?:UK|IE):\\s*Premier\\s*Sports?\\b"
+  "^(?:UK|IE):\\s*Premier\\s*Sports?\\b",
+  "^(?:CZ|SK):\\s*Euro\\s*Sport\\b"
  ],
  "lands": [
   [
@@ -5768,3 +5773,4 @@
   ]
  ]
 }
+
